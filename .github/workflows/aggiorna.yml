@@ -1,0 +1,90 @@
+name: Aggiornamento settimanale
+
+on:
+  schedule:
+    # GitHub usa l'ora UTC: due orari per coprire ora solare e ora legale.
+    # Il primo passo lascia proseguire solo quello che corrisponde alle 9:30 italiane.
+    - cron: "30 7 * * 1"   # 9:30 con ora legale (CEST, UTC+2)
+    - cron: "30 8 * * 1"   # 9:30 con ora solare (CET, UTC+1)
+  workflow_dispatch:        # pulsante "Run workflow" per lanciarlo a mano
+  push:
+    branches: [main]
+    paths: ["site/**", "scraper/build.py"]
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: aggiorna
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Controllo orario (9:30 ora italiana)
+        id: gate
+        run: |
+          OFF=$(TZ=Europe/Rome date +%z)
+          RUN=true
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            if [ "${{ github.event.schedule }}" = "30 7 * * 1" ] && [ "$OFF" != "+0200" ]; then RUN=false; fi
+            if [ "${{ github.event.schedule }}" = "30 8 * * 1" ] && [ "$OFF" != "+0100" ]; then RUN=false; fi
+          fi
+          echo "Ora italiana: $(TZ=Europe/Rome date) -> esegui=$RUN"
+          echo "run=$RUN" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.run == 'true'
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Installa dipendenze
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+
+      - name: Scarica le partite nuove
+        if: steps.gate.outputs.run == 'true' && github.event_name != 'push'
+        run: python scraper/update.py
+
+      - name: Controlla i dati e genera il sito
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          python scraper/build.py
+          echo '### Anomalie' >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          cat data/anomalie.txt >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Salva l'archivio nel repository
+        if: steps.gate.outputs.run == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs classifica_stagione.csv
+          git diff --cached --quiet || git commit -m "Aggiornamento dati $(TZ=Europe/Rome date +%Y-%m-%d)"
+          git push
+
+      - uses: actions/configure-pages@v5
+        if: steps.gate.outputs.run == 'true'
+
+      - uses: actions/upload-pages-artifact@v3
+        if: steps.gate.outputs.run == 'true'
+        with:
+          path: docs
+
+      - id: deploy
+        if: steps.gate.outputs.run == 'true'
+        uses: actions/deploy-pages@v4
