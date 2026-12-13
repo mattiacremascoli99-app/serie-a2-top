@@ -89084,7 +89084,7 @@
    "code": "ita2"
   }
  },
- "updated": "2026-12-13T15:59:40+00:00",
+ "updated": "2026-12-13T16:03:54+00:00",
  "schedule": [
   {
    "id": "ita2_403",
@@ -92511,7 +92511,10 @@
   "new_games": 0,
   "diretta_tried": 0,
   "diretta_ok": null,
-  "profiles": null,
+  "profiles": {
+   "new": 0,
+   "total": 260
+  },
   "anomalies": []
  },
  "profiles": {

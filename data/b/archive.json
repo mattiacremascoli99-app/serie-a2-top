@@ -144836,7 +144836,7 @@
    "pm_source": null
   }
  },
- "updated": "2026-12-13T15:59:24+00:00",
+ "updated": "2026-12-13T16:04:02+00:00",
  "schedule": [
   {
    "id": "ita3_a_403",
@@ -150517,7 +150517,7 @@
    "ruolo": "AP"
   },
   "A830781": {
-   "tries": 2,
+   "tries": 3,
    "alt": 190
   },
   "A858508": {
@@ -151165,7 +151165,7 @@
    "ruolo": "AP"
   },
   "A859937": {
-   "tries": 2
+   "tries": 3
   },
   "A53582": {
    "nascita": "1995-04-10",
@@ -151567,7 +151567,7 @@
    "ruolo": "PM"
   },
   "A401444": {
-   "tries": 2,
+   "tries": 3,
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
@@ -152961,7 +152961,7 @@
    "ruolo": "AP"
   },
   "A859577": {
-   "tries": 2
+   "tries": 3
   },
   "A94179": {
    "nascita": "2004-03-24",
@@ -152985,7 +152985,7 @@
    "ruolo": "AP"
   },
   "A860055": {
-   "tries": 2
+   "tries": 3
   },
   "A845592": {
    "nascita": "2009-08-18",
@@ -153023,14 +153023,14 @@
    "ruolo": "G"
   },
   "A853982": {
-   "tries": 2,
+   "tries": 3,
    "alt": 190
   },
   "A860278": {
-   "tries": 2
+   "tries": 3
   },
   "A847540": {
-   "tries": 2
+   "tries": 3
   },
   "A858471": {
    "nascita": "2007-05-14",
@@ -153054,10 +153054,10 @@
    "ruolo": "C"
   },
   "A859938": {
-   "tries": 2
+   "tries": 3
   },
   "A860058": {
-   "tries": 2
+   "tries": 3
   },
   "A846618": {
    "nascita": "2009-09-09",
@@ -153074,7 +153074,7 @@
    "ruolo": "G"
   },
   "A90928": {
-   "tries": 2,
+   "tries": 3,
    "alt": 198,
    "naz_sport": "ARG",
    "ruolo_lega": "Guardia/Ala",
@@ -153131,7 +153131,7 @@
    "ruolo": "PM"
   },
   "A855388": {
-   "tries": 2,
+   "tries": 3,
    "alt": 190,
    "naz_sport": "ITA",
    "naz": "ITA"
@@ -153144,7 +153144,7 @@
    "ruolo": "PM"
   },
   "A861531": {
-   "tries": 2
+   "tries": 3
   },
   "A37749": {
    "nascita": "1990-05-09",
@@ -153203,13 +153203,13 @@
    "ruolo": "PM"
   },
   "A854628": {
-   "tries": 2,
+   "tries": 3,
    "alt": 196,
    "naz_sport": "CGO",
    "naz": "CGO"
   },
   "A801364": {
-   "tries": 2,
+   "tries": 3,
    "alt": 190
   },
   "A87074": {
@@ -153248,7 +153248,7 @@
    "ruolo": "PM"
   },
   "A858486": {
-   "tries": 2,
+   "tries": 3,
    "nascita": "2008-03-31",
    "alt": 192,
    "naz_sport": "ITA",
@@ -153332,7 +153332,7 @@
    "ruolo": "PM"
   },
   "A855387": {
-   "tries": 2,
+   "tries": 3,
    "alt": 190,
    "naz_sport": "ITA",
    "naz": "ITA"
@@ -153387,13 +153387,13 @@
    "ruolo": "G"
   },
   "A863617": {
-   "tries": 2
+   "tries": 3
   },
   "A870421": {
-   "tries": 2
+   "tries": 3
   },
   "A854910": {
-   "tries": 2,
+   "tries": 3,
    "naz_sport": "ITA",
    "naz": "ITA"
   },
