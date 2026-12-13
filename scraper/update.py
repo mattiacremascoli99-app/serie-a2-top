@@ -43,6 +43,7 @@ def configure(key):
     ARCHIVE = ROOT / "data" / key / "archive.json"
     DIRETTA_RESULTS = CFG["diretta"]
 SCHEDULE_URL = "https://lnpstat.domino.it/getstatisticsfiles?task=schedule&year={y}&league={l}&round={r}"
+STANDINGS_URL = "https://lnpstat.domino.it/getstatisticsfiles?task=standings&year={y}&league={l}&round={r}"
 BOX_URL = "https://www.legapallacanestro.com/wp/match/{gid}/{l}/{y}"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
@@ -98,7 +99,7 @@ def fetch_schedule():
                 "home": g["teamname_home"], "away": g["teamname_away"],
                 "home_id": g["teamid_home"], "away_id": g["teamid_away"],
                 "score_home": num(g.get("score_home")), "score_away": num(g.get("score_away")),
-                "status": g.get("game_status"),
+                "status": g.get("game_status"), "arena": g.get("arena"),
             })
     return games
 
@@ -109,9 +110,40 @@ LEGA_COLS = ["pts", "min", "pf", "fd", "t2m", "t2a", "t2p", "t3m", "t3a", "t3p",
              "stl", "ast", "val", "oer"]
 
 
+PERIODS = {}   # gid -> parziali [[a, b], ...] come sono nella pagina (orientamento deciso dopo)
+
+
+def parse_periods(soup):
+    t = soup.select_one(".match-result-periods table")
+    if not t:
+        return None
+    out = []
+    for tr in t.find_all("tr"):
+        td = [x.get_text(strip=True) for x in tr.find_all("td")]
+        if len(td) == 2 and all(re.fullmatch(r"\d+", x) for x in td):
+            out.append([int(td[0]), int(td[1])])
+    return out or None
+
+
+def orient_periods(per, sh, sa):
+    """La tabella dei parziali ha intestazioni poco affidabili: si orienta con il risultato finale."""
+    if not per:
+        return None
+    a, b = sum(x[0] for x in per), sum(x[1] for x in per)
+    if (a, b) == (sh, sa):
+        return per
+    if (b, a) == (sh, sa):
+        return [[y, x] for x, y in per]
+    return None
+
+
 def fetch_boxscore(gid, code):
     html = get(BOX_URL.format(gid=gid, l=code, y=YEAR)).text
     soup = BeautifulSoup(html, "lxml")
+    try:
+        PERIODS[gid] = parse_periods(soup)
+    except Exception:
+        PERIODS[gid] = None
     wrap = soup.select_one("#boxscore-ajax-wrapper")
     if not wrap:
         raise RuntimeError("boxscore non trovato")
@@ -486,11 +518,48 @@ def main():
         rec = {k: g[k] for k in ("id", "round", "group", "code", "date", "time", "home", "away",
                                  "home_id", "away_id", "score_home", "score_away")}
         rec["teams"] = teams
+        rec["periods"] = orient_periods(PERIODS.get(g["id"]), g["score_home"], g["score_away"])
         rec["pm_source"] = None
         games[g["id"]] = rec
         new.append(rec)
         log(f"  + G{g['round']:>2} {g['id']} {g['home']} {g['score_home']}-{g['score_away']} {g['away']}")
         time.sleep(0.3)
+
+    # parziali per quarto delle partite già in archivio (una volta sola)
+    miss = [g for g in games.values() if "periods" not in g or (g["periods"] is None and g.get("per_tries", 0) < 2)]
+    if miss:
+        log(f"Parziali per quarto: {len(miss)} partite")
+        for g in miss:
+            try:
+                soup = BeautifulSoup(get(BOX_URL.format(gid=g["id"], l=g.get("code") or next(iter(CFG["groups"])), y=YEAR)).text, "lxml")
+                g["periods"] = orient_periods(parse_periods(soup), g["score_home"], g["score_away"])
+            except Exception:
+                g["periods"] = None
+            if g["periods"] is None:
+                g["per_tries"] = g.get("per_tries", 0) + 1
+            time.sleep(0.15)
+        bad = [g["id"] for g in miss if g["periods"] is None]
+        if bad:
+            anomalies.append(f"parziali per quarto non disponibili o non coerenti col risultato: {', '.join(bad[:15])}")
+
+    # classifica ufficiale della Lega (per girone)
+    st = {}
+    for code, group in CFG["groups"].items():
+        rds = [g["round"] for g in finished if g["code"] == code]
+        if not rds:
+            continue
+        try:
+            data = get(STANDINGS_URL.format(y=YEAR, l=code, r=max(rds))).json()
+            rows = sorted(data.values(), key=lambda x: int(x["position"])) if isinstance(data, dict) else data
+            st[group or "_"] = [{"pos": int(x["position"]), "team": x["teamname"], "g": int(x["games"]), "w": int(x["win"]),
+                                 "l": int(x["loss"]), "pf": int(x["score"]), "pa": int(x["against"]), "pts": int(x["points"]),
+                                 "wh": int(x["winhome"]), "lh": int(x["losshome"]), "wa": int(x["winaway"]), "la": int(x["lossaway"]),
+                                 "last5": x.get("last5")} for x in rows]
+        except Exception as e:
+            anomalies.append(f"classifica ufficiale non scaricata ({code}): {type(e).__name__}")
+    if st:
+        arch["standings"] = st
+        arch["standings_round"] = {grp: max(g["round"] for g in finished if (g["group"] or "_") == grp) for grp in st}
 
     diretta_ok = None
     if args.redo_diretta:
@@ -523,7 +592,8 @@ def main():
     for k in [k for k in arch.get("profiles", {}) if not re.fullmatch(r"A\d+", k)]:
         arch["profiles"].pop(k)
     arch["pm_available"] = DIRETTA_RESULTS is not None   # Serie B: diretta.it non la copre -> +/- = 0
-    arch["schedule"] = [{k: g[k] for k in ("id", "round", "group", "date", "home", "away", "status")} for g in sched]
+    arch["schedule"] = [{k: g.get(k) for k in ("id", "round", "group", "date", "time", "home", "away", "status",
+                                                "score_home", "score_away", "arena")} for g in sched]
     prof_stats = None
     if not args.no_profiles:
         import profiles

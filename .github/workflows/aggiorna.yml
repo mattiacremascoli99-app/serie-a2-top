@@ -1,4 +1,4 @@
-name: Aggiornamento settimanale
+name: Aggiornamento dati
 
 on:
   schedule:
@@ -6,6 +6,9 @@ on:
     # Il primo passo lascia proseguire solo quello che corrisponde alle 9:30 italiane.
     - cron: "30 7 * * 1"   # 9:30 con ora legale (CEST, UTC+2)
     - cron: "30 8 * * 1"   # 9:30 con ora solare (CET, UTC+1)
+    # aggiornamenti extra di risultati e calendario (sera, dopo le partite):
+    # sabato e domenica alle 22:45 UTC (23:45 d'inverno, 00:45 d'estate) e mercoledì (turni infrasettimanali)
+    - cron: "45 22 * * 6,0,3"
   workflow_dispatch:        # pulsante "Run workflow" per lanciarlo a mano
   push:
     branches: [main]

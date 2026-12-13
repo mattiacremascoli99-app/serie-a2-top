@@ -62,7 +62,7 @@ function prepare(data) {
   T = D.teams.map((t, i) => ({i, full:t[0], short:t[1], group:t[2]}));
   P = D.players.map((p, i) => { const o = {i}; D.pcols.forEach((c, k) => o[c] = p[k]); o.key = o.pid || ("i" + i); return o; });
   byPid = new Map(P.map(p => [p.key, p.i]));
-  G = D.games.map(g => ({round:g[0], date:g[1], home:g[2], away:g[3], sh:g[4], sa:g[5], pmok:g[6], group:g[7]}));
+  G = D.games.map(g => ({round:g[0], date:g[1], home:g[2], away:g[3], sh:g[4], sa:g[5], pmok:g[6], group:g[7], periods:g[8], time:g[9], id:g[10]}));
   rows = D.rows.map(r => { const o = {}; D.cols.forEach((c, i) => o[c] = r[i]);
     o.reb = o.oreb + o.dreb; o.fga = o.t2a + o.t3a; o.fgm = o.t2m + o.t3m;
     o.miss = (o.fga - o.fgm) + (o.fta - o.ftm); return o; });
@@ -71,6 +71,7 @@ function prepare(data) {
   seasonCache = null; gRound = null;
   RT = rtCache[LKEY] || (rtCache[LKEY] = LNPR.compute(D));
   F = {role:"", nat:"", u21:false, team:"", q:"", group:""};
+  campRound = null; campGroup = null;
 }
 const teamShort = t => T[t].short;
 const gamesIn = rd => G.filter(g => g.round === rd).length;
@@ -686,7 +687,7 @@ function viewTeams() {
   if ($("#t-group")) $("#t-group").onchange = e => { F.group = e.target.value; F.team = ""; viewTeams(); };
   const cols = [
     {k:"_pos", h:"#", cls:"pos", f:(r, i) => i + 1},
-    {k:"name", h:"Squadra", cls:"c0", f:r => `<b>${esc(r.name)}</b>${r.group ? `<small>girone ${r.group}</small>` : ""}`},
+    {k:"name", h:"Squadra", cls:"c0", f:r => `<b>${tlink(r.t, r.name)}</b>${r.group ? `<small>girone ${r.group}</small>` : ""}`},
     {k:"w", h:"V-P", t:"Vittorie-sconfitte", f:r => `${r.w}-${r.l}`},
     {k:"voto", h:"Voto", i:"voto", cls:"v", f:num("voto")},
     {k:"sporco", h:"Sporco", i:"sporco", f:num("sporco")},
@@ -802,7 +803,7 @@ function viewCome() {
   app.innerHTML = `<div class="card doc">
     <h2>Come si calcola</h2>
     <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.${others.length ? ` Le regole sono le stesse per ${others.map(([, v]) => esc(v.name)).join(" e ")}.` : ""}</p>
-    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
+    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
   </div>
 
   <div class="card doc" id="come-voto">
@@ -915,7 +916,7 @@ function viewCome() {
       <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
-${comeRating()}${comeAdvisor()}
+${comeRating()}${comeAdvisor()}${comeCampionato()}
   <div class="card doc" id="come-ruoli">
     <h2>Ruoli e sigle</h2>
     <div class="roles"><b>PM</b><span>Playmaker</span><b>G</b><span>Guardia</span><b>AP</b><span>Ala piccola</span><b>AG</b><span>Ala grande</span><b>C</b><span>Centro</span></div>
@@ -1006,8 +1007,237 @@ function comeAdvisor() {
     </ul></div>`;
 }
 
+/* ---------- CAMPIONATO: classifica, risultati, tabellini, pagina squadra ---------- */
+// Zone di classifica 2026/27 (un solo punto da cambiare). Fonti in "Come si calcola".
+const ZONES = {
+  a2: [{from:1, to:1, k:"promo", l:"Promozione diretta"}, {from:2, to:7, k:"po", l:"Playoff"},
+       {from:8, to:13, k:"pi", l:"Play-in"}, {from:16, to:19, k:"pout", l:"Playout"}, {from:20, to:20, k:"retro", l:"Retrocessione diretta"}],
+  b:  [{from:1, to:6, k:"po", l:"Playoff"}, {from:7, to:12, k:"pi", l:"Play-in"},
+       {from:14, to:17, k:"pout", l:"Playout"}, {from:18, to:18, k:"retro", l:"Retrocessione diretta"}],
+};
+const zoneOf = pos => (ZONES[LKEY] || []).find(z => pos >= z.from && pos <= z.to);
+const dkey = d => { const m = String(d || "").match(/(\d+)\/(\d+)\/(\d+)/); return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : ""; };
+const dshort = d => { const k = dkey(d); if (!k) return d || ""; const x = new Date(k + "T12:00"); return x.toLocaleDateString("it-IT", {weekday:"short", day:"numeric", month:"short"}); };
+const teamHref = t => H("squadra-" + slug(T[t].short));
+const tlink = (t, txt) => `<a class="pl" href="${teamHref(t)}">${esc(txt == null ? T[t].short : txt)}</a>`;
+const gameHref = gi => H("partita-" + G[gi].id);
+const perLabel = i => i < 4 ? (i + 1) + "º" : "S" + (i - 3);
+let campSub = "cl", campRound = null, campGroup = null;
+
+function teamRecords() {
+  const rec = T.map(t => ({t:t.i, seq:[], wh:0, lh:0, wa:0, la:0, pf:0, pa:0}));
+  G.map((g, i) => [g, i]).sort((a, b) => dkey(a[0].date).localeCompare(dkey(b[0].date)) || a[0].round - b[0].round).forEach(([g, gi]) => {
+    const hw = g.sh > g.sa;
+    rec[g.home].seq.push({gi, w:hw, home:true}); rec[g.away].seq.push({gi, w:!hw, home:false});
+    if (hw) { rec[g.home].wh++; rec[g.away].la++; } else { rec[g.home].lh++; rec[g.away].wa++; }
+    rec[g.home].pf += g.sh; rec[g.home].pa += g.sa; rec[g.away].pf += g.sa; rec[g.away].pa += g.sh;
+  });
+  for (const r of rec) {
+    r.w = r.seq.filter(x => x.w).length; r.l = r.seq.length - r.w; r.last5 = r.seq.slice(-5);
+    let n = 0; const last = r.seq[r.seq.length - 1];
+    for (let i = r.seq.length - 1; i >= 0 && last && r.seq[i].w === last.w; i--) n++;
+    r.streak = last ? (last.w ? "V" : "P") + n : "–";
+  }
+  return rec;
+}
+function standingsFor(grp) {
+  const rec = teamRecords(), off = D.standings && D.standings[grp || "_"];
+  const mism = [];
+  let list;
+  if (off && off.length) {
+    list = off.map(o => { const r = o.t != null ? rec[o.t] : null;
+      if (r && (r.w !== o.w || r.l !== o.l || r.pf !== o.pf || r.pa !== o.pa)) mism.push(`${T[o.t].short}: Lega ${o.w}-${o.l} (${o.pf}-${o.pa}), risultati ${r.w}-${r.l} (${r.pf}-${r.pa})`);
+      return Object.assign({}, o, {r}); });
+  } else {   // senza classifica ufficiale: calcolata dai risultati
+    list = rec.filter(r => !grp || T[r.t].group === grp).map(r => ({t:r.t, g:r.seq.length, w:r.w, l:r.l, pf:r.pf, pa:r.pa, pts:2 * r.w, wh:r.wh, lh:r.lh, wa:r.wa, la:r.la, r}))
+      .sort((a, b) => b.pts - a.pts || (b.pf - b.pa) - (a.pf - a.pa)).map((x, i) => Object.assign(x, {pos:i + 1}));
+  }
+  return {list, mism, official:!!(off && off.length), round:(D.standings_round || {})[grp || "_"]};
+}
+function last5Cell(r) {
+  return `<span class="l5">${r.last5.map(x => `<a href="${gameHref(x.gi)}" class="${x.w ? "w" : "l"}" title="${esc(T[G[x.gi].home].short)} ${G[x.gi].sh}-${G[x.gi].sa} ${esc(T[G[x.gi].away].short)}">${x.w ? "V" : "P"}</a>`).join("")}</span>`;
+}
+function campSwitch() {
+  return `<div class="seg" role="tablist">${[["cl","Classifica","campionato"],["ri","Risultati e calendario","calendario"]].map(([k, l, h]) =>
+    `<a role="tab" aria-selected="${campSub === k}" href="${H(h)}">${l}</a>`).join("")}</div>`;
+}
+function groupSel(id) {
+  if (!D.groups.length) return "";
+  if (!campGroup || !D.groups.includes(campGroup)) campGroup = D.groups[0];
+  return `<label class="ctl"><select id="${id}" aria-label="Girone">${D.groups.map(g => `<option value="${g}"${campGroup === g ? " selected" : ""}>Girone ${g}</option>`).join("")}</select></label>`;
+}
+function viewCamp() {
+  if (campSub === "ri") return viewResults();
+  const grp = D.groups.length ? (campGroup && D.groups.includes(campGroup) ? campGroup : (campGroup = D.groups[0])) : null;
+  const S = standingsFor(grp), zones = ZONES[LKEY] || [];
+  app.innerHTML = campSwitch() + `<div class="card"><div class="row between"><h2>Classifica${grp ? " · girone " + grp : ""}</h2>${groupSel("c-group")}</div>
+    <p class="note">${S.official ? `Classifica ufficiale della Lega${S.round ? ` dopo la ${S.round}ª giornata` : ""}` : "Classifica calcolata dai risultati"}. Ultime 5, serie e casa/fuori sono calcolate dai risultati.
+    ${S.official ? (S.mism.length ? `<b>Non coincide con i risultati per:</b> ${esc(S.mism.join("; "))}.` : "Controllata con i risultati: coincide.") : ""}</p>
+    <div class="tblwrap full"><table class="stand"><thead><tr><th class="pos">#</th><th class="c0">Squadra</th><th title="Punti">Pt</th><th title="Partite giocate">G</th><th title="Vinte">V</th><th title="Perse">P</th>
+      <th title="Punti fatti">PF</th><th title="Punti subiti">PS</th><th title="Differenza">Diff</th><th>Ultime 5</th><th title="Serie in corso">Serie</th><th title="In casa (V-P)">Casa</th><th title="Fuori casa (V-P)">Fuori</th></tr></thead><tbody>
+    ${S.list.map(o => { const z = zoneOf(o.pos), r = o.r || {last5:[], streak:"–"};
+      return `<tr class="${z ? "z-" + z.k : ""}"><td class="pos">${o.pos}</td>
+        <td class="c0">${o.t != null ? tlink(o.t) : esc(o.team)}</td><td class="v">${o.pts}</td><td>${o.g}</td><td>${o.w}</td><td>${o.l}</td>
+        <td>${o.pf}</td><td>${o.pa}</td><td class="${o.pf - o.pa > 0 ? "p" : o.pf - o.pa < 0 ? "n" : ""}">${o.pf - o.pa > 0 ? "+" : ""}${o.pf - o.pa}</td>
+        <td>${last5Cell(r)}</td><td><span class="${r.streak[0] === "V" ? "p" : "n"}">${r.streak}</span></td><td>${o.wh}-${o.lh}</td><td>${o.wa}-${o.la}</td></tr>`; }).join("")}
+    </tbody></table></div>
+    ${zones.length ? `<div class="zleg">${zones.map(z => `<span class="z-${z.k}"><i></i>${z.from === z.to ? z.from + "ª" : z.from + "ª-" + z.to + "ª"} ${esc(z.l)}</span>`).join("")}</div>
+      <p class="note">Zone secondo la formula 2026/27 riportata dalla stampa (la Lega non pubblica ancora il regolamento): <a href="${H("come-campionato")}">dettagli e fonti</a>.</p>` : ""}
+  </div>`;
+  if ($("#c-group")) $("#c-group").onchange = e => { campGroup = e.target.value; viewCamp(); };
+}
+function upcomingRows() {
+  return (D.upcoming || []).map(u => ({round:u[0], date:u[1], time:u[2], home:u[3], away:u[4], status:u[5], group:u[6], arena:u[7], sh:u[8], sa:u[9], id:u[10]}));
+}
+function resultsRounds() {
+  const up = upcomingRows(), all = [...new Set(G.map(g => g.round).concat(up.map(u => u.round)))].sort((a, b) => a - b);
+  return {up, all};
+}
+function campDefaultRound(up) {
+  const grpOk = x => !campGroup || !D.groups.length || x.group === campGroup;
+  const nxt = up.filter(grpOk).sort((a, b) => (dkey(a.date) + (a.time || "")).localeCompare(dkey(b.date) + (b.time || "")))[0];
+  const lastPlayed = Math.max(0, ...G.filter(grpOk).map(g => g.round));
+  if (nxt && G.some(g => grpOk(g) && g.round === nxt.round)) return nxt.round;
+  return lastPlayed || (nxt ? nxt.round : 1);
+}
+const teamName = t => typeof t === "number" ? T[t].short : String(t);
+function viewResults() {
+  if (D.groups.length && (!campGroup || !D.groups.includes(campGroup))) campGroup = D.groups[0];
+  const {up, all} = resultsRounds();
+  if (campRound == null || !all.includes(campRound)) campRound = campDefaultRound(up);
+  const grpOk = x => !D.groups.length || x.group === campGroup;
+  const played = G.map((g, gi) => [g, gi]).filter(([g]) => g.round === campRound && grpOk(g));
+  const fut = up.filter(u => u.round === campRound && grpOk(u));
+  const items = played.map(([g, gi]) => ({k:dkey(g.date) + (g.time || ""), html:resultCard(g, gi)}))
+    .concat(fut.map(u => ({k:dkey(u.date) + (u.time || ""), html:futureCard(u)}))).sort((a, b) => a.k.localeCompare(b.k));
+  app.innerHTML = campSwitch() + `<div class="card"><div class="row between"><h2>Risultati e calendario</h2>
+      <div class="row">${groupSel("r-group")}<label class="ctl"><select id="r-round" aria-label="Giornata">${all.map(r => `<option value="${r}"${r === campRound ? " selected" : ""}>${r}ª giornata</option>`).join("")}</select></label></div></div>
+    <p class="note">Tocca una partita giocata per il tabellino completo. Calendario e risultati si aggiornano dal sito della Lega (vedi "Come si calcola").</p>
+    <div class="games">${items.map(x => x.html).join("") || `<p class="note">Nessuna partita.</p>`}</div></div>`;
+  $("#r-round").onchange = e => { campRound = +e.target.value; location.hash = H("calendario-" + campRound); };
+  if ($("#r-group")) $("#r-group").onchange = e => { campGroup = e.target.value; campRound = null; viewResults(); };
+}
+function resultCard(g, gi) {
+  const hw = g.sh > g.sa, per = g.periods;
+  return `<a class="gm" href="${gameHref(gi)}">
+    <div class="gm-d">${esc(dshort(g.date))}${g.time ? " · " + esc(g.time) : ""}</div>
+    <div class="gm-t ${hw ? "win" : ""}"><span>${esc(T[g.home].short)}</span><b>${g.sh}</b></div>
+    <div class="gm-t ${hw ? "" : "win"}"><span>${esc(T[g.away].short)}</span><b>${g.sa}</b></div>
+    ${per ? `<div class="gm-p">${per.map((p, i) => `<span><small>${perLabel(i)}</small>${p[0]}-${p[1]}</span>`).join("")}</div>` : `<div class="gm-p note">parziali non disponibili</div>`}
+  </a>`;
+}
+function futureCard(u) {
+  const live = u.status === "live";
+  return `<div class="gm fut">
+    <div class="gm-d">${esc(dshort(u.date))}${u.time ? " · ore " + esc(u.time) : ""}${live ? ` · <b class="livebadge">in corso</b>` : u.status === "finished" ? " · finita (dati in arrivo)" : ""}</div>
+    <div class="gm-t"><span>${typeof u.home === "number" ? tlink(u.home) : esc(u.home)}</span>${live || u.status === "finished" ? `<b>${u.sh ?? ""}</b>` : ""}</div>
+    <div class="gm-t"><span>${typeof u.away === "number" ? tlink(u.away) : esc(u.away)}</span>${live || u.status === "finished" ? `<b>${u.sa ?? ""}</b>` : ""}</div>
+    ${u.arena ? `<div class="gm-p note">${esc(u.arena)}</div>` : ""}
+  </div>`;
+}
+
+/* tabellino di una partita */
+function lowRows() {
+  if (D._low) return D._low;
+  return (D._low = (D.low || []).map(a => { const o = {}; D.lowcols.forEach((c, i) => o[c] = a[i]);
+    o.reb = o.oreb + o.dreb; o.fga = o.t2a + o.t3a; o.fgm = o.t2m + o.t3m; o.low = true; return o; }));
+}
+function viewGame(id) {
+  const gi = G.findIndex(g => g.id === id);
+  if (gi < 0) { app.innerHTML = `<div class="card empty">Partita non trovata. <a href="${H("calendario")}">Torna ai risultati</a></div>`; return; }
+  const g = G[gi], per = g.periods;
+  const pr = rows.filter(r => r.g === gi).map(r => Object.assign({}, r, {name:P[r.p].name, role:P[r.p].role, v:voto(r)}));
+  const lr = lowRows().filter(r => r.g === gi).map(r => Object.assign({}, r, {v:voto(r), role:null, p:byPid.has(r.pid) ? byPid.get(r.pid) : null}));
+  const mvp = pr.slice().sort((a, b) => b.v - a.v)[0];
+  const box = t => {
+    const list = pr.filter(r => r.t === t).concat(lr.filter(r => r.t === t)).sort((a, b) => b.min - a.min);
+    const tot = list.reduce((s, r) => { for (const k of ["min","pts","t2m","t2a","t3m","t3a","ftm","fta","oreb","dreb","reb","ast","stl","tov","blk","pf","val"]) s[k] = (s[k] || 0) + (r[k] || 0); return s; }, {});
+    const pct = (m, a) => a ? `${m}/${a}` : "0/0";
+    return `<h3>${tlink(t, T[t].full)}</h3><div class="tblwrap inl"><table class="box"><thead><tr><th class="c0">Giocatore</th><th>Min</th><th>Pt</th><th>2P</th><th>3P</th><th>TL</th><th title="Rimbalzi (off+dif)">Rb</th><th>As</th><th title="Recuperi">Rec</th><th title="Palle perse">PP</th><th title="Stoppate">Stp</th><th title="Falli">F</th>${D.pm_available ? "<th>+/−</th>" : ""}<th>Val</th><th>Voto ${info("voto")}</th></tr></thead><tbody>
+      ${list.map(r => `<tr class="${r.low ? "low" : ""}${mvp && r === mvp ? " mvp" : ""}"><td class="c0">${r.p != null ? plink(r.p, r.name) : esc(r.name)}<small>${r.p != null ? badge(r.p) : ""}${roleTag(r.p != null ? P[r.p].role : null)}${r.low ? "sotto i 5'" : ""}</small></td>
+        <td>${r.min}</td><td><b>${r.pts}</b></td><td>${pct(r.t2m, r.t2a)}</td><td>${pct(r.t3m, r.t3a)}</td><td>${pct(r.ftm, r.fta)}</td><td>${r.reb} <small>(${r.oreb}+${r.dreb})</small></td>
+        <td>${r.ast}</td><td>${r.stl}</td><td>${r.tov}</td><td>${r.blk}</td><td>${r.pf ?? "–"}</td>${D.pm_available ? `<td>${sgn(r.pm, 0)}</td>` : ""}<td>${r.val}</td><td class="v">${fmt(r.v)}</td></tr>`).join("")}
+      <tr class="tot"><td class="c0"><b>Totali</b><small>TS% ${fmt(tsOf(tot.pts, tot.t2a + tot.t3a, tot.fta))}%</small></td><td>${tot.min}</td><td><b>${tot.pts}</b></td><td>${pct(tot.t2m, tot.t2a)}</td><td>${pct(tot.t3m, tot.t3a)}</td><td>${pct(tot.ftm, tot.fta)}</td><td>${tot.oreb + tot.dreb}</td><td>${tot.ast}</td><td>${tot.stl}</td><td>${tot.tov}</td><td>${tot.blk}</td><td>${tot.pf}</td>${D.pm_available ? "<td></td>" : ""}<td>${tot.val}</td><td></td></tr>
+    </tbody></table></div>`;
+  };
+  app.innerHTML = `<div class="card">
+    <a class="back" href="javascript:history.length>1?history.back():location.hash='${H("calendario-" + g.round)}'">← Indietro</a>
+    <div class="note">${g.round}ª giornata${g.group ? " · girone " + g.group : ""} · ${esc(dshort(g.date))}${g.time ? " · " + esc(g.time) : ""}</div>
+    <div class="score"><div>${tlink(g.home)}</div><b class="${g.sh > g.sa ? "win" : ""}">${g.sh}</b><span>–</span><b class="${g.sa > g.sh ? "win" : ""}">${g.sa}</b><div>${tlink(g.away)}</div></div>
+    ${per ? `<div class="tblwrap inl"><table class="small per"><thead><tr><th class="c0"></th>${per.map((_, i) => `<th>${perLabel(i)}</th>`).join("")}<th>Tot</th></tr></thead><tbody>
+      <tr><td class="c0">${esc(T[g.home].short)}</td>${per.map(p => `<td>${p[0]}</td>`).join("")}<td class="v">${g.sh}</td></tr>
+      <tr><td class="c0">${esc(T[g.away].short)}</td>${per.map(p => `<td>${p[1]}</td>`).join("")}<td class="v">${g.sa}</td></tr></tbody></table></div>` : `<p class="note">Parziali per quarto non disponibili.</p>`}
+    ${mvp ? `<div class="mvp-card">🏅 Migliore in campo per il nostro voto: ${plink(mvp.p, mvp.name)} (${esc(T[mvp.t].short)}) · voto <b>${fmt(mvp.v)}</b> · ${line(mvp)}</div>` : ""}
+    ${!D.pm_available ? `<p class="note">In questo campionato il +/− non è disponibile (vale 0 nel voto).</p>` : !g.pmok ? `<p class="note">+/− non disponibile per questa partita.</p>` : ""}
+  </div>
+  <div class="card">${box(g.home)}</div><div class="card">${box(g.away)}</div>`;
+}
+
+/* pagina squadra */
+function viewTeamPage(sl) {
+  const tm = T.find(t => slug(t.short) === sl);
+  if (!tm) { app.innerHTML = `<div class="card empty">Squadra non trovata. <a href="${H("campionato")}">Torna alla classifica</a></div>`; return; }
+  const t = tm.i, rec = teamRecords()[t], st = standingsFor(tm.group).list.find(o => o.t === t);
+  const z = st ? zoneOf(st.pos) : null;
+  // statistiche di squadra (tutti i giocatori, anche sotto i 5')
+  const agg = T.map(() => ({g:new Set(), pts:0, pa:0, fga:0, fta:0, reb:0, oreb:0, tov:0, ast:0, t3m:0, t3a:0}));
+  for (const r of rows.concat(lowRows())) { const a = agg[r.t]; a.g.add(r.g); a.fga += r.fga; a.fta += r.fta; a.reb += r.reb; a.oreb += r.oreb; a.tov += r.tov; a.ast += r.ast; a.t3m += r.t3m; a.t3a += r.t3a; a.pts += r.pts; }
+  G.forEach(g => { agg[g.home].pa += g.sa; agg[g.away].pa += g.sh; });
+  const tstat = a => { const n = Math.max(1, a.g.size); return {pf:a.pts / n, pa:a.pa / n, ts:tsOf(a.pts, a.fga, a.fta), reb:a.reb / n, oreb:a.oreb / n, tov:a.tov / n, ast:a.ast / n, p3:a.t3a ? a.t3m / a.t3a * 100 : null}; };
+  const pool = T.filter(x => !tm.group || x.group === tm.group).map(x => tstat(agg[x.i]));
+  const avg = k => pool.reduce((s, x) => s + (x[k] || 0), 0) / pool.length;
+  const me = tstat(agg[t]);
+  const SROWS = [["pf","Punti fatti",1,1],["pa","Punti subiti",-1,1],["ts","TS% di squadra",1,1],["reb","Rimbalzi",1,1],["oreb","Rimbalzi offensivi",1,1],["ast","Assist",1,1],["tov","Palle perse",-1,1],["p3","% da tre",1,1]];
+  const sd = seasonData();
+  const roster = P.filter(p => p.team === t).map(p => ({p:p.i, r:rt(p.i), s:sd.find(x => x.p === p.i)})).filter(x => x.r).sort((a, b) => b.r.rating - a.r.rating);
+  const next = upcomingRows().filter(u => u.home === t || u.away === t).sort((a, b) => (dkey(a.date) + (a.time || "")).localeCompare(dkey(b.date) + (b.time || ""))).slice(0, 5);
+  const past = rec.seq.slice().reverse();
+  app.innerHTML = `<div class="card">
+    <a class="back" href="javascript:history.length>1?history.back():location.hash='${H("campionato")}'">← Indietro</a>
+    <h2>${esc(tm.full)}</h2>
+    <div class="ranks">
+      <div><b>${st ? st.pos + "º" : "–"}</b><span>in classifica${tm.group ? " (girone " + tm.group + ")" : ""}${z ? " · " + esc(z.l) : ""}</span></div>
+      <div><b>${rec.w}-${rec.l}</b><span>vinte-perse · ${st ? st.pts + " punti" : ""}</span></div>
+      <div><b>${rec.streak}</b><span>serie in corso</span></div>
+    </div>
+    <div class="row" style="margin-top:6px"><span class="note">Ultime 5:</span> ${last5Cell(rec)}</div>
+    <div class="row" style="margin-top:10px"><button class="btn" id="tp-adv">Apri nell'advisor</button></div>
+  </div>
+  <div class="card"><h2>Risultati</h2><div class="games">${past.slice(0, 5).map(x => resultCard(G[x.gi], x.gi)).join("") || `<p class="note">Nessuna partita giocata.</p>`}</div>
+    ${past.length > 5 ? `<details><summary>Tutti i risultati (${past.length})</summary><div class="games">${past.slice(5).map(x => resultCard(G[x.gi], x.gi)).join("")}</div></details>` : ""}
+    ${next.length ? `<h3>Prossime partite</h3><div class="games">${next.map(futureCard).join("")}</div>` : ""}</div>
+  <div class="card"><h2>Roster</h2><p class="note">Giocatori la cui ultima partita (con almeno 5') è con questa squadra, ordinati per rating.</p>
+    <div class="tblwrap inl"><table class="small"><thead><tr><th class="c0">Giocatore</th><th>Rating</th><th>PG</th><th>Min</th><th>Voto</th><th>Pt</th><th>Rb</th><th>As</th></tr></thead><tbody>
+    ${roster.map(x => `<tr><td class="c0">${plink(x.p)}<small>${badge(x.p)}${roleTag(P[x.p].role)}${esc(x.r.tier.label)}</small></td><td class="v">${x.r.rating}</td><td>${x.r.gp}</td><td>${fmt(x.r.min)}</td><td>${fmt(x.s ? x.s.voto : null)}</td><td>${fmt(x.r.pts)}</td><td>${fmt(x.r.reb)}</td><td>${fmt(x.r.ast)}</td></tr>`).join("")}
+    </tbody></table></div></div>
+  <div class="card"><h2>Statistiche di squadra</h2><p class="note">Medie a partita, confrontate con la media ${tm.group ? "del girone " + tm.group : "del campionato"}. Verde: meglio della media.</p>
+    <div class="tblwrap inl"><table class="small"><thead><tr><th class="c0"></th><th>${esc(tm.short)}</th><th>Media</th><th>Diff.</th></tr></thead><tbody>
+    ${SROWS.map(([k, l, dir]) => { const d = (me[k] ?? 0) - avg(k); return `<tr><td class="c0">${l}</td><td class="v">${fmt(me[k])}</td><td>${fmt(avg(k))}</td><td class="${d * dir > 0.05 ? "p" : d * dir < -0.05 ? "n" : ""}">${sgn(d)}</td></tr>`; }).join("")}
+    </tbody></table></div></div>
+  <div class="card"><h2>Profilo della squadra</h2><div class="legend"><span><i class="sw s1"></i>${esc(tm.short)}</span><span><i class="sw s2"></i>Prime 4</span><span><i class="sw s0"></i>Media del campionato</span></div>
+    <div class="radarwrap" id="tp-radar"><div class="loading">Calcolo…</div></div>
+    <p class="note">Stesso calcolo dell'advisor: profili dei giocatori del roster attuale pesati come una rotazione. <a href="${H("come-advisor")}">Come si calcola</a></p></div>`;
+  $("#tp-adv").onclick = () => { LNPADV.openTeam(LKEY, t); location.hash = H("costruisci"); };
+  LNPADV.teamRadar(advHelpers(), LKEY, t).then(r => { const el = $("#tp-radar"); if (el) el.innerHTML = r.svg; }).catch(e => { const el = $("#tp-radar"); if (el) el.innerHTML = `<p class="note">Profilo non disponibile.</p>`; console.error(e); });
+}
+
+function comeCampionato() {
+  return `<div class="card doc" id="come-campionato">
+    <h2>Classifica, risultati e zone</h2>
+    <ul>
+      <li><b>Classifica</b>: è quella ufficiale della Lega (punti, partite, vinte, perse, punti fatti e subiti, casa e fuori), scaricata a ogni aggiornamento e controllata con i risultati delle partite in archivio; se non coincide, la pagina lo dice. <b>Ultime 5</b> e <b>serie in corso</b> sono calcolate dai risultati in ordine di data.</li>
+      <li><b>Zone 2026/27</b>: la Lega non ha ancora pubblicato il regolamento della stagione, quindi le zone seguono la formula riportata dalla stampa.
+        Serie A2 (20 squadre): 1ª promossa, 2ª-7ª playoff, 8ª-13ª play-in, 14ª-15ª salve, 16ª-19ª playout, 20ª retrocessa (Il Resto del Carlino, giugno 2026).
+        Serie B Nazionale (2 gironi da 18): 1ª-6ª playoff, 7ª-12ª play-in, 13ª salva, 14ª-17ª playout, 18ª retrocessa (stampa locale, 2026). Se la Lega pubblica una formula diversa, si cambiano in un solo punto del codice.</li>
+      <li><b>Risultati e parziali</b>: dal tabellino ufficiale di ogni partita; i parziali sono quelli per quarto (S1, S2 = supplementari). <b>Calendario</b>: date, orari e palazzetti dal calendario ufficiale.</li>
+      <li><b>Tabellino</b>: tutti i giocatori, anche chi ha giocato meno di 5' (che però non entra nelle classifiche). "Migliore in campo" = voto più alto della partita con i pesi attuali.</li>
+      <li><b>Statistiche di squadra</b>: medie a partita di tutti i giocatori; TS% sul totale dei tiri della squadra.</li>
+      <li><b>Aggiornamenti</b>: oltre al lunedì alle 9:30, il sito si aggiorna anche il sabato e la domenica sera e il mercoledì sera, così risultati e prossime partite compaiono prima.</li>
+    </ul></div>`;
+}
+
 /* ---------- navigazione ---------- */
-const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["adv","Costruisci","costruisci"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
+const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["adv","Costruisci","costruisci"],["camp","Campionato","campionato"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
 function drawTabs() {
   $("#tabs").innerHTML = TABS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${view === v}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => {
@@ -1018,8 +1248,9 @@ function drawTabs() {
 function refresh() { const y = scrollY; render(); scrollTo(0, y); }
 function render() {
   if (!D) return;
-  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  const fn = {s:viewSeason, g:viewRound, top:viewTop, adv:() => viewAdvisor(viewArg), t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
+  const tv = {m:"camp", sq:"camp"}[view] || view;
+  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === tv));
+  const fn = {s:viewSeason, g:viewRound, top:viewTop, adv:() => viewAdvisor(viewArg), camp:viewCamp, m:() => viewGame(viewArg), sq:() => viewTeamPage(viewArg), t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
   fn();
 }
 function parseHash() {
@@ -1036,13 +1267,17 @@ async function route(force) {
   if (h.startsWith("come")) { v = "c"; anchor = h === "come" ? null : h; }
   else if (h.startsWith("giornata")) { v = "g"; const n = +h.split("-")[1]; if (n) gRound = n; }
   else if (h === "squadre") v = "t";
+  else if (h === "campionato") { v = "camp"; campSub = "cl"; arg = "cl"; }
+  else if (h.startsWith("calendario")) { v = "camp"; campSub = "ri"; const n = +h.split("-")[1]; if (n) campRound = n; arg = "ri" + (n || ""); }
+  else if (h.startsWith("partita-")) { v = "m"; arg = h.slice(8); }
+  else if (h.startsWith("squadra-")) { v = "sq"; arg = h.slice(8); }
   else if (h === "top") v = "top";
   else if (h.startsWith("costruisci")) { v = "adv"; arg = h.slice(11) || null; }
   else if (h.startsWith("confronta")) { v = "x"; arg = h.slice(10); }
   else if (h.startsWith("giocatore-")) { v = "p"; arg = h.slice(10).split("-")[0]; }
   const same = v === view && arg === viewArg && !force && app.firstElementChild && !app.firstElementChild.classList.contains("loading");
   view = v; viewArg = arg;
-  if (!same || v === "p" || v === "x" || v === "adv") { render(); if (!anchor) scrollTo(0, 0); }
+  if (!same || ["p", "x", "adv", "m", "sq", "camp"].includes(v)) { render(); if (!anchor) scrollTo(0, 0); }
   if (anchor) { const el = document.getElementById(anchor); if (el) el.scrollIntoView({block:"start"}); }
 }
 addEventListener("hashchange", () => route());

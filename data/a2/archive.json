@@ -660,7 +660,25 @@
    "diretta_mid": "dMwkbksB",
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/forl-d6jNplRL/?mid=dMwkbksB",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     27
+    ],
+    [
+     8,
+     21
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     22,
+     21
+    ]
+   ]
   },
   "ita2_401": {
    "id": "ita2_401",
@@ -1308,7 +1326,25 @@
    "diretta_mid": "SncPsUdU",
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/ruvo-di-puglia-G48YQjCC/?mid=SncPsUdU",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     16,
+     25
+    ],
+    [
+     24,
+     14
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     30,
+     19
+    ]
+   ]
   },
   "ita2_400": {
    "id": "ita2_400",
@@ -1954,7 +1990,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/vigevano-AeuSHHvA/?mid=n9e9oCc5",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     29,
+     10
+    ],
+    [
+     26,
+     16
+    ],
+    [
+     14,
+     23
+    ],
+    [
+     18,
+     20
+    ]
+   ]
   },
   "ita2_402": {
    "id": "ita2_402",
@@ -2626,7 +2680,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/scavolini-spar-UucTrDe9/tramec-cento-2smXlHO8/?mid=O8us0BCb",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     14,
+     31
+    ],
+    [
+     25,
+     25
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     23,
+     20
+    ]
+   ]
   },
   "ita2_404": {
    "id": "ita2_404",
@@ -3272,7 +3344,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/juvi-cremona-j5ssfpdF/?mid=ru1xXCrC",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     15
+    ],
+    [
+     14,
+     17
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     14,
+     18
+    ]
+   ]
   },
   "ita2_405": {
    "id": "ita2_405",
@@ -3970,7 +4060,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/pistoia-82eS0xuN/?mid=j54pVjDO",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     11,
+     15
+    ],
+    [
+     15,
+     13
+    ]
+   ]
   },
   "ita2_406": {
    "id": "ita2_406",
@@ -4616,7 +4724,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/sassari-CQMh2ve4/urania-milano-v9FGemDi/?mid=tUqfkfbt",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     18
+    ],
+    [
+     12,
+     20
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     22,
+     13
+    ]
+   ]
   },
   "ita2_407": {
    "id": "ita2_407",
@@ -5211,7 +5337,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/rimini-WWYB2bAA/?mid=Esr2mYSh",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     20
+    ],
+    [
+     18,
+     14
+    ],
+    [
+     13,
+     28
+    ],
+    [
+     7,
+     22
+    ]
+   ]
   },
   "ita2_408": {
    "id": "ita2_408",
@@ -5857,7 +6001,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/sebastiani-rieti-nm7HjKq9/?mid=fZbHqjSH",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     18
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     18,
+     15
+    ]
+   ]
   },
   "ita2_409": {
    "id": "ita2_409",
@@ -6529,7 +6691,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/mestre-bVA28QBi/?mid=IBxZ1Xsn",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     23
+    ],
+    [
+     26,
+     19
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     5,
+     16
+    ]
+   ]
   },
   "ita2_412": {
    "id": "ita2_412",
@@ -7175,7 +7355,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/tramec-cento-2smXlHO8/?mid=pKi3Cu2L",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     31,
+     18
+    ],
+    [
+     16,
+     19
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     15,
+     17
+    ]
+   ]
   },
   "ita2_413": {
    "id": "ita2_413",
@@ -7873,7 +8071,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/mestre-bVA28QBi/?mid=G2rZ6JPr",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     9,
+     19
+    ],
+    [
+     11,
+     22
+    ],
+    [
+     12,
+     26
+    ],
+    [
+     17,
+     21
+    ]
+   ]
   },
   "ita2_419": {
    "id": "ita2_419",
@@ -8549,7 +8765,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/sebastiani-rieti-nm7HjKq9/vigevano-AeuSHHvA/?mid=C6geE1X8",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     24
+    ],
+    [
+     17,
+     26
+    ],
+    [
+     15,
+     16
+    ],
+    [
+     17,
+     13
+    ]
+   ]
   },
   "ita2_410": {
    "id": "ita2_410",
@@ -9195,7 +9429,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/urania-milano-v9FGemDi/?mid=M5MUASQG",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     29,
+     21
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     15,
+     21
+    ]
+   ]
   },
   "ita2_411": {
    "id": "ita2_411",
@@ -9841,7 +10093,25 @@
    "pm_tries": 3,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/fortitudo-bologna-lQBKDgtj/?mid=0InAjbu2",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     26
+    ],
+    [
+     17,
+     16
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     22,
+     15
+    ]
+   ]
   },
   "ita2_414": {
    "id": "ita2_414",
@@ -10513,7 +10783,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/scavolini-spar-UucTrDe9/?mid=4nscdTBN",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     23
+    ],
+    [
+     21,
+     18
+    ],
+    [
+     15,
+     26
+    ],
+    [
+     27,
+     17
+    ]
+   ]
   },
   "ita2_415": {
    "id": "ita2_415",
@@ -11161,7 +11449,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/pistoia-82eS0xuN/?mid=zVXSj7Zp",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     30
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     14,
+     17
+    ]
+   ]
   },
   "ita2_416": {
    "id": "ita2_416",
@@ -11807,7 +12113,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/rimini-WWYB2bAA/?mid=SOKEEARi",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     23
+    ],
+    [
+     22,
+     11
+    ],
+    [
+     11,
+     21
+    ],
+    [
+     16,
+     18
+    ]
+   ]
   },
   "ita2_417": {
    "id": "ita2_417",
@@ -12479,7 +12803,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/ruvo-di-puglia-G48YQjCC/?mid=EuJMCld4",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     23
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     22,
+     18
+    ],
+    [
+     19,
+     26
+    ]
+   ]
   },
   "ita2_418": {
    "id": "ita2_418",
@@ -13125,7 +13467,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/sassari-CQMh2ve4/?mid=hhq2hKAk",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     16,
+     28
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     21,
+     19
+    ]
+   ]
   },
   "ita2_424": {
    "id": "ita2_424",
@@ -13773,7 +14133,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/sassari-CQMh2ve4/?mid=KdSUFE8D",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     25
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     15,
+     19
+    ],
+    [
+     11,
+     18
+    ]
+   ]
   },
   "ita2_425": {
    "id": "ita2_425",
@@ -14393,7 +14771,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/urania-milano-v9FGemDi/?mid=CjFGwI0K",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     21
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     21,
+     36
+    ],
+    [
+     22,
+     19
+    ]
+   ]
   },
   "ita2_420": {
    "id": "ita2_420",
@@ -15013,7 +15409,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/forl-d6jNplRL/?mid=OSos5cfe",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     19
+    ],
+    [
+     24,
+     21
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     21,
+     18
+    ]
+   ]
   },
   "ita2_422": {
    "id": "ita2_422",
@@ -15712,7 +16126,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/tramec-cento-2smXlHO8/vigevano-AeuSHHvA/?mid=6ZLEJd9l",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     27
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     29,
+     21
+    ],
+    [
+     24,
+     19
+    ]
+   ]
   },
   "ita2_423": {
    "id": "ita2_423",
@@ -16384,7 +16816,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/libertas-livorno-YXeaXGU2/?mid=EaPMHzv1",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     16,
+     25
+    ],
+    [
+     24,
+     23
+    ],
+    [
+     18,
+     13
+    ],
+    [
+     15,
+     14
+    ]
+   ]
   },
   "ita2_426": {
    "id": "ita2_426",
@@ -16979,7 +17429,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/montecatini-hj2DBrba/?mid=rZ5nYeOs",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     18
+    ],
+    [
+     16,
+     31
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     25,
+     19
+    ]
+   ]
   },
   "ita2_427": {
    "id": "ita2_427",
@@ -17625,7 +18093,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/scavolini-spar-UucTrDe9/?mid=ja9fWZhf",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     24
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     21,
+     17
+    ]
+   ]
   },
   "ita2_428": {
    "id": "ita2_428",
@@ -18297,7 +18783,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/sebastiani-rieti-nm7HjKq9/?mid=dtpk3yP7",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     23
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     12,
+     12
+    ],
+    [
+     21,
+     20
+    ]
+   ]
   },
   "ita2_429": {
    "id": "ita2_429",
@@ -18969,7 +19473,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/cividale-xK4ZWDfJ/?mid=A3zqPIoR",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     25
+    ],
+    [
+     15,
+     10
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     19,
+     7
+    ]
+   ]
   },
   "ita2_421": {
    "id": "ita2_421",
@@ -19667,7 +20189,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/rimini-WWYB2bAA/?mid=2wXzRvHE",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     28,
+     16
+    ],
+    [
+     4,
+     19
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     24,
+     10
+    ]
+   ]
   },
   "ita2_433": {
    "id": "ita2_433",
@@ -20322,7 +20862,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/cividale-xK4ZWDfJ/?mid=CALGr4rH",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     13,
+     31
+    ],
+    [
+     16,
+     20
+    ],
+    [
+     14,
+     14
+    ],
+    [
+     19,
+     12
+    ]
+   ]
   },
   "ita2_431": {
    "id": "ita2_431",
@@ -20969,7 +21527,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/brindisi-YZNl3Kub/?mid=4QREOrio",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     20
+    ],
+    [
+     24,
+     22
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     12,
+     23
+    ]
+   ]
   },
   "ita2_439": {
    "id": "ita2_439",
@@ -21563,7 +22139,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/sassari-CQMh2ve4/tramec-cento-2smXlHO8/?mid=WWJ0nnqh",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     20
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     13,
+     22
+    ],
+    [
+     20,
+     16
+    ]
+   ]
   },
   "ita2_430": {
    "id": "ita2_430",
@@ -22209,7 +22803,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/montecatini-hj2DBrba/?mid=St2ZrDx0",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     20
+    ],
+    [
+     27,
+     20
+    ],
+    [
+     25,
+     10
+    ],
+    [
+     19,
+     19
+    ]
+   ]
   },
   "ita2_435": {
    "id": "ita2_435",
@@ -22855,7 +23467,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/urania-milano-v9FGemDi/?mid=dvL9SihJ",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     19
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     28,
+     19
+    ],
+    [
+     23,
+     18
+    ]
+   ]
   },
   "ita2_432": {
    "id": "ita2_432",
@@ -23553,7 +24183,25 @@
    "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/juvi-cremona-j5ssfpdF/?mid=vcN8pQD4",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     27
+    ],
+    [
+     16,
+     25
+    ],
+    [
+     35,
+     20
+    ],
+    [
+     24,
+     17
+    ]
+   ]
   },
   "ita2_434": {
    "id": "ita2_434",
@@ -24199,7 +24847,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/sebastiani-rieti-nm7HjKq9/?mid=OC72UDN6",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     11
+    ],
+    [
+     30,
+     33
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     25,
+     12
+    ]
+   ]
   },
   "ita2_436": {
    "id": "ita2_436",
@@ -24872,7 +25538,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/vigevano-AeuSHHvA/?mid=OpDejepQ",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     18
+    ],
+    [
+     27,
+     15
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     20,
+     17
+    ]
+   ]
   },
   "ita2_437": {
    "id": "ita2_437",
@@ -25518,7 +26202,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/rimini-WWYB2bAA/?mid=KGbRpZ7m",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     16
+    ],
+    [
+     26,
+     23
+    ],
+    [
+     29,
+     17
+    ],
+    [
+     16,
+     20
+    ]
+   ]
   },
   "ita2_438": {
    "id": "ita2_438",
@@ -26164,7 +26866,25 @@
    "pm_tries": 3,
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/scavolini-spar-UucTrDe9/?mid=Yw5ssi7C",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     13
+    ],
+    [
+     31,
+     27
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     13,
+     24
+    ]
+   ]
   },
   "ita2_440": {
    "id": "ita2_440",
@@ -26810,7 +27530,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/montecatini-hj2DBrba/?mid=OWqvqYgc",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     11
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     21,
+     26
+    ]
+   ]
   },
   "ita2_441": {
    "id": "ita2_441",
@@ -27482,7 +28220,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/tramec-cento-2smXlHO8/?mid=O45gujgM",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     10,
+     24
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     20,
+     23
+    ],
+    [
+     9,
+     24
+    ]
+   ]
   },
   "ita2_443": {
    "id": "ita2_443",
@@ -28128,7 +28884,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/ruvo-di-puglia-G48YQjCC/?mid=f7nJeBw3",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     12
+    ],
+    [
+     21,
+     26
+    ],
+    [
+     26,
+     8
+    ],
+    [
+     22,
+     25
+    ]
+   ]
   },
   "ita2_444": {
    "id": "ita2_444",
@@ -28826,7 +29600,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/urania-milano-v9FGemDi/?mid=SKpRgk8F",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     26,
+     19
+    ],
+    [
+     19,
+     13
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     21,
+     22
+    ]
+   ]
   },
   "ita2_445": {
    "id": "ita2_445",
@@ -29498,7 +30290,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/scavolini-spar-UucTrDe9/?mid=EyqZiTxS",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     22,
+     21
+    ],
+    [
+     20,
+     18
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     21,
+     14
+    ]
+   ]
   },
   "ita2_447": {
    "id": "ita2_447",
@@ -30144,7 +30954,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/rimini-WWYB2bAA/sassari-CQMh2ve4/?mid=U9AfyMzi",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     22
+    ],
+    [
+     16,
+     28
+    ],
+    [
+     14,
+     16
+    ],
+    [
+     17,
+     18
+    ]
+   ]
   },
   "ita2_442": {
    "id": "ita2_442",
@@ -30790,7 +31618,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/libertas-livorno-YXeaXGU2/?mid=S0fXX7od",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     17,
+     16
+    ],
+    [
+     27,
+     17
+    ],
+    [
+     25,
+     11
+    ],
+    [
+     16,
+     15
+    ]
+   ]
   },
   "ita2_446": {
    "id": "ita2_446",
@@ -31436,7 +32282,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/sebastiani-rieti-nm7HjKq9/?mid=bRJOtrDT",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     17
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     13,
+     15
+    ],
+    [
+     21,
+     11
+    ]
+   ]
   },
   "ita2_449": {
    "id": "ita2_449",
@@ -32031,7 +32895,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/vigevano-AeuSHHvA/?mid=KziPZTGq",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     20
+    ],
+    [
+     23,
+     20
+    ],
+    [
+     17,
+     21
+    ],
+    [
+     19,
+     13
+    ]
+   ]
   },
   "ita2_448": {
    "id": "ita2_448",
@@ -32704,7 +33586,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/caserta-tQh2cMeM/?mid=WdmnsCO9",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     11,
+     13
+    ],
+    [
+     24,
+     16
+    ],
+    [
+     23,
+     15
+    ],
+    [
+     14,
+     22
+    ]
+   ]
   },
   "ita2_453": {
    "id": "ita2_453",
@@ -33376,7 +34276,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/urania-milano-v9FGemDi/?mid=fXHpappe",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     17
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     17,
+     15
+    ],
+    [
+     23,
+     16
+    ]
+   ]
   },
   "ita2_450": {
    "id": "ita2_450",
@@ -34074,7 +34992,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/vigevano-AeuSHHvA/?mid=pKZ4n70k",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     17
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     22,
+     28
+    ]
+   ]
   },
   "ita2_452": {
    "id": "ita2_452",
@@ -34720,7 +35656,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/mestre-bVA28QBi/?mid=n7Ex16Fr",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     26,
+     17
+    ],
+    [
+     15,
+     18
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     20,
+     13
+    ]
+   ]
   },
   "ita2_454": {
    "id": "ita2_454",
@@ -35366,7 +36320,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/pistoia-82eS0xuN/?mid=2cLhcOE7",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     21
+    ],
+    [
+     21,
+     15
+    ],
+    [
+     12,
+     14
+    ],
+    [
+     19,
+     25
+    ]
+   ]
   },
   "ita2_456": {
    "id": "ita2_456",
@@ -35986,7 +36958,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/tramec-cento-2smXlHO8/?mid=QipB2Jjm",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     14
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     13,
+     26
+    ],
+    [
+     16,
+     25
+    ]
+   ]
   },
   "ita2_457": {
    "id": "ita2_457",
@@ -36606,7 +37596,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/scavolini-spar-UucTrDe9/?mid=YHmJ0cLa",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     20
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     17,
+     14
+    ]
+   ]
   },
   "ita2_458": {
    "id": "ita2_458",
@@ -37278,7 +38286,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/rimini-WWYB2bAA/sebastiani-rieti-nm7HjKq9/?mid=IXXCpoV1",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     32,
+     25
+    ],
+    [
+     28,
+     14
+    ],
+    [
+     10,
+     14
+    ],
+    [
+     26,
+     20
+    ]
+   ]
   },
   "ita2_459": {
    "id": "ita2_459",
@@ -37925,7 +38951,25 @@
    "diretta_mid": "jyT66SiL",
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/sassari-CQMh2ve4/?mid=jyT66SiL",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     15
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     21,
+     16
+    ],
+    [
+     22,
+     20
+    ]
+   ]
   },
   "ita2_455": {
    "id": "ita2_455",
@@ -38597,7 +39641,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/libertas-livorno-YXeaXGU2/?mid=fi8vLR6E",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     31
+    ],
+    [
+     22,
+     26
+    ],
+    [
+     23,
+     23
+    ],
+    [
+     23,
+     12
+    ]
+   ]
   },
   "ita2_451": {
    "id": "ita2_451",
@@ -39243,7 +40305,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/brindisi-YZNl3Kub/?mid=pvQb8lN8",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     19
+    ],
+    [
+     24,
+     18
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     15,
+     10
+    ]
+   ]
   },
   "ita2_464": {
    "id": "ita2_464",
@@ -39863,7 +40943,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/rimini-WWYB2bAA/urania-milano-v9FGemDi/?mid=EekZdFKO",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     16,
+     24
+    ],
+    [
+     12,
+     25
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     21,
+     19
+    ]
+   ]
   },
   "ita2_461": {
    "id": "ita2_461",
@@ -40537,7 +41635,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/tramec-cento-2smXlHO8/?mid=hO7OTekn",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     16
+    ],
+    [
+     13,
+     21
+    ],
+    [
+     21,
+     23
+    ],
+    [
+     12,
+     14
+    ]
+   ]
   },
   "ita2_463": {
    "id": "ita2_463",
@@ -41158,7 +42274,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/mestre-bVA28QBi/?mid=6VoRbyjC",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     24
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     13,
+     16
+    ],
+    [
+     21,
+     8
+    ]
+   ]
   },
   "ita2_460": {
    "id": "ita2_460",
@@ -41805,7 +42939,25 @@
    "pm_tries": 3,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/scavolini-spar-UucTrDe9/?mid=jeZ6BEZH",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     19
+    ],
+    [
+     27,
+     18
+    ],
+    [
+     16,
+     13
+    ],
+    [
+     15,
+     20
+    ]
+   ]
   },
   "ita2_462": {
    "id": "ita2_462",
@@ -42451,7 +43603,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/ruvo-di-puglia-G48YQjCC/?mid=Y19vQDlB",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     28,
+     24
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     19,
+     14
+    ],
+    [
+     24,
+     19
+    ]
+   ]
   },
   "ita2_465": {
    "id": "ita2_465",
@@ -43071,7 +44241,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/pistoia-82eS0xuN/?mid=2iUrHI5t",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     16
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     13,
+     12
+    ]
+   ]
   },
   "ita2_466": {
    "id": "ita2_466",
@@ -43744,7 +44932,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/sebastiani-rieti-nm7HjKq9/?mid=z5SjFdzg",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     16
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     14,
+     7
+    ],
+    [
+     23,
+     19
+    ]
+   ]
   },
   "ita2_467": {
    "id": "ita2_467",
@@ -44442,7 +45648,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/sassari-CQMh2ve4/?mid=rVVbDz55",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     19
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     29,
+     19
+    ],
+    [
+     28,
+     21
+    ]
+   ]
   },
   "ita2_469": {
    "id": "ita2_469",
@@ -45140,7 +46364,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/vigevano-AeuSHHvA/?mid=0lBWRZJb",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     22
+    ],
+    [
+     29,
+     31
+    ],
+    [
+     8,
+     17
+    ],
+    [
+     21,
+     17
+    ]
+   ]
   },
   "ita2_468": {
    "id": "ita2_468",
@@ -45814,7 +47056,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/montecatini-hj2DBrba/?mid=O8XE9h4U",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     15
+    ],
+    [
+     23,
+     12
+    ],
+    [
+     13,
+     10
+    ],
+    [
+     15,
+     11
+    ]
+   ]
   },
   "ita2_475": {
    "id": "ita2_475",
@@ -46460,7 +47720,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/tramec-cento-2smXlHO8/?mid=EVmqgCIc",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     11
+    ],
+    [
+     23,
+     21
+    ],
+    [
+     15,
+     14
+    ],
+    [
+     15,
+     17
+    ]
+   ]
   },
   "ita2_473": {
    "id": "ita2_473",
@@ -47132,7 +48410,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/sassari-CQMh2ve4/?mid=xjARzV2T",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     14,
+     15
+    ],
+    [
+     22,
+     25
+    ],
+    [
+     13,
+     17
+    ],
+    [
+     21,
+     10
+    ]
+   ]
   },
   "ita2_470": {
    "id": "ita2_470",
@@ -47726,7 +49022,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/urania-milano-v9FGemDi/?mid=tSCnOiJN",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     20
+    ],
+    [
+     21,
+     21
+    ],
+    [
+     25,
+     14
+    ],
+    [
+     12,
+     11
+    ]
+   ]
   },
   "ita2_471": {
    "id": "ita2_471",
@@ -48373,7 +49687,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/forl-d6jNplRL/?mid=ln53tZYi",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     20
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     29,
+     23
+    ],
+    [
+     13,
+     22
+    ]
+   ]
   },
   "ita2_477": {
    "id": "ita2_477",
@@ -48993,7 +50325,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/scavolini-spar-UucTrDe9/?mid=hrEOYsXr",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     22,
+     22
+    ],
+    [
+     18,
+     30
+    ],
+    [
+     19,
+     12
+    ],
+    [
+     14,
+     21
+    ]
+   ]
   },
   "ita2_472": {
    "id": "ita2_472",
@@ -49665,7 +51015,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/caserta-tQh2cMeM/?mid=4xCJxiYG",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     22
+    ],
+    [
+     22,
+     22
+    ],
+    [
+     16,
+     22
+    ],
+    [
+     13,
+     16
+    ]
+   ]
   },
   "ita2_474": {
    "id": "ita2_474",
@@ -50313,7 +51681,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/juvi-cremona-j5ssfpdF/?mid=nPecV8Qj",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     26,
+     13
+    ],
+    [
+     15,
+     9
+    ],
+    [
+     15,
+     25
+    ],
+    [
+     29,
+     15
+    ]
+   ]
   },
   "ita2_478": {
    "id": "ita2_478",
@@ -51011,7 +52397,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/rimini-WWYB2bAA/vigevano-AeuSHHvA/?mid=dhIHIVto",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     24
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     22,
+     14
+    ],
+    [
+     17,
+     12
+    ]
+   ]
   },
   "ita2_479": {
    "id": "ita2_479",
@@ -51657,7 +53061,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/sebastiani-rieti-nm7HjKq9/?mid=dC8BvD34",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     10,
+     17
+    ],
+    [
+     17,
+     11
+    ],
+    [
+     15,
+     24
+    ],
+    [
+     21,
+     16
+    ]
+   ]
   },
   "ita2_476": {
    "id": "ita2_476",
@@ -52303,7 +53725,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/pistoia-82eS0xuN/?mid=nqniijmA",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     14
+    ],
+    [
+     22,
+     12
+    ],
+    [
+     16,
+     31
+    ],
+    [
+     15,
+     29
+    ]
+   ]
   },
   "ita2_480": {
    "id": "ita2_480",
@@ -52923,7 +54363,29 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/urania-milano-v9FGemDi/?mid=buHWWL1e",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     32,
+     23
+    ],
+    [
+     17,
+     26
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     11,
+     3
+    ]
+   ]
   },
   "ita2_481": {
    "id": "ita2_481",
@@ -53595,7 +55057,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/tramec-cento-2smXlHO8/?mid=ba7Qh3OE",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     17,
+     16
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     23,
+     27
+    ],
+    [
+     18,
+     19
+    ]
+   ]
   },
   "ita2_482": {
    "id": "ita2_482",
@@ -54242,7 +55722,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/rimini-WWYB2bAA/?mid=2ed4oLGl",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     24
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     24,
+     13
+    ]
+   ]
   },
   "ita2_484": {
    "id": "ita2_484",
@@ -54940,7 +56438,25 @@
    "pm_tries": 3,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/mestre-bVA28QBi/?mid=rmDJswGD",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     26,
+     15
+    ],
+    [
+     18,
+     23
+    ],
+    [
+     22,
+     23
+    ],
+    [
+     13,
+     20
+    ]
+   ]
   },
   "ita2_485": {
    "id": "ita2_485",
@@ -55586,7 +57102,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/pistoia-82eS0xuN/?mid=zs055t8K",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     22
+    ],
+    [
+     15,
+     15
+    ],
+    [
+     20,
+     13
+    ],
+    [
+     22,
+     20
+    ]
+   ]
   },
   "ita2_487": {
    "id": "ita2_487",
@@ -56232,7 +57766,29 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/sassari-CQMh2ve4/scavolini-spar-UucTrDe9/?mid=CMgqbb0f",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     25
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     19,
+     19
+    ],
+    [
+     17,
+     20
+    ],
+    [
+     17,
+     8
+    ]
+   ]
   },
   "ita2_488": {
    "id": "ita2_488",
@@ -56878,7 +58434,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/fortitudo-bologna-lQBKDgtj/?mid=WhFvVaW7",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     24
+    ],
+    [
+     16,
+     14
+    ],
+    [
+     20,
+     16
+    ],
+    [
+     14,
+     24
+    ]
+   ]
   },
   "ita2_483": {
    "id": "ita2_483",
@@ -57524,7 +59098,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/libertas-livorno-YXeaXGU2/?mid=zN9Bqao1",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     22
+    ],
+    [
+     18,
+     19
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     27,
+     20
+    ]
+   ]
   },
   "ita2_486": {
    "id": "ita2_486",
@@ -58170,7 +59762,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/sebastiani-rieti-nm7HjKq9/?mid=6Pjy0KVs",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     13
+    ],
+    [
+     12,
+     13
+    ],
+    [
+     23,
+     19
+    ],
+    [
+     22,
+     17
+    ]
+   ]
   },
   "ita2_489": {
    "id": "ita2_489",
@@ -58816,7 +60426,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/vigevano-AeuSHHvA/?mid=6PAYjsgR",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     22,
+     18
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     17,
+     10
+    ],
+    [
+     15,
+     13
+    ]
+   ]
   },
   "ita2_494": {
    "id": "ita2_494",
@@ -59436,7 +61064,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/urania-milano-v9FGemDi/?mid=p0Lxi2AO",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     14
+    ],
+    [
+     16,
+     13
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     12,
+     28
+    ]
+   ]
   },
   "ita2_498": {
    "id": "ita2_498",
@@ -60056,7 +61702,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/ruvo-di-puglia-G48YQjCC/?mid=h0eafGaJ",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     10,
+     26
+    ],
+    [
+     22,
+     16
+    ],
+    [
+     18,
+     10
+    ],
+    [
+     20,
+     22
+    ]
+   ]
   },
   "ita2_490": {
    "id": "ita2_490",
@@ -60754,7 +62418,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/sebastiani-rieti-nm7HjKq9/?mid=pzhidxV6",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     29,
+     14
+    ],
+    [
+     22,
+     20
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     19,
+     26
+    ]
+   ]
   },
   "ita2_491": {
    "id": "ita2_491",
@@ -61401,7 +63083,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/tramec-cento-2smXlHO8/?mid=MZZr2SIP",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     17,
+     18
+    ],
+    [
+     18,
+     20
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     27,
+     21
+    ]
+   ]
   },
   "ita2_492": {
    "id": "ita2_492",
@@ -62073,7 +63773,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/forl-d6jNplRL/?mid=4MJMfpBa",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     20
+    ],
+    [
+     22,
+     13
+    ],
+    [
+     30,
+     27
+    ],
+    [
+     18,
+     19
+    ]
+   ]
   },
   "ita2_493": {
    "id": "ita2_493",
@@ -62719,7 +64437,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/mestre-bVA28QBi/?mid=CnNUhOuC",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     17,
+     21
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     19,
+     17
+    ]
+   ]
   },
   "ita2_495": {
    "id": "ita2_495",
@@ -63365,7 +65101,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/montecatini-hj2DBrba/?mid=zP0nB5et",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     14,
+     17
+    ],
+    [
+     13,
+     25
+    ],
+    [
+     13,
+     20
+    ],
+    [
+     18,
+     16
+    ]
+   ]
   },
   "ita2_496": {
    "id": "ita2_496",
@@ -64038,7 +65792,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/scavolini-spar-UucTrDe9/vigevano-AeuSHHvA/?mid=SWIg9qQh",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     24
+    ],
+    [
+     22,
+     14
+    ],
+    [
+     13,
+     27
+    ],
+    [
+     9,
+     13
+    ]
+   ]
   },
   "ita2_497": {
    "id": "ita2_497",
@@ -64736,7 +66508,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/rimini-WWYB2bAA/?mid=0pH17Nf5",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     19
+    ],
+    [
+     23,
+     16
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     25,
+     32
+    ]
+   ]
   },
   "ita2_499": {
    "id": "ita2_499",
@@ -65382,7 +67172,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/sassari-CQMh2ve4/?mid=I5LEd6tm",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     12
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     13,
+     19
+    ],
+    [
+     21,
+     13
+    ]
+   ]
   },
   "ita2_502": {
    "id": "ita2_502",
@@ -66054,7 +67862,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/cividale-xK4ZWDfJ/?mid=0pyq7E0M",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     17
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     17,
+     19
+    ]
+   ]
   },
   "ita2_508": {
    "id": "ita2_508",
@@ -66700,7 +68526,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/rimini-WWYB2bAA/?mid=E9nsmg9j",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     10,
+     21
+    ],
+    [
+     13,
+     13
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     11,
+     20
+    ]
+   ]
   },
   "ita2_501": {
    "id": "ita2_501",
@@ -67372,7 +69216,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/tramec-cento-2smXlHO8/?mid=63ZSAd1c",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     35,
+     23
+    ],
+    [
+     14,
+     24
+    ],
+    [
+     23,
+     26
+    ],
+    [
+     19,
+     22
+    ]
+   ]
   },
   "ita2_505": {
    "id": "ita2_505",
@@ -67992,7 +69854,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/montecatini-hj2DBrba/scavolini-spar-UucTrDe9/?mid=UJH8NZp3",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     26
+    ],
+    [
+     16,
+     17
+    ],
+    [
+     27,
+     11
+    ],
+    [
+     15,
+     26
+    ]
+   ]
   },
   "ita2_506": {
    "id": "ita2_506",
@@ -68612,7 +70492,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/pistoia-82eS0xuN/?mid=2XFGLDFF",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     28
+    ],
+    [
+     20,
+     15
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     15,
+     16
+    ]
+   ]
   },
   "ita2_507": {
    "id": "ita2_507",
@@ -69258,7 +71156,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/sebastiani-rieti-nm7HjKq9/urania-milano-v9FGemDi/?mid=AcJOJipS",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     16
+    ],
+    [
+     14,
+     18
+    ],
+    [
+     17,
+     10
+    ],
+    [
+     15,
+     19
+    ]
+   ]
   },
   "ita2_509": {
    "id": "ita2_509",
@@ -69956,7 +71872,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/vigevano-AeuSHHvA/?mid=hKXz9zW9",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     23
+    ],
+    [
+     26,
+     28
+    ],
+    [
+     23,
+     18
+    ],
+    [
+     28,
+     15
+    ]
+   ]
   },
   "ita2_500": {
    "id": "ita2_500",
@@ -70603,7 +72537,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/ruvo-di-puglia-G48YQjCC/?mid=8AK951PH",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     32,
+     17
+    ],
+    [
+     26,
+     14
+    ],
+    [
+     37,
+     21
+    ],
+    [
+     13,
+     18
+    ]
+   ]
   },
   "ita2_503": {
    "id": "ita2_503",
@@ -71301,7 +73253,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/mestre-bVA28QBi/?mid=dGME1hOq",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     20
+    ],
+    [
+     23,
+     21
+    ],
+    [
+     17,
+     28
+    ],
+    [
+     24,
+     21
+    ]
+   ]
   },
   "ita2_504": {
    "id": "ita2_504",
@@ -71973,7 +73943,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/sassari-CQMh2ve4/?mid=4tQMaWhd",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     23
+    ],
+    [
+     17,
+     23
+    ],
+    [
+     22,
+     17
+    ],
+    [
+     13,
+     15
+    ]
+   ]
   },
   "ita2_516": {
    "id": "ita2_516",
@@ -72619,7 +74607,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/rimini-WWYB2bAA/scavolini-spar-UucTrDe9/?mid=OvdyoUrR",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     31,
+     14
+    ],
+    [
+     27,
+     19
+    ],
+    [
+     20,
+     21
+    ],
+    [
+     13,
+     17
+    ]
+   ]
   },
   "ita2_513": {
    "id": "ita2_513",
@@ -73265,7 +75271,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/sebastiani-rieti-nm7HjKq9/?mid=IN2ZQ8ie",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     15,
+     16
+    ],
+    [
+     18,
+     16
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     20,
+     19
+    ]
+   ]
   },
   "ita2_514": {
    "id": "ita2_514",
@@ -73911,7 +75935,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/mestre-bVA28QBi/?mid=OK5sPnM7",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     20,
+     22
+    ],
+    [
+     17,
+     19
+    ],
+    [
+     16,
+     24
+    ],
+    [
+     18,
+     23
+    ]
+   ]
   },
   "ita2_515": {
    "id": "ita2_515",
@@ -74557,7 +76599,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/tramec-cento-2smXlHO8/urania-milano-v9FGemDi/?mid=GEhTnjEE",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     18,
+     18
+    ],
+    [
+     22,
+     15
+    ],
+    [
+     15,
+     24
+    ],
+    [
+     22,
+     17
+    ]
+   ]
   },
   "ita2_511": {
    "id": "ita2_511",
@@ -75229,7 +77289,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/vigevano-AeuSHHvA/?mid=61AmzDU8",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     32,
+     25
+    ],
+    [
+     21,
+     12
+    ],
+    [
+     25,
+     19
+    ],
+    [
+     22,
+     13
+    ]
+   ]
   },
   "ita2_517": {
    "id": "ita2_517",
@@ -75875,7 +77953,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/ruvo-di-puglia-G48YQjCC/?mid=fNn7u86l",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     31,
+     25
+    ],
+    [
+     14,
+     20
+    ],
+    [
+     17,
+     22
+    ],
+    [
+     21,
+     17
+    ]
+   ]
   },
   "ita2_510": {
    "id": "ita2_510",
@@ -76573,7 +78669,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/fortitudo-bologna-lQBKDgtj/juvi-cremona-j5ssfpdF/?mid=ttAfEV7k",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     17
+    ],
+    [
+     25,
+     17
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     19,
+     29
+    ]
+   ]
   },
   "ita2_512": {
    "id": "ita2_512",
@@ -77245,7 +79359,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/montecatini-hj2DBrba/?mid=AcaRSUMr",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     19
+    ],
+    [
+     26,
+     15
+    ],
+    [
+     14,
+     27
+    ],
+    [
+     25,
+     25
+    ]
+   ]
   },
   "ita2_518": {
    "id": "ita2_518",
@@ -77865,7 +79997,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/sassari-CQMh2ve4/?mid=Eg82C9x2",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     22,
+     17
+    ],
+    [
+     18,
+     28
+    ],
+    [
+     26,
+     10
+    ],
+    [
+     23,
+     24
+    ]
+   ]
   },
   "ita2_519": {
    "id": "ita2_519",
@@ -78537,7 +80687,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/libertas-livorno-YXeaXGU2/?mid=ERDeYjaL",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     16,
+     17
+    ],
+    [
+     11,
+     14
+    ],
+    [
+     17,
+     25
+    ],
+    [
+     15,
+     19
+    ]
+   ]
   },
   "ita2_520": {
    "id": "ita2_520",
@@ -79183,7 +81351,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/fortitudo-bologna-lQBKDgtj/?mid=SzoFwny1",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     17
+    ],
+    [
+     9,
+     19
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     16,
+     15
+    ]
+   ]
   },
   "ita2_524": {
    "id": "ita2_524",
@@ -79829,7 +82015,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/basket-torino-OnEloGkb/urania-milano-v9FGemDi/?mid=pWH3yHBU",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     18
+    ],
+    [
+     19,
+     17
+    ],
+    [
+     27,
+     28
+    ],
+    [
+     17,
+     14
+    ]
+   ]
   },
   "ita2_525": {
    "id": "ita2_525",
@@ -80501,7 +82705,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/montecatini-hj2DBrba/?mid=zecDeKdn",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     13,
+     15
+    ],
+    [
+     30,
+     25
+    ],
+    [
+     18,
+     15
+    ],
+    [
+     17,
+     14
+    ]
+   ]
   },
   "ita2_521": {
    "id": "ita2_521",
@@ -81147,7 +83369,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/tramec-cento-2smXlHO8/?mid=vXaYrsDt",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     17,
+     27
+    ],
+    [
+     16,
+     16
+    ],
+    [
+     18,
+     18
+    ],
+    [
+     19,
+     21
+    ]
+   ]
   },
   "ita2_522": {
    "id": "ita2_522",
@@ -81819,7 +84059,29 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/juvi-cremona-j5ssfpdF/sassari-CQMh2ve4/?mid=KA1luaC5",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     26
+    ],
+    [
+     18,
+     12
+    ],
+    [
+     25,
+     22
+    ],
+    [
+     16,
+     18
+    ],
+    [
+     8,
+     6
+    ]
+   ]
   },
   "ita2_523": {
    "id": "ita2_523",
@@ -82465,7 +84727,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/libertas-livorno-YXeaXGU2/ruvo-di-puglia-G48YQjCC/?mid=CIJewwsI",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     27,
+     23
+    ],
+    [
+     22,
+     21
+    ],
+    [
+     24,
+     12
+    ],
+    [
+     16,
+     22
+    ]
+   ]
   },
   "ita2_526": {
    "id": "ita2_526",
@@ -83085,7 +85365,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/scavolini-spar-UucTrDe9/?mid=rL0LgbRb",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     26,
+     20
+    ],
+    [
+     15,
+     23
+    ],
+    [
+     21,
+     25
+    ],
+    [
+     25,
+     13
+    ]
+   ]
   },
   "ita2_527": {
    "id": "ita2_527",
@@ -83731,7 +86029,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/pistoia-82eS0xuN/rimini-WWYB2bAA/?mid=GYbTixdB",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     24,
+     15
+    ],
+    [
+     24,
+     25
+    ],
+    [
+     13,
+     12
+    ],
+    [
+     15,
+     18
+    ]
+   ]
   },
   "ita2_528": {
    "id": "ita2_528",
@@ -84403,7 +86719,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/sebastiani-rieti-nm7HjKq9/?mid=EiqNyQ5D",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     22
+    ],
+    [
+     19,
+     16
+    ],
+    [
+     13,
+     9
+    ],
+    [
+     21,
+     22
+    ]
+   ]
   },
   "ita2_529": {
    "id": "ita2_529",
@@ -85075,7 +87409,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/vigevano-AeuSHHvA/?mid=CpbtsLsg",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     22,
+     20
+    ],
+    [
+     21,
+     9
+    ],
+    [
+     20,
+     19
+    ],
+    [
+     22,
+     21
+    ]
+   ]
   },
   "ita2_532": {
    "id": "ita2_532",
@@ -85721,7 +88073,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/urania-milano-v9FGemDi/?mid=r5MtJEfA",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     12,
+     16
+    ],
+    [
+     15,
+     26
+    ],
+    [
+     17,
+     9
+    ],
+    [
+     20,
+     21
+    ]
+   ]
   },
   "ita2_533": {
    "id": "ita2_533",
@@ -86393,7 +88763,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/pistoia-82eS0xuN/?mid=GWZmHhPM",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     21,
+     15
+    ],
+    [
+     22,
+     24
+    ],
+    [
+     17,
+     17
+    ],
+    [
+     20,
+     15
+    ]
+   ]
   },
   "ita2_530": {
    "id": "ita2_530",
@@ -87091,7 +89479,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/juvi-cremona-j5ssfpdF/?mid=vks94FuH",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     23,
+     16
+    ],
+    [
+     23,
+     25
+    ],
+    [
+     24,
+     24
+    ],
+    [
+     27,
+     14
+    ]
+   ]
   },
   "ita2_531": {
    "id": "ita2_531",
@@ -87737,7 +90143,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/brindisi-YZNl3Kub/fortitudo-bologna-lQBKDgtj/?mid=roWncXXj",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     25,
+     27
+    ],
+    [
+     29,
+     28
+    ],
+    [
+     19,
+     18
+    ],
+    [
+     20,
+     18
+    ]
+   ]
   },
   "ita2_535": {
    "id": "ita2_535",
@@ -88435,7 +90859,25 @@
    "pm_tries": 1,
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/montecatini-hj2DBrba/?mid=YXm7pflo",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     8,
+     18
+    ],
+    [
+     12,
+     8
+    ],
+    [
+     21,
+     20
+    ],
+    [
+     27,
+     14
+    ]
+   ]
   },
   "ita2_538": {
    "id": "ita2_538",
@@ -89081,3430 +91523,4968 @@
    "pm_tries": 3,
    "diretta_url": "https://www.diretta.it/partita/basket/sassari-CQMh2ve4/sebastiani-rieti-nm7HjKq9/?mid=C2uH2gAT",
    "group": null,
-   "code": "ita2"
+   "code": "ita2",
+   "periods": [
+    [
+     19,
+     14
+    ],
+    [
+     26,
+     22
+    ],
+    [
+     10,
+     17
+    ],
+    [
+     23,
+     28
+    ]
+   ]
   }
  },
- "updated": "2026-12-13T16:19:22+00:00",
+ "updated": "2026-12-13T17:38:09+00:00",
  "schedule": [
   {
    "id": "ita2_403",
    "round": 1,
    "group": null,
    "date": "26/09/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 68,
+   "score_away": 85,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_401",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "17:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 92,
+   "score_away": 70,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_400",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 87,
+   "score_away": 69,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_402",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "CMT Orange Tools Pesaro",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 96,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_404",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 59,
+   "score_away": 66,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_405",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 63,
+   "score_away": 62,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_406",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Wegreenit Urania Milano",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 68,
+   "score_away": 70,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_407",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 59,
+   "score_away": 84,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_408",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 73,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_409",
    "round": 1,
    "group": null,
    "date": "27/09/2026",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 57,
+   "score_away": 79,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_412",
    "round": 2,
    "group": null,
    "date": "03/10/2026",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 80,
+   "score_away": 73,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_413",
    "round": 2,
    "group": null,
    "date": "03/10/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 49,
+   "score_away": 88,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_419",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "16:00",
    "home": "Elachem Vigevano 1955",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 64,
+   "score_away": 79,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_410",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 84,
+   "score_away": 81,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_411",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 83,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_414",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 87,
+   "score_away": 84,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_415",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 77,
+   "score_away": 84,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_416",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 72,
+   "score_away": 73,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_417",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 86,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_418",
    "round": 2,
    "group": null,
    "date": "04/10/2026",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 72,
+   "score_away": 81,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_424",
    "round": 3,
    "group": null,
    "date": "10/10/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 74,
+   "score_away": 87,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_425",
    "round": 3,
    "group": null,
    "date": "10/10/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 88,
+   "score_away": 96,
+   "arena": "Pala FitLine"
   },
   {
    "id": "ita2_420",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 94,
+   "score_away": 81,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_422",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 98,
+   "score_away": 88,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_423",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 73,
+   "score_away": 75,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_426",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 96,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_427",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 77,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_428",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 70,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_429",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 59,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_421",
    "round": 3,
    "group": null,
    "date": "11/10/2026",
+   "time": "20:45",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 66,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_433",
    "round": 4,
    "group": null,
    "date": "17/10/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 62,
+   "score_away": 77,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_431",
    "round": 4,
    "group": null,
    "date": "17/10/2026",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 85,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_439",
    "round": 4,
    "group": null,
    "date": "17/10/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 80,
+   "score_away": 70,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_430",
    "round": 4,
    "group": null,
    "date": "17/10/2026",
+   "time": "20:45",
    "home": "Flats Service Fortitudo Bologna",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 91,
+   "score_away": 69,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_435",
    "round": 4,
    "group": null,
    "date": "17/10/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 87,
+   "score_away": 72,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_432",
    "round": 4,
    "group": null,
    "date": "18/10/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 96,
+   "score_away": 89,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_434",
    "round": 4,
    "group": null,
    "date": "18/10/2026",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 93,
+   "score_away": 71,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_436",
    "round": 4,
    "group": null,
    "date": "18/10/2026",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 89,
+   "score_away": 70,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_437",
    "round": 4,
    "group": null,
    "date": "18/10/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 91,
+   "score_away": 76,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_438",
    "round": 4,
    "group": null,
    "date": "18/10/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "CMT Orange Tools Pesaro",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 86,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_440",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 85,
+   "score_away": 74,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_441",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 52,
+   "score_away": 96,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_443",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 93,
+   "score_away": 71,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_444",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 90,
+   "score_away": 72,
+   "arena": "Pala FitLine"
   },
   {
    "id": "ita2_445",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 68,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_447",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 67,
+   "score_away": 84,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_442",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 85,
+   "score_away": 59,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_446",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "21:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 63,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_449",
    "round": 5,
    "group": null,
    "date": "21/10/2026",
+   "time": "21:00",
    "home": "Elachem Vigevano 1955",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 79,
+   "score_away": 74,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_448",
    "round": 5,
    "group": null,
    "date": "24/11/2026",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 72,
+   "score_away": 66,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_453",
    "round": 6,
    "group": null,
    "date": "24/10/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 60,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_450",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 85,
+   "score_away": 93,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_452",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 77,
+   "score_away": 70,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_454",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 72,
+   "score_away": 75,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_456",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 71,
+   "score_away": 77,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_457",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 71,
+   "score_away": 73,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_458",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 96,
+   "score_away": 73,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_459",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 79,
+   "score_away": 63,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_455",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "20:00",
    "home": "Unieuro Forlì",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 87,
+   "score_away": 92,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_451",
    "round": 6,
    "group": null,
    "date": "25/10/2026",
+   "time": "20:45",
    "home": "Valtur Brindisi",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 70,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_464",
    "round": 7,
    "group": null,
    "date": "30/10/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 71,
+   "score_away": 85,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_461",
    "round": 7,
    "group": null,
    "date": "30/10/2026",
+   "time": "21:00",
    "home": "Sella Cento",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 64,
+   "score_away": 74,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_463",
    "round": 7,
    "group": null,
    "date": "31/10/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 63,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_460",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "CMT Orange Tools Pesaro",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 79,
+   "score_away": 70,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_462",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 86,
+   "score_away": 71,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_465",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 64,
+   "score_away": 66,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_466",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 73,
+   "score_away": 65,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_467",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 95,
+   "score_away": 75,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_469",
    "round": 7,
    "group": null,
    "date": "01/11/2026",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 87,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_468",
    "round": 7,
    "group": null,
    "date": "04/11/2026",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 48,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_475",
    "round": 8,
    "group": null,
    "date": "04/11/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 63,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_473",
    "round": 8,
    "group": null,
    "date": "07/11/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 67,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_470",
    "round": 8,
    "group": null,
    "date": "07/11/2026",
+   "time": "20:30",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 66,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_471",
    "round": 8,
    "group": null,
    "date": "07/11/2026",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 80,
+   "score_away": 74,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_477",
    "round": 8,
    "group": null,
    "date": "07/11/2026",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 73,
+   "score_away": 85,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_472",
    "round": 8,
    "group": null,
    "date": "08/11/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 82,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_474",
    "round": 8,
    "group": null,
    "date": "08/11/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 85,
+   "score_away": 62,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_478",
    "round": 8,
    "group": null,
    "date": "08/11/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 68,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_479",
    "round": 8,
    "group": null,
    "date": "08/11/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 63,
+   "score_away": 68,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_476",
    "round": 8,
    "group": null,
    "date": "08/11/2026",
+   "time": "20:45",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 71,
+   "score_away": 86,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_480",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 93,
+   "score_away": 85,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_481",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 77,
+   "score_away": 79,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_482",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 70,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_484",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 79,
+   "score_away": 81,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_485",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Lumos Pistoia Basket",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 70,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_487",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "CMT Orange Tools Pesaro",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 96,
+   "score_away": 87,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_488",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 75,
+   "score_away": 78,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_483",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 81,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_486",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "21:00",
    "home": "RSR Sebastiani Rieti",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 80,
+   "score_away": 62,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_489",
    "round": 9,
    "group": null,
    "date": "11/11/2026",
+   "time": "21:00",
    "home": "Elachem Vigevano 1955",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 75,
+   "score_away": 61,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_494",
    "round": 10,
    "group": null,
    "date": "14/11/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 65,
+   "score_away": 79,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_498",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "17:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 74,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_490",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 89,
+   "score_away": 78,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_491",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 79,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_492",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 91,
+   "score_away": 79,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_493",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 73,
+   "score_away": 85,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_495",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 58,
+   "score_away": 78,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_496",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 67,
+   "score_away": 78,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_497",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 88,
+   "score_away": 79,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_499",
    "round": 10,
    "group": null,
    "date": "15/11/2026",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 67,
+   "score_away": 68,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_502",
    "round": 11,
    "group": null,
    "date": "21/11/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 72,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_508",
    "round": 11,
    "group": null,
    "date": "21/11/2026",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 53,
+   "score_away": 71,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_501",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 91,
+   "score_away": 95,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_505",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 80,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_506",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 81,
+   "score_away": 74,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_507",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 67,
+   "score_away": 63,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_509",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 101,
+   "score_away": 84,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_500",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "20:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 108,
+   "score_away": 70,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_503",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "20:00",
    "home": "Unieuro Forlì",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 89,
+   "score_away": 90,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_504",
    "round": 11,
    "group": null,
    "date": "22/11/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 79,
+   "score_away": 78,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_516",
    "round": 12,
    "group": null,
    "date": "27/11/2026",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "CMT Orange Tools Pesaro",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 91,
+   "score_away": 71,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_513",
    "round": 12,
    "group": null,
    "date": "28/11/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 74,
+   "score_away": 70,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_514",
    "round": 12,
    "group": null,
    "date": "28/11/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Halley Campania Avellino Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 71,
+   "score_away": 88,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_515",
    "round": 12,
    "group": null,
    "date": "28/11/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Sella Cento",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 77,
+   "score_away": 74,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_511",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "17:00",
    "home": "Valtur Brindisi",
    "away": "Elachem Vigevano 1955",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 100,
+   "score_away": 69,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_517",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "17:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 83,
+   "score_away": 84,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_510",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 84,
+   "score_away": 80,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_512",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 84,
+   "score_away": 86,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_518",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 89,
+   "score_away": 79,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_519",
    "round": 12,
    "group": null,
    "date": "29/11/2026",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Libertas Livorno 1947",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 59,
+   "score_away": 75,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_520",
    "round": 13,
    "group": null,
    "date": "05/12/2026",
+   "time": "20:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 64,
+   "score_away": 67,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_524",
    "round": 13,
    "group": null,
    "date": "05/12/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Reale Mutua Torino",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 84,
+   "score_away": 77,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_525",
    "round": 13,
    "group": null,
    "date": "05/12/2026",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Unieuro Forlì",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 69,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_521",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "ProValue Juvecaserta 2021",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 70,
+   "score_away": 82,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_522",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Banco di Sardegna Sassari",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 86,
+   "score_away": 84,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_523",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 89,
+   "score_away": 78,
+   "arena": "PalaMacchia"
   },
   {
    "id": "ita2_526",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Valtur Brindisi",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 87,
+   "score_away": 81,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_527",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Dole Basket Rimini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 70,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_528",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Gemini Mestre",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 76,
+   "score_away": 69,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_529",
    "round": 13,
    "group": null,
    "date": "06/12/2026",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "UEB Gesteco Cividale",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 85,
+   "score_away": 69,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_532",
    "round": 14,
    "group": null,
    "date": "11/12/2026",
+   "time": "21:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Wegreenit Urania Milano",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 64,
+   "score_away": 72,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_533",
    "round": 14,
    "group": null,
    "date": "12/12/2026",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Lumos Pistoia Basket",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 80,
+   "score_away": 71,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_530",
    "round": 14,
    "group": null,
    "date": "12/12/2026",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 97,
+   "score_away": 79,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_531",
    "round": 14,
    "group": null,
    "date": "12/12/2026",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 93,
+   "score_away": 91,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_535",
    "round": 14,
    "group": null,
    "date": "12/12/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 68,
+   "score_away": 60,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_538",
    "round": 14,
    "group": null,
    "date": "12/12/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "RSR Sebastiani Rieti",
-   "status": "finished"
+   "status": "finished",
+   "score_home": 78,
+   "score_away": 81,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_534",
    "round": 14,
    "group": null,
    "date": "13/12/2026",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "live",
+   "score_home": 36,
+   "score_away": 36,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_536",
    "round": 14,
    "group": null,
    "date": "13/12/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "live",
+   "score_home": 38,
+   "score_away": 32,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_537",
    "round": 14,
    "group": null,
    "date": "13/12/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "live",
+   "score_home": 37,
+   "score_away": 45,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_539",
    "round": 14,
    "group": null,
    "date": "13/12/2026",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "live",
+   "score_home": 41,
+   "score_away": 38,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_540",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_541",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_542",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_544",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_545",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_546",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "Lumos Pistoia Basket",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_548",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_543",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "21:00",
    "home": "Libertas Livorno 1947",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaMacchia"
   },
   {
    "id": "ita2_547",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "21:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_549",
    "round": 15,
    "group": null,
    "date": "16/12/2026",
+   "time": "21:00",
    "home": "Elachem Vigevano 1955",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_554",
    "round": 16,
    "group": null,
    "date": "19/12/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_555",
    "round": 16,
    "group": null,
    "date": "19/12/2026",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_551",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_552",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "UEB Gesteco Cividale",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_553",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_556",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_557",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_558",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_559",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_550",
    "round": 16,
    "group": null,
    "date": "20/12/2026",
+   "time": "20:45",
    "home": "Halley Campania Avellino Basket",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_560",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "Flats Service Fortitudo Bologna",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_561",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_562",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_563",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_564",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_566",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_567",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:30",
    "home": "Lumos Pistoia Basket",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_565",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_568",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "21:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_569",
    "round": 17,
    "group": null,
    "date": "23/12/2026",
+   "time": "21:00",
    "home": "Elachem Vigevano 1955",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_570",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_571",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "UEB Gesteco Cividale",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_572",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_574",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_575",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_576",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_577",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_579",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_573",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_578",
    "round": 18,
    "group": null,
    "date": "30/12/2026",
+   "time": "21:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_580",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_581",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_582",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_583",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_584",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Wegreenit Urania Milano",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_585",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_586",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_587",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_588",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_589",
    "round": 19,
    "group": null,
    "date": "03/01/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_592",
    "round": 20,
    "group": null,
    "date": "09/01/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_594",
    "round": 20,
    "group": null,
    "date": "09/01/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_596",
    "round": 20,
    "group": null,
    "date": "09/01/2027",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_598",
    "round": 20,
    "group": null,
    "date": "09/01/2027",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_590",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_591",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_593",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_595",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_597",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_599",
    "round": 20,
    "group": null,
    "date": "10/01/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_601",
    "round": 21,
    "group": null,
    "date": "16/01/2027",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_605",
    "round": 21,
    "group": null,
    "date": "16/01/2027",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_604",
    "round": 21,
    "group": null,
    "date": "16/01/2027",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_600",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_602",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_603",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_606",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_607",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_608",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_609",
    "round": 21,
    "group": null,
    "date": "17/01/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_610",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_611",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_612",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_613",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "UEB Gesteco Cividale",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_614",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_615",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_616",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_617",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_618",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "20:30",
    "home": "Lumos Pistoia Basket",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_619",
    "round": 22,
    "group": null,
    "date": "20/01/2027",
+   "time": "21:00",
    "home": "Elachem Vigevano 1955",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_623",
    "round": 23,
    "group": null,
    "date": "23/01/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_620",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_621",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_622",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_624",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_625",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_626",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_627",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_629",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_628",
    "round": 23,
    "group": null,
    "date": "24/01/2027",
+   "time": "20:45",
    "home": "Banco di Sardegna Sassari",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_633",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_630",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_631",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_632",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_636",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_637",
    "round": 24,
    "group": null,
    "date": "30/01/2027",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_635",
    "round": 24,
    "group": null,
    "date": "31/01/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_638",
    "round": 24,
    "group": null,
    "date": "31/01/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_639",
    "round": 24,
    "group": null,
    "date": "31/01/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_634",
    "round": 24,
    "group": null,
    "date": "31/01/2027",
+   "time": "20:45",
    "home": "Unieuro Forlì",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_640",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_641",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_642",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_643",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_644",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_646",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_648",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_649",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_645",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "21:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_647",
    "round": 25,
    "group": null,
    "date": "03/02/2027",
+   "time": "21:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_653",
    "round": 26,
    "group": null,
    "date": "06/02/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_650",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_651",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_652",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_654",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_655",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_656",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Gemini Mestre",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_657",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_658",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_659",
    "round": 26,
    "group": null,
    "date": "07/02/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_663",
    "round": 27,
    "group": null,
    "date": "13/02/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_660",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_661",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_662",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_664",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_665",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_666",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_667",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_668",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_669",
    "round": 27,
    "group": null,
    "date": "14/02/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_672",
    "round": 28,
    "group": null,
    "date": "20/02/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_671",
    "round": 28,
    "group": null,
    "date": "20/02/2027",
+   "time": "20:30",
    "home": "Sella Cento",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_673",
    "round": 28,
    "group": null,
    "date": "20/02/2027",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_675",
    "round": 28,
    "group": null,
    "date": "20/02/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_676",
    "round": 28,
    "group": null,
    "date": "20/02/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_670",
    "round": 28,
    "group": null,
    "date": "21/02/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_674",
    "round": 28,
    "group": null,
    "date": "21/02/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_677",
    "round": 28,
    "group": null,
    "date": "21/02/2027",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_678",
    "round": 28,
    "group": null,
    "date": "21/02/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_679",
    "round": 28,
    "group": null,
    "date": "21/02/2027",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_683",
    "round": 29,
    "group": null,
    "date": "27/02/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_680",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_681",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_682",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_684",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_685",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_686",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_687",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_688",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_689",
    "round": 29,
    "group": null,
    "date": "28/02/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_693",
    "round": 30,
    "group": null,
    "date": "06/03/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_690",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_691",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_692",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_694",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_695",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_696",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Wegreenit Urania Milano",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_697",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_698",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_699",
    "round": 30,
    "group": null,
    "date": "07/03/2027",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_700",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_701",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_702",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_703",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_704",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_705",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_706",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_707",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_708",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_709",
    "round": 31,
    "group": null,
    "date": "21/03/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_713",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:00",
    "home": "UEB Gesteco Cividale",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_710",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_711",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_712",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_714",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_715",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Libertas Livorno 1947",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_716",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_717",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Lumos Pistoia Basket",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_718",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_719",
    "round": 32,
    "group": null,
    "date": "27/03/2027",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_720",
    "round": 33,
    "group": null,
    "date": "03/04/2027",
+   "time": "20:30",
    "home": "Halley Campania Avellino Basket",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_722",
    "round": 33,
    "group": null,
    "date": "03/04/2027",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_723",
    "round": 33,
    "group": null,
    "date": "03/04/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_724",
    "round": 33,
    "group": null,
    "date": "03/04/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_725",
    "round": 33,
    "group": null,
    "date": "03/04/2027",
+   "time": "20:30",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_729",
    "round": 33,
    "group": null,
    "date": "04/04/2027",
+   "time": "17:00",
    "home": "Elachem Vigevano 1955",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_721",
    "round": 33,
    "group": null,
    "date": "04/04/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_726",
    "round": 33,
    "group": null,
    "date": "04/04/2027",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_727",
    "round": 33,
    "group": null,
    "date": "04/04/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_728",
    "round": 33,
    "group": null,
    "date": "04/04/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_730",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_731",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_732",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_733",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "UEB Gesteco Cividale",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_734",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_735",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Unieuro Forlì",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_736",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_738",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_739",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "20:30",
    "home": "Reale Mutua Torino",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_737",
    "round": 34,
    "group": null,
    "date": "07/04/2027",
+   "time": "21:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_744",
    "round": 35,
    "group": null,
    "date": "10/04/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_740",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_741",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_742",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_743",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_745",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_746",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_747",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_748",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_749",
    "round": 35,
    "group": null,
    "date": "11/04/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_750",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "Valtur Brindisi",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_751",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "ProValue Juvecaserta 2021",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_752",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "UEB Gesteco Cividale",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_753",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_755",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_756",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "CMT Orange Tools Pesaro",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_757",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "Dole Basket Rimini",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_759",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:30",
    "home": "Banco di Sardegna Sassari",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   },
   {
    "id": "ita2_754",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "20:45",
    "home": "Libertas Livorno 1947",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_758",
    "round": 36,
    "group": null,
    "date": "14/04/2027",
+   "time": "21:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_763",
    "round": 37,
    "group": null,
    "date": "17/04/2027",
+   "time": "20:30",
    "home": "Gemini Mestre",
    "away": "CMT Orange Tools Pesaro",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Taliercio"
   },
   {
    "id": "ita2_764",
    "round": 37,
    "group": null,
    "date": "17/04/2027",
+   "time": "20:30",
    "home": "Wegreenit Urania Milano",
    "away": "ProValue Juvecaserta 2021",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaLido Allianz Cloud"
   },
   {
    "id": "ita2_760",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Halley Campania Avellino Basket",
    "away": "UEB Gesteco Cividale",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Del Mauro"
   },
   {
    "id": "ita2_761",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Flats Service Fortitudo Bologna",
    "away": "Valtur Brindisi",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaDozza"
   },
   {
    "id": "ita2_762",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Sella Cento",
    "away": "Unieuro Forlì",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Baltur Arena"
   },
   {
    "id": "ita2_765",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "La T Tecnica Gema Montecatini",
    "away": "Ferraroni Juvi Cremona 1952",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaTerme"
   },
   {
    "id": "ita2_766",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Lumos Pistoia Basket",
    "away": "Libertas Livorno 1947",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaCarrara"
   },
   {
    "id": "ita2_767",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "RSR Sebastiani Rieti",
    "away": "Banco di Sardegna Sassari",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSojourner"
   },
   {
    "id": "ita2_768",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Reale Mutua Torino",
    "away": "Crifo Wines Ruvo di Puglia",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Pala Gianni Asti"
   },
   {
    "id": "ita2_769",
    "round": 37,
    "group": null,
    "date": "18/04/2027",
+   "time": "18:00",
    "home": "Elachem Vigevano 1955",
    "away": "Dole Basket Rimini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaELAchem"
   },
   {
    "id": "ita2_770",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Valtur Brindisi",
    "away": "RSR Sebastiani Rieti",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPentassuglia"
   },
   {
    "id": "ita2_771",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "ProValue Juvecaserta 2021",
    "away": "Lumos Pistoia Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaPiccolo"
   },
   {
    "id": "ita2_772",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "UEB Gesteco Cividale",
    "away": "Gemini Mestre",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaGesteco"
   },
   {
    "id": "ita2_773",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Ferraroni Juvi Cremona 1952",
    "away": "Flats Service Fortitudo Bologna",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaRadi"
   },
   {
    "id": "ita2_774",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Unieuro Forlì",
    "away": "Wegreenit Urania Milano",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Unieuro Arena"
   },
   {
    "id": "ita2_775",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Libertas Livorno 1947",
    "away": "Halley Campania Avellino Basket",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Amedeo Modigliani Forum"
   },
   {
    "id": "ita2_776",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "CMT Orange Tools Pesaro",
    "away": "Sella Cento",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Vitrifrigo Arena"
   },
   {
    "id": "ita2_777",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Dole Basket Rimini",
    "away": "Reale Mutua Torino",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "Palasport Flaminio"
   },
   {
    "id": "ita2_778",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Crifo Wines Ruvo di Puglia",
    "away": "La T Tecnica Gema Montecatini",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaColombo"
   },
   {
    "id": "ita2_779",
    "round": 38,
    "group": null,
    "date": "25/04/2027",
+   "time": "18:00",
    "home": "Banco di Sardegna Sassari",
    "away": "Elachem Vigevano 1955",
-   "status": "ready"
+   "status": "ready",
+   "score_home": 0,
+   "score_away": 0,
+   "arena": "PalaSerradimigni"
   }
  ],
  "last_run": {
@@ -92515,13 +96495,10 @@
    "new": 0,
    "total": 260,
    "nazionalita": {
-    "checked": 260,
-    "verifica": 14
+    "checked": 0
    }
   },
-  "anomalies": [
-   "nazionalità: 1 schede Lega non lette"
-  ]
+  "anomalies": []
  },
  "profiles": {
   "A440577": {
@@ -96137,5 +100114,312 @@
    "naz_v": 3
   }
  },
- "pm_available": true
+ "pm_available": true,
+ "standings": {
+  "_": [
+   {
+    "pos": 1,
+    "team": "Libertas Livorno 1947",
+    "g": 13,
+    "w": 12,
+    "l": 1,
+    "pf": 1052,
+    "pa": 900,
+    "pts": 24,
+    "wh": 6,
+    "lh": 1,
+    "wa": 6,
+    "la": 0,
+    "last5": "4-1"
+   },
+   {
+    "pos": 2,
+    "team": "Halley Campania Avellino Basket",
+    "g": 14,
+    "w": 12,
+    "l": 2,
+    "pf": 1165,
+    "pa": 1026,
+    "pts": 24,
+    "wh": 7,
+    "lh": 1,
+    "wa": 5,
+    "la": 1,
+    "last5": "4-1"
+   },
+   {
+    "pos": 3,
+    "team": "Flats Service Fortitudo Bologna",
+    "g": 14,
+    "w": 11,
+    "l": 3,
+    "pf": 1141,
+    "pa": 1075,
+    "pts": 22,
+    "wh": 6,
+    "lh": 1,
+    "wa": 5,
+    "la": 2,
+    "last5": "4-1"
+   },
+   {
+    "pos": 4,
+    "team": "RSR Sebastiani Rieti",
+    "g": 14,
+    "w": 10,
+    "l": 4,
+    "pf": 1045,
+    "pa": 1022,
+    "pts": 20,
+    "wh": 7,
+    "lh": 0,
+    "wa": 3,
+    "la": 4,
+    "last5": "3-2"
+   },
+   {
+    "pos": 5,
+    "team": "Lumos Pistoia Basket",
+    "g": 14,
+    "w": 9,
+    "l": 5,
+    "pf": 1088,
+    "pa": 998,
+    "pts": 18,
+    "wh": 4,
+    "lh": 2,
+    "wa": 5,
+    "la": 3,
+    "last5": "4-1"
+   },
+   {
+    "pos": 6,
+    "team": "Dole Basket Rimini",
+    "g": 13,
+    "w": 9,
+    "l": 4,
+    "pf": 1044,
+    "pa": 925,
+    "pts": 18,
+    "wh": 5,
+    "lh": 1,
+    "wa": 4,
+    "la": 3,
+    "last5": "3-2"
+   },
+   {
+    "pos": 7,
+    "team": "Valtur Brindisi",
+    "g": 14,
+    "w": 9,
+    "l": 5,
+    "pf": 1128,
+    "pa": 1072,
+    "pts": 18,
+    "wh": 6,
+    "lh": 1,
+    "wa": 3,
+    "la": 4,
+    "last5": "3-2"
+   },
+   {
+    "pos": 8,
+    "team": "UEB Gesteco Cividale",
+    "g": 14,
+    "w": 8,
+    "l": 6,
+    "pf": 1026,
+    "pa": 1053,
+    "pts": 16,
+    "wh": 5,
+    "lh": 2,
+    "wa": 3,
+    "la": 4,
+    "last5": "3-2"
+   },
+   {
+    "pos": 9,
+    "team": "Reale Mutua Torino",
+    "g": 13,
+    "w": 7,
+    "l": 6,
+    "pf": 917,
+    "pa": 944,
+    "pts": 14,
+    "wh": 3,
+    "lh": 4,
+    "wa": 4,
+    "la": 2,
+    "last5": "2-3"
+   },
+   {
+    "pos": 10,
+    "team": "Banco di Sardegna Sassari",
+    "g": 14,
+    "w": 6,
+    "l": 8,
+    "pf": 1093,
+    "pa": 1081,
+    "pts": 12,
+    "wh": 4,
+    "lh": 4,
+    "wa": 2,
+    "la": 4,
+    "last5": "1-4"
+   },
+   {
+    "pos": 11,
+    "team": "Gemini Mestre",
+    "g": 14,
+    "w": 7,
+    "l": 7,
+    "pf": 1058,
+    "pa": 1074,
+    "pts": 12,
+    "wh": 3,
+    "lh": 4,
+    "wa": 4,
+    "la": 3,
+    "last5": "3-2"
+   },
+   {
+    "pos": 12,
+    "team": "Elachem Vigevano 1955",
+    "g": 13,
+    "w": 6,
+    "l": 7,
+    "pf": 1020,
+    "pa": 1056,
+    "pts": 12,
+    "wh": 4,
+    "lh": 2,
+    "wa": 2,
+    "la": 5,
+    "last5": "4-1"
+   },
+   {
+    "pos": 13,
+    "team": "CMT Orange Tools Pesaro",
+    "g": 13,
+    "w": 6,
+    "l": 7,
+    "pf": 1032,
+    "pa": 1049,
+    "pts": 12,
+    "wh": 4,
+    "lh": 4,
+    "wa": 2,
+    "la": 3,
+    "last5": "1-4"
+   },
+   {
+    "pos": 14,
+    "team": "Unieuro Forlì",
+    "g": 13,
+    "w": 5,
+    "l": 8,
+    "pf": 1057,
+    "pa": 1046,
+    "pts": 10,
+    "wh": 4,
+    "lh": 2,
+    "wa": 1,
+    "la": 6,
+    "last5": "1-4"
+   },
+   {
+    "pos": 15,
+    "team": "Wegreenit Urania Milano",
+    "g": 14,
+    "w": 4,
+    "l": 10,
+    "pf": 1042,
+    "pa": 1109,
+    "pts": 8,
+    "wh": 3,
+    "lh": 4,
+    "wa": 1,
+    "la": 6,
+    "last5": "3-2"
+   },
+   {
+    "pos": 16,
+    "team": "La T Tecnica Gema Montecatini",
+    "g": 14,
+    "w": 4,
+    "l": 10,
+    "pf": 975,
+    "pa": 1118,
+    "pts": 8,
+    "wh": 1,
+    "lh": 5,
+    "wa": 3,
+    "la": 5,
+    "last5": "3-2"
+   },
+   {
+    "pos": 17,
+    "team": "ProValue Juvecaserta 2021",
+    "g": 14,
+    "w": 4,
+    "l": 10,
+    "pf": 1084,
+    "pa": 1118,
+    "pts": 8,
+    "wh": 3,
+    "lh": 4,
+    "wa": 1,
+    "la": 6,
+    "last5": "1-4"
+   },
+   {
+    "pos": 18,
+    "team": "Ferraroni Juvi Cremona 1952",
+    "g": 14,
+    "w": 3,
+    "l": 11,
+    "pf": 1080,
+    "pa": 1152,
+    "pts": 6,
+    "wh": 2,
+    "lh": 4,
+    "wa": 1,
+    "la": 7,
+    "last5": "1-4"
+   },
+   {
+    "pos": 19,
+    "team": "Sella Cento",
+    "g": 13,
+    "w": 2,
+    "l": 11,
+    "pf": 969,
+    "pa": 1077,
+    "pts": 4,
+    "wh": 1,
+    "lh": 6,
+    "wa": 1,
+    "la": 5,
+    "last5": "0-5"
+   },
+   {
+    "pos": 20,
+    "team": "Crifo Wines Ruvo di Puglia",
+    "g": 13,
+    "w": 2,
+    "l": 11,
+    "pf": 971,
+    "pa": 1092,
+    "pts": 4,
+    "wh": 1,
+    "lh": 5,
+    "wa": 1,
+    "la": 6,
+    "last5": "0-5"
+   }
+  ]
+ },
+ "standings_round": {
+  "_": 14
+ }
 }

@@ -330,3 +330,49 @@ table.small td,table.small th{font-size:13px;padding:5px 8px}
 .tiers .note{margin:0}
 ul.sg{padding-left:18px;margin:4px 0}ul.sg li{margin:3px 0}ul.sg li.p::marker{color:var(--t-tit)}ul.sg li.n::marker{color:#c4373a}
 .tblwrap.inl{margin:8px 0 0;border:1px solid var(--line);border-radius:10px;max-height:none}
+
+/* ---------- campionato ---------- */
+.seg{display:flex;gap:6px;margin:0 0 10px;overflow-x:auto}
+.seg a{flex:1;text-align:center;padding:9px 10px;border:1px solid var(--line);border-radius:999px;color:var(--text2);text-decoration:none;font-size:14px;white-space:nowrap;background:var(--card)}
+.seg a[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+table.stand td,table.stand th{font-size:13px;padding:6px 7px;white-space:nowrap}
+table.stand td.pos{position:relative;padding-left:10px}
+table.stand .zb{position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:2px;background:transparent}
+.z-promo .zb,.zleg .z-promo i{background:#d4a017}
+.z-po .zb,.zleg .z-po i{background:#2e8b57}
+.z-pi .zb,.zleg .z-pi i{background:#5b8def}
+.z-pout .zb,.zleg .z-pout i{background:#e08a2c}
+.z-retro .zb,.zleg .z-retro i{background:#c4373a}
+.zleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12.5px;color:var(--text2);margin-top:10px}
+.zleg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.l5{display:inline-flex;gap:2px}
+.l5 a{display:inline-block;width:18px;height:18px;line-height:18px;text-align:center;border-radius:4px;font-size:11px;font-weight:700;color:#fff;text-decoration:none}
+.l5 a.w{background:#2e8b57}.l5 a.l{background:#c4373a}
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px;margin-top:8px}
+.gm{display:block;border:1px solid var(--line);border-radius:12px;padding:8px 10px;color:var(--text);text-decoration:none;background:var(--card)}
+a.gm:active{background:var(--line2)}
+.gm-d{font-size:12px;color:var(--text2);margin-bottom:4px}
+.gm-t{display:flex;justify-content:space-between;align-items:center;font-size:15px;padding:1px 0}
+.gm-t.win{font-weight:700}
+.gm-t b{font-variant-numeric:tabular-nums}
+.gm-p{display:flex;gap:10px;font-size:12px;color:var(--text2);margin-top:4px;flex-wrap:wrap}
+.gm-p small{color:var(--muted);margin-right:3px}
+.gm.fut{border-style:dashed}
+.livebadge{color:#c4373a}
+.score{display:grid;grid-template-columns:1fr auto auto auto 1fr;gap:8px;align-items:center;margin:10px 0;font-size:15px}
+.score>div:first-child{text-align:right}.score b{font-size:30px;font-variant-numeric:tabular-nums;color:var(--text2)}.score b.win{color:var(--text)}
+.score .pl{font-weight:700}
+table.per td,table.per th{text-align:center}
+.mvp-card{margin-top:10px;padding:10px;border-radius:12px;background:var(--line2);font-size:14px}
+table.box td,table.box th{font-size:12.5px;padding:5px 6px;white-space:nowrap}
+table.box td small{font-size:11px;color:var(--text2)}
+table.box tr.low td{opacity:.75}
+table.box tr.mvp td{background:color-mix(in srgb,var(--t-top) 18%,transparent)}
+table.box tr.tot td{border-top:2px solid var(--line);font-weight:600}
+.tblwrap.full{max-height:none}
+table.stand tr td.pos{box-shadow:inset 5px 0 0 transparent}
+table.stand tr.z-promo td.pos{box-shadow:inset 5px 0 0 #d4a017}
+table.stand tr.z-po td.pos{box-shadow:inset 5px 0 0 #2e8b57}
+table.stand tr.z-pi td.pos{box-shadow:inset 5px 0 0 #5b8def}
+table.stand tr.z-pout td.pos{box-shadow:inset 5px 0 0 #e08a2c}
+table.stand tr.z-retro td.pos{box-shadow:inset 5px 0 0 #c4373a}

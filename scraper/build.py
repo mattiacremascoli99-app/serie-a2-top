@@ -150,6 +150,22 @@ def check(arch, per_round):
                        for s in sched[(grp, r)] if s["id"] not in games]
             an.append(f"Giornata {r}{' girone ' + grp if grp else ''}: {per[(grp, r)]} partite invece di "
                       f"{per_round}" + (f" — mancano: {'; '.join(missing)}" if missing else ""))
+    # classifica ufficiale contro i risultati in archivio
+    rec = defaultdict(lambda: [0, 0, 0, 0])
+    for g in games.values():
+        h, a = g["home"], g["away"]
+        hw = g["score_home"] > g["score_away"]
+        rec[h][0 if hw else 1] += 1; rec[a][1 if hw else 0] += 1
+        rec[h][2] += g["score_home"]; rec[h][3] += g["score_away"]
+        rec[a][2] += g["score_away"]; rec[a][3] += g["score_home"]
+    for grp, rows_ in arch.get("standings", {}).items():
+        for r in rows_:
+            mine = rec.get(r["team"])
+            if not mine:
+                an.append(f"Classifica: {short(r['team'])} non trovata nei risultati")
+            elif (r["w"], r["l"], r["pf"], r["pa"]) != tuple(mine):
+                an.append(f"Classifica ufficiale{' girone ' + grp if grp != '_' else ''}: {short(r['team'])} "
+                          f"{r['w']}V {r['l']}P {r['pf']}-{r['pa']}, dai risultati {mine[0]}V {mine[1]}P {mine[2]}-{mine[3]}")
     # doppioni
     pairs = Counter((g["home"], g["away"]) for g in games.values())
     for (h, a), n in pairs.items():
@@ -200,14 +216,18 @@ def site_data(arch, key):
         tgroup[g["away"]] = g.get("group")
     tix = {t: i for i, t in enumerate(teams)}
     profs = arch.get("profiles", {})
-    players, pix, rows, G = [], {}, [], []
+    players, pix, rows, G, low = [], {}, [], [], []
     for gi, g in enumerate(games):
         G.append([g["round"], g["date"], tix[g["home"]], tix[g["away"]], g["score_home"], g["score_away"],
-                  1 if g.get("pm_source") else 0, g.get("group")])
+                  1 if g.get("pm_source") else 0, g.get("group"), g.get("periods"), g.get("time"), g["id"]])
         for k, t in enumerate(g["teams"]):
             team = tix[g["home"] if k == 0 else g["away"]]
             for p in t["players"]:
                 if p["min"] < MIN_MINUTES:
+                    # sotto i 5': solo per i tabellini delle partite
+                    low.append([name_fix(p["name"]), p["pid"], gi, team, p["min"], p["pts"], p["t2m"], p["t2a"],
+                                p["t3m"], p["t3a"], p["ftm"], p["fta"], p["oreb"], p["dreb"], p["ast"], p["stl"],
+                                p["tov"], p["blk"], p["pm"] if p["pm"] is not None else 0, p.get("val", 0), p.get("pf", 0)])
                     continue
                 pkey = p["pid"] or f"{p['name']}|{team}"
                 if pkey not in pix:
@@ -236,6 +256,16 @@ def site_data(arch, key):
         "cols": ["p", "g", "t", "min", "pts", "t2m", "t2a", "t3m", "t3a", "ftm", "fta",
                  "oreb", "dreb", "ast", "stl", "tov", "blk", "pm", "val", "pf", "fd", "blka", "pmok"],
         "rows": rows,
+        "low": low,
+        "lowcols": ["name", "pid", "g", "t", "min", "pts", "t2m", "t2a", "t3m", "t3a", "ftm", "fta",
+                    "oreb", "dreb", "ast", "stl", "tov", "blk", "pm", "val", "pf"],
+        # partite non ancora giocate (calendario): [giornata, data, ora, casa, ospite, stato, girone, palazzetto]
+        "upcoming": [[x["round"], x["date"], x.get("time"), tix.get(x["home"], x["home"]), tix.get(x["away"], x["away"]),
+                      x["status"], x.get("group"), x.get("arena"), x.get("score_home"), x.get("score_away"), x["id"]]
+                     for x in arch.get("schedule", []) if x["id"] not in arch["games"]],
+        "standings": {grp: [dict(r, t=tix.get(r["team"])) for r in rows_]
+                      for grp, rows_ in arch.get("standings", {}).items()},
+        "standings_round": arch.get("standings_round", {}),
     }
 
 

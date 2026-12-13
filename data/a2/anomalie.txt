@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 13/12/2026 17:42
+Serie A2 – controllo dati del 13/12/2026 18:43
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
@@ -47,10 +47,10 @@ Controlli sull'archivio:
 - G10 Pesaro-Vigevano (ita2_496): Isaiah Brickner senza +/- (vale 0)
 - G11 Avellino-Ruvo di Puglia (ita2_500): Andrea Zerini senza +/- (vale 0)
 - G14 Sassari-Rieti (ita2_538): Kaza Kajami-keane senza +/- (vale 0)
-- Giornata 14: 6 partite invece di 10 — mancano: Forlì-Pesaro (13/12/2026, ready); Rimini-Livorno (13/12/2026, ready); Ruvo di Puglia-Cento (13/12/2026, ready); Torino-Vigevano (13/12/2026, ready)
+- Giornata 14: 6 partite invece di 10 — mancano: Forlì-Pesaro (13/12/2026, live); Rimini-Livorno (13/12/2026, live); Ruvo di Puglia-Cento (13/12/2026, live); Torino-Vigevano (13/12/2026, live)
 
 Profili giocatori incompleti (1 su 231 con almeno 5'; nel sito: "–"):
 - Emidio Zuccardi (Avellino, A859935): manca ruolo, data di nascita
 
 Ultimo scaricamento:
-- nazionalità: 1 schede Lega non lette
+- nessuna anomalia
