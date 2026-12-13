@@ -1,8 +1,10 @@
-Serie B Nazionale – nazionalità da verificare (23 giocatori con almeno 5'), 13/12/2026 17:34
+Serie B Nazionale – nazionalità da verificare (24 giocatori con almeno 5'), 13/12/2026 18:33
 Fonti: rosa della squadra e scheda giocatore sul sito della Lega (diretta.it non copre la Serie B).
 Se una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;
 se nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.
 
+- Adrian Chiera (Virtus Roma, A70808) – nel sito: escluso dal filtro Italiani/Stranieri
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
 - Albano Chiarastella (Agrigento, A36274) – nel sito: escluso dal filtro Italiani/Stranieri
     rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
 - Aleksa Nikolic (Latina, A72537) – nel sito: escluso dal filtro Italiani/Stranieri

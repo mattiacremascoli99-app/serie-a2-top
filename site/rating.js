@@ -88,7 +88,7 @@ function compute(data) {
       blk: a.blk / n, tov: a.tov / n, pm: a.pm / n, t3m: a.t3m, t3a: a.t3a, t3pg: a.t3a / n,
       tsa: a.fga + 0.44 * a.fta, ts: (a.fga + 0.44 * a.fta) > 0 ? a.pts / (2 * (a.fga + 0.44 * a.fta)) * 100 : null,
       forma: last.reduce((s, x) => s + x, 0) / last.length, nForma: last.length,
-      totAst: a.ast, totTov: a.tov,
+      totAst: a.ast, totTov: a.tov, lastG: a.seq.length ? a.seq[a.seq.length - 1][0] : null,
     };
   });
   if (!L.length) return {list: [], byKey: new Map(), ref: {}};

@@ -46,6 +46,16 @@ let gRound = null;
 let seasonCache = null;
 let RT = null;            // rating, fasce e profili del campionato (rating.js)
 const cache = {};          // dati dei campionati gia' caricati
+const rtCache = {};        // rating per campionato
+async function getLeague(k) {
+  if (!cache[k]) cache[k] = await (await fetch(`data/${k}.json?v=${encodeURIComponent(IDX[k].v)}`)).json();
+  return cache[k];
+}
+const getRT = k => rtCache[k] || (rtCache[k] = LNPR.compute(cache[k]));
+function advHelpers(arg) {
+  return {IDX, LKEY, arg, getLeague, getRT, age, esc, fmt, sgn, tierBadge, roleTag, ROLES, TIERS: LNPR.TIERS, SITE_URL};
+}
+function viewAdvisor(arg) { LNPADV.prepareTeam(advHelpers()).then(() => LNPADV.render(app, advHelpers(arg))); }
 
 function prepare(data) {
   D = data;
@@ -59,7 +69,7 @@ function prepare(data) {
   rows.sort((a, b) => a.g - b.g);
   rounds = [...new Set(G.map(g => g.round))].sort((a, b) => a - b);
   seasonCache = null; gRound = null;
-  RT = LNPR.compute(D);
+  RT = rtCache[LKEY] || (rtCache[LKEY] = LNPR.compute(D));
   F = {role:"", nat:"", u21:false, team:"", q:"", group:""};
 }
 const teamShort = t => T[t].short;
@@ -792,7 +802,7 @@ function viewCome() {
   app.innerHTML = `<div class="card doc">
     <h2>Come si calcola</h2>
     <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.${others.length ? ` Le regole sono le stesse per ${others.map(([, v]) => esc(v.name)).join(" e ")}.` : ""}</p>
-    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
+    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
   </div>
 
   <div class="card doc" id="come-voto">
@@ -905,7 +915,7 @@ function viewCome() {
       <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
-${comeRating()}
+${comeRating()}${comeAdvisor()}
   <div class="card doc" id="come-ruoli">
     <h2>Ruoli e sigle</h2>
     <div class="roles"><b>PM</b><span>Playmaker</span><b>G</b><span>Guardia</span><b>AP</b><span>Ala piccola</span><b>AG</b><span>Ala grande</span><b>C</b><span>Centro</span></div>
@@ -980,8 +990,24 @@ function comeRating() {
   </div>`;
 }
 
+function comeAdvisor() {
+  return `<div class="card doc" id="come-advisor">
+    <h2>Costruisci squadra (advisor)</h2>
+    <p>Un aiuto "da direttore sportivo" basato <b>solo sulle statistiche</b>: non conosce stipendi, contratti né disponibilità.</p>
+    <ul>
+      <li><b>Roster</b>: 10 giocatori, 2 per ruolo (PM, G, AP, AG, C). Puoi partire da una squadra di A2 o B (i 10 con più minuti tra chi ha giocato nelle sue ultime 5 partite) o da zero.</li>
+      <li><b>Punteggio di squadra per profilo</b>: la media dei profili dei giocatori pesata come una rotazione: ordinati per rating, i primi 5 contano 1, gli altri 0,7, 0,5, 0,4, 0,25 e 0,15 (un posto vuoto vale 0). Si confronta con la media delle squadre del campionato e con le prime 4 per percentuale di vittorie, calcolate allo stesso modo sui loro roster attuali (chi ha giocato nelle ultime 5 partite, con almeno 3 presenze).</li>
+      <li><b>Lacune e punti di forza</b>: un profilo è una lacuna se la squadra è almeno 3 punti sotto la media del campionato, un punto di forza se è almeno 3 punti sopra le prime 4.</li>
+      <li><b>Suggerimenti</b>: per ogni lacuna, i 5 giocatori di A2 e B che rispettano vincoli e filtri e che alzano di più quel profilo (conta anche quanto migliorano gli altri profili, un po' il rating, e c'è una penalità se il loro ruolo è già pieno). Non sono suggeriti i giocatori con nazionalità "da verificare".</li>
+      <li><b>Giocatori di Serie B per la A2</b>: i loro profili e il rating contano l'85%, perché i numeri sono ottenuti contro avversari più deboli. È una stima prudente, non una misura.</li>
+      <li><b>Completa la squadra</b>: riempie i posti liberi uno alla volta, scegliendo per il ruolo più scoperto il giocatore che alza di più la somma dei profili della squadra (con un piccolo peso al rating), rispettando stranieri, Under 21 e limite di top player.</li>
+      <li><b>Vincoli</b>: il regolamento LNP 2026/27 con il numero di stranieri e gli obblighi sugli Under non è pubblicato online (i giornali parlano di 8 italiani a referto in A2). I valori di partenza sono 3 stranieri (nelle squadre reali di A2 i giocatori con nazionalità non italiana sono di solito 2-3, perché chi è formato in Italia conta come italiano anche se nato all'estero), almeno 1 Under 21, 10 minuti e 5 partite: puoi cambiarli. "Straniero" segue la regola della scheda <a href="${H("come-filtri")}">Italiani e Under 21</a>.</li>
+      <li><b>Salvataggio</b>: le squadre si salvano solo nel tuo telefono (memoria del browser); il link condivisibile contiene l'elenco dei giocatori.</li>
+    </ul></div>`;
+}
+
 /* ---------- navigazione ---------- */
-const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
+const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["adv","Costruisci","costruisci"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
 function drawTabs() {
   $("#tabs").innerHTML = TABS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${view === v}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => {
@@ -993,7 +1019,7 @@ function refresh() { const y = scrollY; render(); scrollTo(0, y); }
 function render() {
   if (!D) return;
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
-  const fn = {s:viewSeason, g:viewRound, top:viewTop, t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
+  const fn = {s:viewSeason, g:viewRound, top:viewTop, adv:() => viewAdvisor(viewArg), t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
   fn();
 }
 function parseHash() {
@@ -1011,11 +1037,12 @@ async function route(force) {
   else if (h.startsWith("giornata")) { v = "g"; const n = +h.split("-")[1]; if (n) gRound = n; }
   else if (h === "squadre") v = "t";
   else if (h === "top") v = "top";
+  else if (h.startsWith("costruisci")) { v = "adv"; arg = h.slice(11) || null; }
   else if (h.startsWith("confronta")) { v = "x"; arg = h.slice(10); }
   else if (h.startsWith("giocatore-")) { v = "p"; arg = h.slice(10).split("-")[0]; }
   const same = v === view && arg === viewArg && !force && app.firstElementChild && !app.firstElementChild.classList.contains("loading");
   view = v; viewArg = arg;
-  if (!same || v === "p" || v === "x") { render(); if (!anchor) scrollTo(0, 0); }
+  if (!same || v === "p" || v === "x" || v === "adv") { render(); if (!anchor) scrollTo(0, 0); }
   if (anchor) { const el = document.getElementById(anchor); if (el) el.scrollIntoView({block:"start"}); }
 }
 addEventListener("hashchange", () => route());
@@ -1026,7 +1053,7 @@ addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = inn
 async function loadLeague(key) {
   if (!cache[key]) {
     app.innerHTML = `<div class="loading">Caricamento ${esc(IDX[key].name)}…</div>`;
-    cache[key] = await (await fetch(`data/${key}.json?v=${encodeURIComponent(IDX[key].v)}`)).json();
+    await getLeague(key);
   }
   LKEY = key; localStorage.setItem("a2-league", key);
   prepare(cache[key]);

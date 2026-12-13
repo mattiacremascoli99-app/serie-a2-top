@@ -155181,14 +155181,14 @@
   "A70808": {
    "nascita": "1994-12-16",
    "alt": 191,
-   "naz_sport": "ITAARG",
+   "naz_sport": "ITA/ARG",
    "ruolo_lega": "Guardia",
    "ruolo": "G",
-   "naz_scheda": "ITAARG",
-   "nazionalita": "ITAARG",
-   "ita_camp": 0,
-   "naz_verifica": false,
-   "naz_note": "rosa Lega (Naz. Sport): ITAARG; scheda Lega: ITAARG",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
    "naz_v": 3
   },
   "A71558": {
