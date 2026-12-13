@@ -1318,7 +1318,7 @@ function drawLive() {
   }
   app.innerHTML = `<div class="card"><div class="row between"><h2>Live${nLive ? ` · ${nLive} in corso` : ""}</h2>
       <span class="note">aggiornato <b id="live-age">${liveAt ? ago(liveAt) : "–"}</b></span></div>
-    <p class="note">Punteggi dal calendario ufficiale della Lega, riletti ogni ${LIVE_EVERY} secondi mentre questa scheda è aperta (ogni 5 minuti se nessuna partita è in corso). <a href="${H("come-live")}">Cosa c'è e cosa no</a></p>
+    <p class="note">Punteggi dal calendario ufficiale della Lega, riletti ogni ${LIVE_EVERY} secondi mentre questa scheda è aperta (ogni 5 minuti se nessuna partita è in corso). La Lega a volte aggiorna il punteggio solo a fine tempo. <a href="${H("come-live")}">Cosa c'è e cosa no</a></p>
     ${liveErr ? `<p class="note n">Non riesco a leggere i punteggi (${esc(liveErr)}): riprovo tra poco.</p>` : ""}
     ${list.length ? `<p class="note">Partite di oggi: tocca una partita per i dettagli.</p><div class="games">${list.map(liveCard).join("")}</div>` : `<p class="note">Oggi non ci sono partite${D.groups.length ? " in questo campionato" : ""}.</p>${next}`}
     <div class="row" style="margin-top:8px"><button class="btn sm" id="live-now">Aggiorna ora</button></div>
@@ -1331,6 +1331,7 @@ function comeLive() {
     <h2>Live</h2>
     <p>La scheda Live mostra le partite di oggi (in corso, da giocare, finite) con il <b>punteggio aggiornato</b>, letto dal calendario ufficiale della Lega direttamente dal tuo telefono ogni 30 secondi, solo mentre la scheda è aperta e solo se c'è una partita in corso.</p>
     <p><b>Cosa non c'è, e perché.</b> Durante la partita la Lega pubblica solo il punteggio: il tabellino con le statistiche dei giocatori compare sul suo sito a partita finita. LNP Pass è il servizio video a pagamento e non offre statistiche leggibili da altri siti. Non c'è un feed pubblico di statistiche live (tipo FIBA LiveStats) per Serie A2 e Serie B, e leggere di continuo diretta.it non è permesso dalle sue condizioni d'uso. Per questo quarto, tempo, box score live, chi è in campo, play-by-play e voto live non ci sono.</p>
+    <p><b>Quanto è affidabile.</b> Il punteggio è quello che la Lega pubblica nel suo calendario, e la Lega non lo aggiorna sempre con la stessa frequenza: domenica 13 dicembre in Serie B cambiava durante il gioco, mentre in Serie A2 è rimasto fermo al punteggio dell'intervallo per più di mezz'ora. Prendilo come indicativo.</p>
     <p>A partita finita, il tabellino completo con voti e migliore in campo arriva nel sito con l'aggiornamento successivo (sabato, domenica e mercoledì sera e lunedì mattina).</p></div>`;
 }
 
