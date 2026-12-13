@@ -612,7 +612,7 @@
     }
    ],
    "pm_source": null,
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_mid": "dMwkbksB",
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/forl-d6jNplRL/?mid=dMwkbksB"
   },
@@ -9140,7 +9140,7 @@
    ],
    "pm_source": null,
    "diretta_mid": "0InAjbu2",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/fortitudo-bologna-lQBKDgtj/?mid=0InAjbu2"
   },
   "ita2_414": {
@@ -21484,7 +21484,7 @@
        "stl": 0,
        "ast": 0,
        "val": 0,
-       "pm": null
+       "pm": 4
       },
       {
        "name": "Francesco junior Sorbo",
@@ -21874,9 +21874,9 @@
      }
     }
    ],
-   "pm_source": null,
+   "pm_source": "diretta",
    "diretta_mid": "vcN8pQD4",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/caserta-tQh2cMeM/juvi-cremona-j5ssfpdF/?mid=vcN8pQD4"
   },
   "ita2_434": {
@@ -24301,7 +24301,7 @@
    ],
    "pm_source": "diretta",
    "diretta_mid": "Yw5ssi7C",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/ruvo-di-puglia-G48YQjCC/scavolini-spar-UucTrDe9/?mid=Yw5ssi7C"
   },
   "ita2_440": {
@@ -38828,7 +38828,7 @@
    ],
    "pm_source": "diretta",
    "diretta_mid": "jeZ6BEZH",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/avellino-basket-0UimZwUg/scavolini-spar-UucTrDe9/?mid=jeZ6BEZH"
   },
   "ita2_462": {
@@ -51027,7 +51027,7 @@
    ],
    "pm_source": "diretta",
    "diretta_mid": "rmDJswGD",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/cividale-xK4ZWDfJ/mestre-bVA28QBi/?mid=rmDJswGD"
   },
   "ita2_485": {
@@ -82734,11 +82734,11 @@
    ],
    "pm_source": "diretta",
    "diretta_mid": "C2uH2gAT",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_url": "https://www.diretta.it/partita/basket/sassari-CQMh2ve4/sebastiani-rieti-nm7HjKq9/?mid=C2uH2gAT"
   }
  },
- "updated": "2026-12-13T14:41:41+00:00",
+ "updated": "2026-12-13T15:04:48+00:00",
  "schedule": [
   {
    "id": "ita2_403",
@@ -85783,10 +85783,9 @@
  ],
  "last_run": {
   "new_games": 0,
-  "diretta_tried": 136,
-  "diretta_ok": 133,
+  "diretta_tried": 7,
+  "diretta_ok": 5,
   "anomalies": [
-   "ita2_459 (Crifo Wines Ruvo di Puglia-Banco di Sardegna Sassari): punteggio diverso tra Lega 79-63 e diretta.it 79-61",
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): punti diversi per Mattia Ceccato (Lega 15, diretta.it 16) - +/- non usato",
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): punti diversi per Raphael Gaspardo (Lega 12, diretta.it 15) - +/- non usato",
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): punti diversi per Lucio Redivo (Lega 23, diretta.it 11) - +/- non usato",
@@ -85802,52 +85801,11 @@
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): punti diversi per Matteo Berti (Lega 4, diretta.it 0) - +/- non usato",
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): punti diversi per Luca Cesana (Lega 2, diretta.it 0) - +/- non usato",
    "ita2_403 (UEB Gesteco Cividale-Unieuro Forlì): assenti su diretta.it (+/- = 0): Seneca Knight, Tommaso Vecchiola, Federico Bottelli, Tiagande alex-willis Tio",
-   "ita2_401 (Flats Service Fortitudo Bologna-Crifo Wines Ruvo di Puglia): punti diversi per Jazz Johnson (Lega 21, diretta.it 30) - +/- non usato",
-   "ita2_401 (Flats Service Fortitudo Bologna-Crifo Wines Ruvo di Puglia): punti diversi per Valerio Mazzola (Lega 9, diretta.it 18) - +/- non usato",
-   "ita2_407 (La T Tecnica Gema Montecatini-Dole Basket Rimini): punti diversi per Giacomo Leardini (Lega 7, diretta.it 5) - +/- non usato",
-   "ita2_419 (Elachem Vigevano 1955-RSR Sebastiani Rieti): punti diversi per Vittorio Bartoli (Lega 14, diretta.it 12) - +/- non usato",
-   "ita2_419 (Elachem Vigevano 1955-RSR Sebastiani Rieti): punti diversi per Lorenzo Piccin (Lega 3, diretta.it 5) - +/- non usato",
-   "ita2_419 (Elachem Vigevano 1955-RSR Sebastiani Rieti): punti diversi per Francesco Reggiani (Lega 7, diretta.it 4) - +/- non usato",
-   "ita2_419 (Elachem Vigevano 1955-RSR Sebastiani Rieti): punti diversi per Riccardo Crestan (Lega 0, diretta.it 3) - +/- non usato",
    "ita2_411: errore diretta.it (TimeoutError: Page.wait_for_selector: Timeout 25000ms exceeded.\nCall log:\n  - waiting for loca)",
-   "ita2_415 (Lumos Pistoia Basket-Reale Mutua Torino): punti diversi per Terry Allen (Lega 23, diretta.it 25) - +/- non usato",
-   "ita2_415 (Lumos Pistoia Basket-Reale Mutua Torino): punti diversi per Zach Harvey (Lega 25, diretta.it 23) - +/- non usato",
-   "ita2_424 (Gemini Mestre-Banco di Sardegna Sassari): punti diversi per Jeff Brooks (Lega 10, diretta.it 13) - +/- non usato",
-   "ita2_424 (Gemini Mestre-Banco di Sardegna Sassari): punti diversi per Sean Flood (Lega 11, diretta.it 8) - +/- non usato",
-   "ita2_422 (Sella Cento-Elachem Vigevano 1955): punti diversi per Gabriele Tarallo (Lega 6, diretta.it 4) - +/- non usato",
-   "ita2_426 (La T Tecnica Gema Montecatini-Valtur Brindisi): punti diversi per Marquis Barnett (Lega 32, diretta.it 31) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Blake Francis (Lega 17, diretta.it 19) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Filippo Baldi rossi (Lega 14, diretta.it 17) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Mattia Palumbo (Lega 9, diretta.it 13) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Lucio Redivo (Lega 11, diretta.it 13) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Tariq Owens (Lega 7, diretta.it 11) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Tommaso Vecchiola (Lega 8, diretta.it 11) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Luca Cesana (Lega 5, diretta.it 10) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Alleia ivan Mobio (Lega 2, diretta.it 4) - +/- non usato",
-   "ita2_433 (UEB Gesteco Cividale-Halley Campania Avellino Basket): punti diversi per Emidio Zuccardi (Lega 2, diretta.it 4) - +/- non usato",
-   "ita2_431 (Valtur Brindisi-Reale Mutua Torino): punti diversi per Jacorey Williams (Lega 17, diretta.it 15) - +/- non usato",
-   "ita2_432: errore diretta.it (TimeoutError: Page.wait_for_selector: Timeout 25000ms exceeded.\nCall log:\n  - waiting for loca)",
-   "ita2_436 (Lumos Pistoia Basket-Elachem Vigevano 1955): punti diversi per Caleb Walker (Lega 24, diretta.it 21) - +/- non usato",
    "ita2_438 (Crifo Wines Ruvo di Puglia-CMT Orange Tools Pesaro): assenti su diretta.it (+/- = 0): Andrea De nicolao, Niccolo De vico",
-   "ita2_449 (Elachem Vigevano 1955-Unieuro Forlì): punti diversi per Andrija Josovic (Lega 10, diretta.it 8) - +/- non usato",
-   "ita2_448 (Reale Mutua Torino-ProValue Juvecaserta 2021): punti diversi per Zach Harvey (Lega 16, diretta.it 14) - +/- non usato",
-   "ita2_459 (Crifo Wines Ruvo di Puglia-Banco di Sardegna Sassari): punti diversi per Michele Vitali (Lega 4, diretta.it 2) - +/- non usato",
-   "ita2_461 (Sella Cento-UEB Gesteco Cividale): punti diversi per Luca Cesana (Lega 11, diretta.it 9) - +/- non usato",
-   "ita2_461 (Sella Cento-UEB Gesteco Cividale): punti diversi per Federico Bottelli (Lega 8, diretta.it 6) - +/- non usato",
-   "ita2_463 (Gemini Mestre-Valtur Brindisi): punti diversi per Simone Valsecchi (Lega 11, diretta.it 9) - +/- non usato",
    "ita2_460 (Halley Campania Avellino Basket-CMT Orange Tools Pesaro): punti diversi per Gianluca Della rosa (Lega 0, diretta.it 6) - +/- non usato",
    "ita2_460 (Halley Campania Avellino Basket-CMT Orange Tools Pesaro): assenti su diretta.it (+/- = 0): Giacomo Dell'agnello",
-   "ita2_466 (RSR Sebastiani Rieti-Ferraroni Juvi Cremona 1952): punti diversi per Eugenio Rota (Lega 9, diretta.it 7) - +/- non usato",
-   "ita2_468 (Reale Mutua Torino-La T Tecnica Gema Montecatini): punti diversi per Federico Massone (Lega 10, diretta.it 9) - +/- non usato",
-   "ita2_468 (Reale Mutua Torino-La T Tecnica Gema Montecatini): punti diversi per Simone Pepe (Lega 8, diretta.it 9) - +/- non usato",
-   "ita2_471 (Valtur Brindisi-Unieuro Forlì): punti diversi per Jacorey Williams (Lega 18, diretta.it 15) - +/- non usato",
-   "ita2_474 (Ferraroni Juvi Cremona 1952-Reale Mutua Torino): punti diversi per Zach Harvey (Lega 10, diretta.it 11) - +/- non usato",
-   "ita2_474 (Ferraroni Juvi Cremona 1952-Reale Mutua Torino): punti diversi per Lorenzo Benvenuti (Lega 9, diretta.it 8) - +/- non usato",
-   "ita2_482 (Unieuro Forlì-Dole Basket Rimini): punti diversi per Giacomo Zanetti (Lega 12, diretta.it 10) - +/- non usato",
    "ita2_484 (Gemini Mestre-UEB Gesteco Cividale): assenti su diretta.it (+/- = 0): Federico Bottelli",
-   "ita2_491 (Valtur Brindisi-Sella Cento): punti diversi per Riccardo Bolpin (Lega 10, diretta.it 8) - +/- non usato",
-   "ita2_496 (CMT Orange Tools Pesaro-Elachem Vigevano 1955): punti diversi per Isaiah Brickner (Lega 11, diretta.it 9) - +/- non usato",
-   "ita2_500 (Halley Campania Avellino Basket-Crifo Wines Ruvo di Puglia): punti diversi per Andrea Zerini (Lega 5, diretta.it 8) - +/- non usato",
    "ita2_538 (Banco di Sardegna Sassari-RSR Sebastiani Rieti): assenti su diretta.it (+/- = 0): Kaza Kajami-keane"
   ]
  }
