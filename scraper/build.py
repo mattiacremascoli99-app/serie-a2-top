@@ -1,23 +1,32 @@
 #!/usr/bin/env python3
-"""Controlla l'archivio, genera il sito (docs/) e la classifica CSV.
+"""Controlla gli archivi, genera il sito (docs/) e le classifiche CSV.
 
-Uso: python scraper/build.py
+Uso: python scraper/build.py [--league a2 b]
+Ogni campionato e' indipendente: se l'archivio di uno manca o ha un errore,
+gli altri vengono generati lo stesso (il codice di uscita segnala il problema).
 """
+import argparse
 import csv
 import datetime as dt
 import json
 import shutil
+import sys
+import traceback
 from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE = ROOT / "data" / "archive.json"
 SITE_SRC = ROOT / "site"
 OUT = ROOT / "docs"
 MIN_MINUTES = 5
-GAMES_PER_ROUND = 10
+
+LEAGUES = {
+    "a2": {"name": "Serie A2", "per_round": 10, "csv": "classifica_a2.csv"},
+    "b": {"name": "Serie B Nazionale", "per_round": 9, "csv": "classifica_b.csv"},
+}
 
 SHORT = {
+    # Serie A2
     "Banco di Sardegna Sassari": "Sassari", "CMT Orange Tools Pesaro": "Pesaro",
     "Crifo Wines Ruvo di Puglia": "Ruvo di Puglia", "Dole Basket Rimini": "Rimini",
     "Elachem Vigevano 1955": "Vigevano", "Ferraroni Juvi Cremona 1952": "Juvi Cremona",
@@ -28,9 +37,14 @@ SHORT = {
     "Reale Mutua Torino": "Torino", "Sella Cento": "Cento", "UEB Gesteco Cividale": "Cividale",
     "Unieuro Forlì": "Forlì", "Valtur Brindisi": "Brindisi", "Wegreenit Urania Milano": "Urania Milano",
 }
+SHORT_FILE = ROOT / "scraper" / "short_names.json"   # nomi brevi aggiuntivi (es. Serie B)
+if SHORT_FILE.exists():
+    SHORT.update(json.loads(SHORT_FILE.read_text(encoding="utf-8")))
 
 # pesi di partenza (uguali a quelli della pagina)
 W = {"pts": 1, "ast": 1.5, "reb": 1, "pm": 0.5, "stl": 1, "blk": 1, "tov": 1.5}
+ROLE_ORDER = ["PM", "G", "AP", "AG", "C"]
+U21_FROM = "2006-01-01"
 
 
 def short(n):
@@ -46,12 +60,24 @@ def name_fix(n):
     return " ".join(cap(w) for w in n.split())
 
 
+def gdate(g):
+    return g["date"][6:] + g["date"][3:5] + g["date"][:2]
+
+
+def is_italian(prof):
+    """Regola LNP: conta la nazionalita' sportiva della Lega; se manca, quella anagrafica."""
+    n = prof.get("naz_sport") or prof.get("naz")
+    if not n:
+        return None
+    return 1 if "ITA" in n.split("/") else 0
+
+
 # ----------------------------------------------------------------- controlli
-def check(arch):
+def check(arch, per_round):
     an = []
     games = arch["games"]
     for g in games.values():
-        tag = f"G{g['round']} {short(g['home'])}-{short(g['away'])} ({g['id']})"
+        tag = f"G{g['round']}{' gir. ' + g['group'] if g.get('group') else ''} {short(g['home'])}-{short(g['away'])} ({g['id']})"
         for k, t in enumerate(g["teams"]):
             score = g["score_home"] if k == 0 else g["score_away"]
             tot = sum(p["pts"] for p in t["players"])
@@ -67,28 +93,27 @@ def check(arch):
                     if p[m] > p[a]:
                         an.append(f"{tag}: {p['name']} {m} > {a}")
                 if p["min"] >= MIN_MINUTES and p["pm"] is None and g.get("pm_source"):
-                    an.append(f"{tag}: {p['name']} senza +/-")
-        if not g.get("pm_source"):
+                    an.append(f"{tag}: {p['name']} senza +/- (vale 0)")
+        if not g.get("pm_source") and arch.get("pm_available", True):
             an.append(f"{tag}: +/- non disponibile (solo dati Lega, +/- = 0)")
-    # partite per giornata
-    per_round = Counter(g["round"] for g in games.values())
-    sched = arch.get("schedule", [])
-    sched_round = defaultdict(list)
-    for s in sched:
-        sched_round[s["round"]].append(s)
-    for r in sorted(per_round):
-        if per_round[r] != GAMES_PER_ROUND:
+    # partite per giornata (per girone)
+    per = Counter((g.get("group"), g["round"]) for g in games.values())
+    sched = defaultdict(list)
+    for s in arch.get("schedule", []):
+        sched[(s.get("group"), s["round"])].append(s)
+    for (grp, r) in sorted(per, key=lambda x: (x[0] or "", x[1])):
+        if per[(grp, r)] != per_round:
             missing = [f"{short(s['home'])}-{short(s['away'])} ({s['date']}, {s['status']})"
-                       for s in sched_round[r] if s["id"] not in games]
-            an.append(f"Giornata {r}: {per_round[r]} partite invece di {GAMES_PER_ROUND}"
-                      + (f" — mancano: {'; '.join(missing)}" if missing else ""))
+                       for s in sched[(grp, r)] if s["id"] not in games]
+            an.append(f"Giornata {r}{' girone ' + grp if grp else ''}: {per[(grp, r)]} partite invece di "
+                      f"{per_round}" + (f" — mancano: {'; '.join(missing)}" if missing else ""))
     # doppioni
     pairs = Counter((g["home"], g["away"]) for g in games.values())
     for (h, a), n in pairs.items():
         if n > 1:
             an.append(f"Partita doppia: {short(h)}-{short(a)} compare {n} volte")
-    team_round = Counter((g["round"], t) for g in games.values() for t in (g["home"], g["away"]))
-    for (r, t), n in team_round.items():
+    team_round = Counter((g.get("group"), g["round"], t) for g in games.values() for t in (g["home"], g["away"]))
+    for (grp, r, t), n in team_round.items():
         if n > 1:
             an.append(f"Giornata {r}: {short(t)} gioca {n} partite")
     sig = Counter((g["date"], g["score_home"], g["score_away"], g["home"]) for g in games.values())
@@ -98,37 +123,76 @@ def check(arch):
     return an
 
 
+def check_profiles(arch):
+    """Elenco dei giocatori (con almeno 5') a cui manca ruolo, nazionalita' o data di nascita."""
+    prof = arch.get("profiles", {})
+    seen = {}
+    for g in arch["games"].values():
+        for t in g["teams"]:
+            for p in t["players"]:
+                if p["min"] >= MIN_MINUTES and p.get("pid"):
+                    seen[p["pid"]] = (name_fix(p["name"]), short(t["name"]))
+    out = []
+    for pid, (n, t) in sorted(seen.items(), key=lambda x: x[1]):
+        pr = prof.get(pid, {})
+        miss = []
+        if not pr.get("ruolo"):
+            miss.append("ruolo" + (f" (Lega: '{pr['ruolo_lega']}')" if pr.get("ruolo_lega") else ""))
+        if not (pr.get("naz_sport") or pr.get("naz")):
+            miss.append("nazionalità")
+        elif not pr.get("naz_sport"):
+            miss.append("nazionalità sportiva (uso quella anagrafica " + pr["naz"] + ")")
+        if not pr.get("nascita"):
+            miss.append("data di nascita")
+        if miss:
+            out.append(f"{n} ({t}, {pid}): manca {', '.join(miss)}")
+    return out, len(seen)
+
+
 # ----------------------------------------------------------------- dati per il sito
-def site_data(arch):
-    games = sorted(arch["games"].values(), key=lambda g: (g["round"], g["date"][6:] + g["date"][3:5] + g["date"][:2]))
+def site_data(arch, key):
+    games = sorted(arch["games"].values(), key=lambda g: (g["round"], gdate(g)))
     teams = sorted({g["home"] for g in games} | {g["away"] for g in games})
+    tgroup = {}
+    for g in games:
+        tgroup[g["home"]] = g.get("group")
+        tgroup[g["away"]] = g.get("group")
     tix = {t: i for i, t in enumerate(teams)}
-    players, pix = [], {}
-    rows = []
-    G = []
+    profs = arch.get("profiles", {})
+    players, pix, rows, G = [], {}, [], []
     for gi, g in enumerate(games):
         G.append([g["round"], g["date"], tix[g["home"]], tix[g["away"]], g["score_home"], g["score_away"],
-                  1 if g.get("pm_source") else 0])
+                  1 if g.get("pm_source") else 0, g.get("group")])
         for k, t in enumerate(g["teams"]):
             team = tix[g["home"] if k == 0 else g["away"]]
             for p in t["players"]:
                 if p["min"] < MIN_MINUTES:
                     continue
-                key = p["pid"] or f"{p['name']}|{team}"
-                if key not in pix:
-                    pix[key] = len(players)
-                    players.append([name_fix(p["name"]), team])
-                players[pix[key]][1] = team  # squadra piu' recente
-                rows.append([pix[key], gi, team, p["min"], p["pts"], p["t2m"], p["t2a"], p["t3m"], p["t3a"],
+                pkey = p["pid"] or f"{p['name']}|{team}"
+                if pkey not in pix:
+                    pr = profs.get(p["pid"], {}) if p["pid"] else {}
+                    pix[pkey] = len(players)
+                    players.append([name_fix(p["name"]), team, pr.get("ruolo"), pr.get("nascita"),
+                                    pr.get("naz_sport") or pr.get("naz"), is_italian(pr),
+                                    pr.get("ruolo_lega") or pr.get("ruolo_fonte"), p["pid"],
+                                    pr.get("alt")])
+                players[pix[pkey]][1] = team  # squadra piu' recente
+                rows.append([pix[pkey], gi, team, p["min"], p["pts"], p["t2m"], p["t2a"], p["t3m"], p["t3a"],
                              p["ftm"], p["fta"], p["oreb"], p["dreb"], p["ast"], p["stl"], p["tov"], p["blk"],
-                             p["pm"] if p["pm"] is not None else 0])
+                             p["pm"] if p["pm"] is not None else 0, p.get("val", 0), p.get("pf", 0),
+                             p.get("fd", 0), p.get("blka", 0), 1 if p["pm"] is not None else 0])
     return {
+        "league": key, "name": LEAGUES[key]["name"],
         "updated": arch.get("updated"),
-        "teams": [[t, short(t)] for t in teams],
+        "pm_available": arch.get("pm_available", True),
+        "groups": sorted({g.get("group") for g in games if g.get("group")}),
+        "u21_from": U21_FROM,
+        "teams": [[t, short(t), tgroup.get(t)] for t in teams],
         "players": players,
+        "pcols": ["name", "team", "role", "birth", "naz", "ita", "role_src", "pid", "alt"],
         "games": G,
         "cols": ["p", "g", "t", "min", "pts", "t2m", "t2a", "t3m", "t3a", "ftm", "fta",
-                 "oreb", "dreb", "ast", "stl", "tov", "blk", "pm"],
+                 "oreb", "dreb", "ast", "stl", "tov", "blk", "pm", "val", "pf", "fd", "blka", "pmok"],
         "rows": rows,
     }
 
@@ -146,12 +210,13 @@ def sporco(r):
 def season_table(d):
     cols = d["cols"]
     acc = defaultdict(lambda: defaultdict(float))
-    for row in d["rows"]:
+    for row in sorted(d["rows"], key=lambda r: r[1]):
         r = dict(zip(cols, row))
         a = acc[r["p"]]
         a["gp"] += 1
         a["voto"] += voto(r)
         a["sporco"] += sporco(r)
+        a.setdefault("seq", []).append(voto(r))
         for c in cols[3:]:
             a[c] += r[c]
     out = []
@@ -159,9 +224,17 @@ def season_table(d):
         n = a["gp"]
         fga = a["t2a"] + a["t3a"]
         den = 2 * (fga + 0.44 * a["fta"])
+        pl = dict(zip(d["pcols"], d["players"][p]))
+        last5 = a["seq"][-5:]
         out.append({
-            "giocatore": d["players"][p][0], "squadra": d["teams"][d["players"][p][1]][1],
-            "partite": int(n), "voto": a["voto"] / n, "sporco": a["sporco"] / n,
+            "giocatore": pl["name"], "squadra": d["teams"][pl["team"]][1],
+            "girone": d["teams"][pl["team"]][2] or "",
+            "ruolo": pl["role"] or "–", "naz": pl["naz"] or "–",
+            "ita": {1: "Italiano", 0: "Straniero"}.get(pl["ita"], "–"),
+            "nascita": pl["birth"] or "–",
+            "u21": ("sì" if pl["birth"] >= U21_FROM else "no") if pl["birth"] else "–",
+            "partite": int(n), "voto": a["voto"] / n, "forma": sum(last5) / len(last5),
+            "sporco": a["sporco"] / n, "val": a["val"] / n,
             "ts": (a["pts"] / den * 100) if den else None,
             "min": a["min"] / n, "pts": a["pts"] / n, "reb": (a["oreb"] + a["dreb"]) / n,
             "oreb": a["oreb"] / n, "dreb": a["dreb"] / n, "ast": a["ast"] / n, "stl": a["stl"] / n,
@@ -173,56 +246,89 @@ def season_table(d):
     return out
 
 
-def write_csv(table, path):
+def write_csv(table, path, groups):
     def f(x, nd=1):
         return "" if x is None else f"{x:.{nd}f}".replace(".", ",")
     with open(path, "w", newline="", encoding="utf-8-sig") as fh:
         w = csv.writer(fh, delimiter=";")
-        w.writerow(["Pos", "Giocatore", "Squadra", "Partite", "Voto medio", "Lavoro sporco", "TS%",
+        w.writerow(["Pos", "Giocatore", "Squadra"] + (["Girone"] if groups else []) +
+                   ["Ruolo", "Nazionalità", "Italiano/Straniero", "Nascita", "Under 21", "Partite",
+                    "Voto medio", "Forma (ult. 5)", "Voto - Val", "Val (Lega)", "Lavoro sporco", "TS%",
                     "Minuti", "Punti", "Rimbalzi", "Rimb. off.", "Rimb. dif.", "Assist", "Recuperi",
                     "Stoppate", "Palle perse", "+/-", "Tiri da 2 (tot.)", "Tiri da 3 (tot.)", "Liberi (tot.)"])
         for i, r in enumerate(table, 1):
-            w.writerow([i, r["giocatore"], r["squadra"], r["partite"], f(r["voto"], 2), f(r["sporco"], 2),
-                        f(r["ts"]), f(r["min"]), f(r["pts"]), f(r["reb"]), f(r["oreb"]), f(r["dreb"]),
-                        f(r["ast"]), f(r["stl"]), f(r["blk"]), f(r["tov"]), f(r["pm"]),
+            w.writerow([i, r["giocatore"], r["squadra"]] + ([r["girone"]] if groups else []) +
+                       [r["ruolo"], r["naz"], r["ita"], r["nascita"], r["u21"], r["partite"],
+                        f(r["voto"], 2), f(r["forma"], 2), f(r["voto"] - r["val"], 2), f(r["val"], 2),
+                        f(r["sporco"], 2), f(r["ts"]), f(r["min"]), f(r["pts"]), f(r["reb"]), f(r["oreb"]),
+                        f(r["dreb"]), f(r["ast"]), f(r["stl"]), f(r["blk"]), f(r["tov"]), f(r["pm"]),
                         r["t2"], r["t3"], r["tl"]])
 
 
-def main():
-    arch = json.loads(ARCHIVE.read_text())
-    an = check(arch)
+def build_league(key):
+    cfg = LEAGUES[key]
+    arch_path = ROOT / "data" / key / "archive.json"
+    arch = json.loads(arch_path.read_text())
+    an = check(arch, cfg["per_round"])
+    pan, nplayers = check_profiles(arch)
     fetch_an = arch.get("last_run", {}).get("anomalies", [])
-    report = ROOT / "data" / "anomalie.txt"
     now = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
-    report.write_text(f"Controllo dati del {now}\n\n"
-                      + "Controlli sull'archivio:\n" + ("\n".join("- " + a for a in an) or "- nessuna anomalia")
-                      + "\n\nUltimo scaricamento:\n" + ("\n".join("- " + a for a in fetch_an) or "- nessuna anomalia")
-                      + "\n", encoding="utf-8")
+    (ROOT / "data" / key / "anomalie.txt").write_text(
+        f"{cfg['name']} – controllo dati del {now}\n\n"
+        + "Controlli sull'archivio:\n" + ("\n".join("- " + a for a in an) or "- nessuna anomalia")
+        + f"\n\nProfili giocatori incompleti ({len(pan)} su {nplayers} con almeno 5'; nel sito: \"–\"):\n"
+        + ("\n".join("- " + a for a in pan) or "- nessuno")
+        + "\n\nUltimo scaricamento:\n" + ("\n".join("- " + a for a in fetch_an) or "- nessuna anomalia")
+        + "\n", encoding="utf-8")
 
-    d = site_data(arch)
-    OUT.mkdir(exist_ok=True)
-    html = (SITE_SRC / "index.html").read_text(encoding="utf-8")
-    blob = json.dumps(d, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html = html.replace("/*__DATA__*/null", blob)
-    (OUT / "index.html").write_text(html, encoding="utf-8")
-    for f in SITE_SRC.iterdir():
-        if f.name != "index.html" and f.is_file():
-            shutil.copy(f, OUT / f.name)
-    # versione della cache del service worker = data aggiornamento
-    sw = OUT / "sw.js"
-    if sw.exists():
-        sw.write_text(sw.read_text().replace("__VERSION__", (arch.get("updated") or now).replace(":", "")))
-    (OUT / ".nojekyll").write_text("")
-
+    d = site_data(arch, key)
+    (OUT / "data").mkdir(parents=True, exist_ok=True)
+    (OUT / "data" / f"{key}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")),
+                                              encoding="utf-8")
     table = season_table(d)
-    write_csv(table, ROOT / "classifica_stagione.csv")
-
+    write_csv(table, ROOT / cfg["csv"], d["groups"])
     rounds = sorted({g["round"] for g in arch["games"].values()})
-    print(f"Giornate: {len(rounds)} (ultima {max(rounds) if rounds else '-'}), partite: {len(arch['games'])}, "
-          f"giocatori: {len(d['players'])}, prestazioni ≥{MIN_MINUTES}': {len(d['rows'])}")
-    print(f"Anomalie: {len(an)} (dettaglio in data/anomalie.txt)")
-    for a in an:
-        print("  - " + a)
+    print(f"[{cfg['name']}] giornate: {len(rounds)} (ultima {max(rounds) if rounds else '-'}), "
+          f"partite: {len(arch['games'])}, giocatori: {len(d['players'])}, "
+          f"profili completi: {nplayers - len(pan)}/{nplayers}, anomalie: {len(an)}")
+    return d
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--league", nargs="*", default=list(LEAGUES))
+    args = ap.parse_args()
+    OUT.mkdir(exist_ok=True)
+    built, failed = {}, []
+    for key in args.league:
+        if not (ROOT / "data" / key / "archive.json").exists():
+            print(f"[{key}] archivio assente: salto")
+            continue
+        try:
+            d = build_league(key)
+            built[key] = {"name": d["name"], "updated": d["updated"], "games": len(d["games"])}
+        except Exception:
+            failed.append(key)
+            print(f"[{key}] ERRORE nella generazione:")
+            traceback.print_exc()
+    # elenco campionati disponibili (anche quelli non rigenerati ora, se il file c'e')
+    index = {}
+    for key in LEAGUES:
+        f = OUT / "data" / f"{key}.json"
+        if f.exists():
+            dd = json.loads(f.read_text(encoding="utf-8"))
+            index[key] = {"name": dd["name"], "updated": dd["updated"], "v": (dd["updated"] or "")[:19]}
+    (OUT / "data" / "leagues.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
+    for f in SITE_SRC.iterdir():
+        if f.is_file():
+            shutil.copy(f, OUT / f.name)
+    sw = OUT / "sw.js"
+    stamp = "-".join(v["v"] for v in index.values()).replace(":", "")
+    sw.write_text(sw.read_text().replace("__VERSION__", stamp or "0"))
+    (OUT / ".nojekyll").write_text("")
+    if failed:
+        print(f"Campionati con errori: {', '.join(failed)}")
+        sys.exit(1)
 
 
 if __name__ == "__main__":

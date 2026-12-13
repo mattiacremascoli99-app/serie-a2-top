@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Aggiorna l'archivio JSON delle partite di Serie A2 2026/27.
+"""Aggiorna l'archivio JSON delle partite di un campionato LNP 2026/27 (Serie A2 o Serie B).
 
 Fonti:
   - Lega Nazionale Pallacanestro (calendario via API JSON + boxscore HTML)
   - diretta.it (solo per il +/-, pagina caricata in JavaScript -> Playwright)
 
-Uso:  python scraper/update.py [--no-diretta] [--full]
+Uso:  python scraper/update.py --league a2|b [--no-diretta] [--full]
 La prima volta scarica tutte le partite giocate; le volte successive solo quelle
 nuove (e riprova il +/- per le partite che ne sono ancora prive).
 """
@@ -23,14 +23,27 @@ import requests
 from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE = ROOT / "data" / "archive.json"
-
 YEAR = "x2627"
-LEAGUE = "ita2"
-ROUNDS = range(1, 39)
+
+# campionati gestiti: codici dell'API della Lega (uno per girone)
+LEAGUES = {
+    "a2": {"name": "Serie A2", "series": 1, "groups": {"ita2": None}, "rounds": 38, "per_round": 10,
+           "diretta": "https://www.diretta.it/basket/italia/serie-a2/risultati/"},
+    "b": {"name": "Serie B Nazionale", "series": 4, "groups": {"ita3_a": "A", "ita3_b": "B"}, "rounds": 34,
+          "per_round": 9, "diretta": None},
+}
+CFG = LEAGUES["a2"]
+ARCHIVE = ROOT / "data" / "a2" / "archive.json"
+DIRETTA_RESULTS = CFG["diretta"]
+
+
+def configure(key):
+    global CFG, ARCHIVE, DIRETTA_RESULTS
+    CFG = LEAGUES[key]
+    ARCHIVE = ROOT / "data" / key / "archive.json"
+    DIRETTA_RESULTS = CFG["diretta"]
 SCHEDULE_URL = "https://lnpstat.domino.it/getstatisticsfiles?task=schedule&year={y}&league={l}&round={r}"
 BOX_URL = "https://www.legapallacanestro.com/wp/match/{gid}/{l}/{y}"
-DIRETTA_RESULTS = "https://www.diretta.it/basket/italia/serie-a2/risultati/"
 UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
       "(KHTML, like Gecko) Chrome/130.0 Safari/537.36")
 
@@ -73,13 +86,14 @@ def num(x):
 # ----------------------------------------------------------------- Lega
 def fetch_schedule():
     games = []
-    for r in ROUNDS:
-        data = get(SCHEDULE_URL.format(y=YEAR, l=LEAGUE, r=r)).json()
+    for code, group in CFG["groups"].items():
+      for r in range(1, CFG["rounds"] + 1):
+        data = get(SCHEDULE_URL.format(y=YEAR, l=code, r=r)).json()
         if isinstance(data, dict):  # errore / giornata vuota
             continue
         for g in data:
             games.append({
-                "id": g["gameid"], "round": int(g["round"]),
+                "id": g["gameid"], "round": int(g["round"]), "group": group, "code": code,
                 "date": g["date"], "time": g.get("time"),
                 "home": g["teamname_home"], "away": g["teamname_away"],
                 "home_id": g["teamid_home"], "away_id": g["teamid_away"],
@@ -95,8 +109,8 @@ LEGA_COLS = ["pts", "min", "pf", "fd", "t2m", "t2a", "t2p", "t3m", "t3a", "t3p",
              "stl", "ast", "val", "oer"]
 
 
-def fetch_boxscore(gid):
-    html = get(BOX_URL.format(gid=gid, l=LEAGUE, y=YEAR)).text
+def fetch_boxscore(gid, code):
+    html = get(BOX_URL.format(gid=gid, l=code, y=YEAR)).text
     soup = BeautifulSoup(html, "lxml")
     wrap = soup.select_one("#boxscore-ajax-wrapper")
     if not wrap:
@@ -125,7 +139,7 @@ def fetch_boxscore(gid):
                 "pid": a["href"].rsplit("/", 1)[-1] if a else None,
                 "num": l[0].get_text(strip=True),
                 "starter": l[1].get_text(strip=True) == "*",
-                **{c: stats[c] for c in ["pts", "min", "pf", "t2m", "t2a", "t3m", "t3a",
+                **{c: stats[c] for c in ["pts", "min", "pf", "fd", "blka", "t2m", "t2a", "t3m", "t3a",
                                           "ftm", "fta", "oreb", "dreb", "reb", "blk",
                                           "tov", "stl", "ast", "val"]},
                 "pm": None,
@@ -316,6 +330,7 @@ def merge_pm(game, drows, anomalies):
                              f"{p['name']} (Lega {p['pts']}, diretta.it {d['pts']}) - +/- non usato")
             continue
         p["pm"] = d["pm"]
+        p["diretta_slug"] = d["slug"]
         matched += 1
     # chi ha giocato almeno 5' ma non e' su diretta.it: +/- conta 0
     missing = [p["name"] for r in sides.values() for p in r
@@ -394,12 +409,18 @@ async def fill_pm(games, anomalies):
 # ----------------------------------------------------------------- main
 def main():
     ap = argparse.ArgumentParser()
+    ap.add_argument("--league", default="a2", choices=list(LEAGUES))
+    ap.add_argument("--refresh-box", action="store_true",
+                    help="riscarica i boxscore Lega delle partite gia' in archivio (tiene +/- e profili)")
+    ap.add_argument("--no-profiles", action="store_true", help="non cercare ruoli/nazionalita'/eta'")
     ap.add_argument("--no-diretta", action="store_true", help="usa solo i dati della Lega")
     ap.add_argument("--full", action="store_true", help="riscarica tutto")
     ap.add_argument("--redo-diretta", action="store_true", help="ricalcola il +/- di tutte le partite")
     args = ap.parse_args()
+    configure(args.league)
+    log(f"=== {CFG['name']} ===")
 
-    arch = {"season": YEAR, "league": LEAGUE, "games": {}}
+    arch = {"season": YEAR, "league": args.league, "games": {}}
     if ARCHIVE.exists() and not args.full:
         arch = json.loads(ARCHIVE.read_text())
     games = arch["games"]
@@ -409,17 +430,37 @@ def main():
     finished = [g for g in sched if g["status"] == "finished"]
     log(f"Calendario: {len(sched)} partite, {len(finished)} giocate, in archivio {len(games)}")
 
+    if args.refresh_box:
+        for gid, rec in games.items():
+            try:
+                fresh = fetch_boxscore(gid, rec.get("code") or next(iter(CFG["groups"])))
+            except Exception as e:
+                anomalies.append(f"{gid}: boxscore non riscaricato ({e})")
+                continue
+            for old_t, new_t in zip(rec["teams"], fresh):
+                old = {p["pid"] or p["name"]: p for p in old_t["players"]}
+                for np_ in new_t["players"]:
+                    op = old.get(np_["pid"] or np_["name"])
+                    if op:
+                        for k, v in np_.items():
+                            if k not in ("pm",):
+                                op.setdefault(k, v) if k not in ("fd", "blka") else op.__setitem__(k, v)
+            time.sleep(0.2)
+        log(f"Boxscore riscaricati: {len(games)}")
+
     new = []
     for g in finished:
         if g["id"] in games:
             games[g["id"]]["round"] = g["round"]  # aggiorna eventuale spostamento
+            games[g["id"]]["group"] = g["group"]
+            games[g["id"]]["code"] = g["code"]
             continue
         try:
-            teams = fetch_boxscore(g["id"])
+            teams = fetch_boxscore(g["id"], g["code"])
         except Exception as e:
             anomalies.append(f"{g['id']} ({g['home']}-{g['away']}): boxscore non scaricabile ({e})")
             continue
-        rec = {k: g[k] for k in ("id", "round", "date", "time", "home", "away",
+        rec = {k: g[k] for k in ("id", "round", "group", "code", "date", "time", "home", "away",
                                  "home_id", "away_id", "score_home", "score_away")}
         rec["teams"] = teams
         rec["pm_source"] = None
@@ -440,9 +481,11 @@ def main():
         return any(p["min"] >= 5 and p["pm"] is None and "pts_diretta" not in p
                    for t in g["teams"] for p in t["players"])
     todo = [g for g in games.values() if incomplete(g) and g.get("pm_tries", 0) < 3]
-    for g in todo:
-        g["pm_tries"] = g.get("pm_tries", 0) + 1
+    if not DIRETTA_RESULTS:
+        args.no_diretta = True
     if todo and not args.no_diretta:
+        for g in todo:
+            g["pm_tries"] = g.get("pm_tries", 0) + 1
         log(f"Cerco il +/- su diretta.it per {len(todo)} partite...")
         try:
             diretta_ok = asyncio.run(fill_pm(todo, anomalies))
@@ -453,9 +496,16 @@ def main():
             log("  diretta.it non disponibile: uso solo i dati della Lega")
 
     arch["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    arch["schedule"] = [{k: g[k] for k in ("id", "round", "date", "home", "away", "status")} for g in sched]
+    arch["schedule"] = [{k: g[k] for k in ("id", "round", "group", "date", "home", "away", "status")} for g in sched]
+    prof_stats = None
+    if not args.no_profiles:
+        import profiles
+        try:
+            prof_stats = profiles.update(arch, CFG, anomalies, use_diretta=bool(DIRETTA_RESULTS) and not args.no_diretta)
+        except Exception as e:
+            anomalies.append(f"profili giocatori non aggiornati: {type(e).__name__}: {str(e)[:150]}")
     arch["last_run"] = {"new_games": len(new), "diretta_tried": len(todo) if not args.no_diretta else 0,
-                        "diretta_ok": diretta_ok, "anomalies": anomalies}
+                        "diretta_ok": diretta_ok, "profiles": prof_stats, "anomalies": anomalies}
     ARCHIVE.parent.mkdir(parents=True, exist_ok=True)
     ARCHIVE.write_text(json.dumps(arch, ensure_ascii=False, indent=1))
     log(f"Archivio salvato: {len(games)} partite ({len(new)} nuove)")

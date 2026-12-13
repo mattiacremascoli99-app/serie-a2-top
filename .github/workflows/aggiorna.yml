@@ -55,25 +55,37 @@ jobs:
           pip install -r requirements.txt
           python -m playwright install --with-deps chromium
 
-      - name: Scarica le partite nuove
+      # Ogni campionato e' indipendente: se uno fallisce l'altro va avanti e il sito si pubblica lo stesso.
+      - name: Scarica Serie A2
+        id: a2
         if: steps.gate.outputs.run == 'true' && github.event_name != 'push'
-        run: python scraper/update.py
+        continue-on-error: true
+        run: python scraper/update.py --league a2
 
       - name: Controlla i dati e genera il sito
+        id: build
+        if: steps.gate.outputs.run == 'true'
+        continue-on-error: true
+        run: python scraper/build.py
+
+      - name: Riepilogo
         if: steps.gate.outputs.run == 'true'
         run: |
-          python scraper/build.py
-          echo '### Anomalie' >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
-          cat data/anomalie.txt >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          {
+            echo "### Esito aggiornamento"
+            echo "- Serie A2 (scaricamento): ${{ steps.a2.outcome }}"
+            echo "- Generazione sito: ${{ steps.build.outcome }}"
+            for f in data/*/anomalie.txt; do echo; echo '```'; cat "$f"; echo '```'; done
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [ "${{ steps.a2.outcome }}" = "failure" ]; then echo "::error::Serie A2: aggiornamento FALLITO"; fi
+          if [ "${{ steps.build.outcome }}" = "failure" ]; then echo "::error::Generazione del sito con errori"; fi
 
       - name: Salva l'archivio nel repository
         if: steps.gate.outputs.run == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data docs classifica_stagione.csv
+          git add data docs classifica_*.csv
           git diff --cached --quiet || git commit -m "Aggiornamento dati $(TZ=Europe/Rome date +%Y-%m-%d)"
           for i in 1 2 3; do
             git push && break
