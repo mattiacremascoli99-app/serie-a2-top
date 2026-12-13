@@ -1,4 +1,4 @@
-Controllo dati del 13/12/2026 15:47
+Controllo dati del 13/12/2026 15:00
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
