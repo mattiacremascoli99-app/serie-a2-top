@@ -136,7 +136,7 @@ def fetch_boxscore(gid, code):
             a = l[2].find("a")
             players.append({
                 "name": label,
-                "pid": a["href"].rsplit("/", 1)[-1] if a else None,
+                "pid": clean_pid(a["href"]) if a else None,
                 "num": l[0].get_text(strip=True),
                 "starter": l[1].get_text(strip=True) == "*",
                 **{c: stats[c] for c in ["pts", "min", "pf", "fd", "blka", "t2m", "t2a", "t3m", "t3a",
@@ -149,6 +149,28 @@ def fetch_boxscore(gid, code):
     if len(teams) != 2:
         raise RuntimeError(f"attese 2 squadre, trovate {len(teams)}")
     return teams
+
+
+def clean_pid(href):
+    """id giocatore Lega (A12345); a volte il link ha caratteri spuri in coda."""
+    m = re.search(r"/(A\d+)", href or "")
+    return m.group(1) if m else (href or "").rsplit("/", 1)[-1] or None
+
+
+def fill_names(arch):
+    """Nome mancante nel boxscore: lo prende da altre partite o dal profilo dello stesso giocatore."""
+    names = {}
+    for g in arch["games"].values():
+        for t in g["teams"]:
+            for p in t["players"]:
+                if p.get("name") and p.get("pid"):
+                    names.setdefault(p["pid"], p["name"])
+    for g in arch["games"].values():
+        for t in g["teams"]:
+            for p in t["players"]:
+                p["pid"] = clean_pid("/" + p["pid"]) if p.get("pid") else p.get("pid")
+                if not p.get("name") and p.get("pid") in names:
+                    p["name"] = names[p["pid"]]
 
 
 # ----------------------------------------------------------------- diretta.it
@@ -496,6 +518,10 @@ def main():
             log("  diretta.it non disponibile: uso solo i dati della Lega")
 
     arch["updated"] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    fill_names(arch)
+    for k in [k for k in arch.get("profiles", {}) if not re.fullmatch(r"A\d+", k)]:
+        arch["profiles"].pop(k)
+    arch["pm_available"] = DIRETTA_RESULTS is not None   # Serie B: diretta.it non la copre -> +/- = 0
     arch["schedule"] = [{k: g[k] for k in ("id", "round", "group", "date", "home", "away", "status")} for g in sched]
     prof_stats = None
     if not args.no_profiles:

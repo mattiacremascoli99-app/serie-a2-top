@@ -61,6 +61,11 @@ function prepare(data) {
   F = {role:"", nat:"", u21:false, team:"", q:"", group:""};
 }
 const teamShort = t => T[t].short;
+const gamesIn = rd => G.filter(g => g.round === rd).length;
+function defaultRound() {  // ultima giornata giocata almeno per metà (le altre sono in corso)
+  const mx = Math.max(...rounds.map(gamesIn));
+  return rounds.slice().reverse().find(r => gamesIn(r) >= mx / 2) || rounds[rounds.length - 1];
+}
 const isU21 = p => !!(P[p].birth && P[p].birth >= D.u21_from);
 const age = b => { if (!b) return null; const d = new Date(b), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
 const minDefault = () => Math.max(1, Math.round(rounds.length / 2));
@@ -314,11 +319,11 @@ function gameRow(r) {
 const roundData = rd => rows.filter(r => G[r.g].round === rd).map(gameRow);
 const line = r => `${r.pts} pt · ${r.reb} rb · ${r.ast} as` + (r.pm ? ` · ${r.pm > 0 ? "+" : ""}${r.pm}` : "");
 function viewRound() {
-  if (gRound == null || !rounds.includes(gRound)) gRound = rounds[rounds.length - 1];
+  if (gRound == null || !rounds.includes(gRound)) gRound = defaultRound();
   app.innerHTML = weightsCard() + `
   <section>
     <div class="card"><div class="row between">
-      <label class="ctl">Giornata <select id="g-sel" aria-label="Scegli la giornata">${rounds.slice().reverse().map(r => `<option value="${r}"${r === gRound ? " selected" : ""}>${r}ª giornata</option>`).join("")}</select></label>
+      <label class="ctl">Giornata <select id="g-sel" aria-label="Scegli la giornata">${rounds.slice().reverse().map(r => { const n = G.filter(g => g.round === r && (!F.group || g.group === F.group)).length; return `<option value="${r}"${r === gRound ? " selected" : ""}>${r}ª giornata${n ? "" : " (nessuna partita)"}${n && n < Math.max(...rounds.map(gamesIn)) / (D.groups.length || 1) / 2 ? " (in corso)" : ""}</option>`; }).join("")}</select></label>
       <button class="btn share" data-share="g">Condividi top 5</button></div>
       <p class="note" id="g-info"></p>
       <div id="g-filters">${filtersCard()}</div></div>
@@ -333,7 +338,7 @@ function viewRound() {
   </section>`;
   bindWeights();
   $("#g-sel").onchange = e => { gRound = +e.target.value; renderRound(); };
-  const onF = k => { if (k === "group") { $("#g-filters").innerHTML = filtersCard(); bindFilters($("#g-filters"), onF); } renderRound(); };
+  const onF = k => { if (k === "group") { const y = scrollY; viewRound(); scrollTo(0, y); return; } renderRound(); };
   bindFilters($("#g-filters"), onF);
   $("[data-share]").onclick = () => shareTop5("g");
   renderRound();
@@ -713,7 +718,7 @@ function exTable(lines, total, totalLabel) {
     <tr class="tot"><td>${totalLabel}</td><td class="num">${total}</td></tr></table>`;
 }
 function viewCome() {
-  const lastR = rounds[rounds.length - 1];
+  const lastR = defaultRound();
   const rd = roundData(lastR).filter(r => r.pmok || !D.pm_available);
   const vEx = rd.slice().sort((a, b) => votoDef(b) - votoDef(a))[0];
   const sEx = rd.slice().sort((a, b) => sporco(b) - sporco(a))[0];
@@ -927,7 +932,7 @@ async function loadLeague(key) {
   }
   LKEY = key; localStorage.setItem("a2-league", key);
   prepare(cache[key]);
-  $("#title").textContent = `${D.name} · Top giocatori`;
+  $("#title").textContent = `${IDX[key].short || D.name} · Top giocatori`;
   document.title = `${D.name} · Top giocatori`;
   const d = D.updated ? new Date(D.updated) : null;
   $("#upd").textContent = `Stagione 2026/27 · ${rounds.length} giornate${d ? " · agg. " + d.toLocaleDateString("it-IT", {day:"numeric", month:"short", timeZone:"Europe/Rome"}) : ""}`;

@@ -89084,7 +89084,7 @@
    "code": "ita2"
   }
  },
- "updated": "2026-12-13T15:42:03+00:00",
+ "updated": "2026-12-13T15:59:40+00:00",
  "schedule": [
   {
    "id": "ita2_403",
@@ -94308,5 +94308,6 @@
    "ruolo_lega": "Play/Guardia",
    "ruolo": "G"
   }
- }
+ },
+ "pm_available": true
 }
