@@ -317,7 +317,8 @@ def main():
         f = OUT / "data" / f"{key}.json"
         if f.exists():
             dd = json.loads(f.read_text(encoding="utf-8"))
-            index[key] = {"name": dd["name"], "updated": dd["updated"], "v": (dd["updated"] or "")[:19]}
+            index[key] = {"name": dd["name"], "short": {"a2": "Serie A2", "b": "Serie B"}.get(key, dd["name"]),
+                          "updated": dd["updated"], "v": (dd["updated"] or "")[:19]}
     (OUT / "data" / "leagues.json").write_text(json.dumps(index, ensure_ascii=False), encoding="utf-8")
     for f in SITE_SRC.iterdir():
         if f.is_file():

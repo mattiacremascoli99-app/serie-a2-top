@@ -1,12 +1,15 @@
-/* Serie A2 / Serie B · Top giocatori — app a pagina singola (nessun server). */
+/* LNP · Top giocatori — app a pagina singola (nessun server). */
 (function () {
 "use strict";
 const $ = (s, el) => (el || document).querySelector(s);
 const $$ = (s, el) => [...(el || document).querySelectorAll(s)];
 const fmt = (x, d = 1) => x == null || !isFinite(x) ? "–" : x.toFixed(d).replace(".", ",");
 const sgn = (x, d = 1) => x == null || !isFinite(x) ? "–" : (x > 0 ? "+" : "") + fmt(x, d);
-const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug = s => String(s).normalize("NFKD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const app = $("#app");
+const surname = n => { const w = String(n).split(" "); while (w.length > 1 && /^(I{1,3}|IV|V|Jr\.?|Sr\.?)$/i.test(w[w.length - 1])) w.pop(); return w[w.length - 1]; };
+const SITE_URL = "mattiacremascoli99-app.github.io/serie-a2-top";
 
 /* ---------- tema ---------- */
 const root = document.documentElement;
@@ -14,41 +17,106 @@ $("#theme").onclick = () => {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   localStorage.setItem("a2-theme", root.dataset.theme);
+  if (view === "p" || view === "x") render();
 };
 
-/* ---------- costanti ---------- */
+/* ---------- costanti e formule ---------- */
 const WDEF = {pts:1, ast:1.5, reb:1, pm:0.5, stl:1, blk:1, tov:1.5};
 const WLBL = {pts:"Punti", ast:"Assist", reb:"Rimbalzi", pm:"+/−", stl:"Recuperi", blk:"Stoppate", tov:"Palle perse (−)"};
 const ROLES = {PM:"Playmaker", G:"Guardia", AP:"Ala piccola", AG:"Ala grande", C:"Centro"};
+const ROLE_KEYS = ["PM", "G", "AP", "AG", "C"];
+const ROLES_PL = {PM:"playmaker", G:"guardie", AP:"ali piccole", AG:"ali grandi", C:"centri"};
 let W = Object.assign({}, WDEF, JSON.parse(localStorage.getItem("a2-w") || "{}"));
 const voto = r => W.pts*r.pts + W.ast*r.ast + W.reb*r.reb + W.pm*r.pm + W.stl*r.stl + W.blk*r.blk - W.tov*r.tov;
 const votoDef = r => WDEF.pts*r.pts + WDEF.ast*r.ast + WDEF.reb*r.reb + WDEF.pm*r.pm + WDEF.stl*r.stl + WDEF.blk*r.blk - WDEF.tov*r.tov;
 const sporco = r => 1.5*r.oreb + r.dreb + 1.5*r.stl + 1.5*r.blk + 0.5*r.pm - r.tov;
 const tsOf = (pts, fga, fta) => { const d = 2*(fga + 0.44*fta); return d > 0 ? pts/d*100 : null; };
-const info = id => `<a class="i" href="#come-${id}" title="Come si calcola" aria-label="Come si calcola">i</a>`;
+const SUMK = ["min","pts","reb","oreb","dreb","ast","stl","blk","tov","pm","val","fga","fgm","fta","ftm","t3m","t3a"];
+const PER30K = ["voto","sporco","val","pts","reb","oreb","dreb","ast","stl","blk","tov","pm","dv"];
 
 /* ---------- stato ---------- */
-let D = null;          // dati del campionato
-let rows = [], P = [], T = [], G = [], rounds = [];
-let view = "s";
+let IDX = {}, LKEY = "a2", D = null;
+let rows = [], P = [], T = [], G = [], rounds = [], byPid = new Map();
+let view = null, viewArg = null;
 const thr = {s:{sp:10, ts:55}, g:{sp:10, ts:55}};
-const sState = {key:"voto", dir:"desc"}, gState = {key:"voto", dir:"desc"};
+const sState = {key:"voto", dir:"desc"}, gState = {key:"voto", dir:"desc"}, tState = {key:"voto", dir:"desc"};
+let F = {role:"", nat:"", u21:false, team:"", q:"", group:""};
+let mode = "avg";          // "avg" | "p30"
+let gRound = null;
 let seasonCache = null;
+const cache = {};          // dati dei campionati gia' caricati
 
 function prepare(data) {
   D = data;
-  T = D.teams.map(t => ({full:t[0], short:t[1], group:t[2]}));
-  P = D.players.map((p, i) => { const o = {i}; D.pcols.forEach((c, k) => o[c] = p[k]); return o; });
+  T = D.teams.map((t, i) => ({i, full:t[0], short:t[1], group:t[2]}));
+  P = D.players.map((p, i) => { const o = {i}; D.pcols.forEach((c, k) => o[c] = p[k]); o.key = o.pid || ("i" + i); return o; });
+  byPid = new Map(P.map(p => [p.key, p.i]));
   G = D.games.map(g => ({round:g[0], date:g[1], home:g[2], away:g[3], sh:g[4], sa:g[5], pmok:g[6], group:g[7]}));
   rows = D.rows.map(r => { const o = {}; D.cols.forEach((c, i) => o[c] = r[i]);
     o.reb = o.oreb + o.dreb; o.fga = o.t2a + o.t3a; o.fgm = o.t2m + o.t3m;
     o.miss = (o.fga - o.fgm) + (o.fta - o.ftm); return o; });
+  rows.sort((a, b) => a.g - b.g);
   rounds = [...new Set(G.map(g => g.round))].sort((a, b) => a - b);
-  seasonCache = null;
+  seasonCache = null; gRound = null;
+  F = {role:"", nat:"", u21:false, team:"", q:"", group:""};
 }
 const teamShort = t => T[t].short;
-const roleOf = p => P[p].role;
-const pname = p => P[p].name;
+const isU21 = p => !!(P[p].birth && P[p].birth >= D.u21_from);
+const age = b => { if (!b) return null; const d = new Date(b), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if (n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
+const minDefault = () => Math.max(1, Math.round(rounds.length / 2));
+const getMin = () => { const s = +localStorage.getItem("a2-min-" + LKEY); return s || minDefault(); };
+
+/* ---------- link (con il campionato) ---------- */
+const H = v => "#" + LKEY + "/" + v;
+const info = id => `<a class="i" href="${H("come-" + id)}" title="Come si calcola" aria-label="Come si calcola">i</a>`;
+const playerHref = p => H("giocatore-" + P[p].key + "-" + slug(P[p].name));
+const plink = (p, txt) => `<a class="pl" href="${playerHref(p)}">${esc(txt == null ? P[p].name : txt)}</a>`;
+
+/* ---------- filtri ---------- */
+function passes(p, t) {
+  const pl = P[p];
+  if (F.role && pl.role !== F.role) return false;
+  if (F.nat === "ita" && pl.ita !== 1) return false;
+  if (F.nat === "str" && pl.ita !== 0) return false;
+  if (F.u21 && !isU21(p)) return false;
+  const team = t == null ? pl.team : t;
+  if (F.team !== "" && team !== +F.team) return false;
+  if (F.group && T[team].group !== F.group) return false;
+  if (F.q && !(pl.name + " " + T[team].short).toLowerCase().includes(F.q.toLowerCase())) return false;
+  return true;
+}
+function filterLabel() {
+  const parts = [];
+  if (F.u21) parts.push("Under 21");
+  if (F.nat === "ita") parts.push("Italiani"); else if (F.nat === "str") parts.push("Stranieri");
+  if (F.role) parts.push(ROLES[F.role]);
+  if (F.group) parts.push("Girone " + F.group);
+  if (F.team !== "") parts.push(T[+F.team].short);
+  return parts.join(" · ");
+}
+function filtersCard(withSearch = true) {
+  const teams = T.filter(t => !F.group || t.group === F.group).map(t => [t.short, t.i]).sort((a, b) => a[0].localeCompare(b[0], "it"));
+  return `<div class="filters">
+    ${D.groups.length ? `<label class="ctl"><span class="sr">Girone</span><select data-f="group" aria-label="Girone"><option value="">Tutti i gironi</option>${D.groups.map(g => `<option value="${g}"${F.group === g ? " selected" : ""}>Girone ${g}</option>`).join("")}</select></label>` : ""}
+    <label class="ctl"><select data-f="role" aria-label="Ruolo"><option value="">Tutti i ruoli</option>${ROLE_KEYS.map(r => `<option value="${r}"${F.role === r ? " selected" : ""}>${r} · ${ROLES[r]}</option>`).join("")}</select></label>
+    <label class="ctl"><select data-f="nat" aria-label="Italiani o stranieri"><option value="">Italiani e stranieri</option><option value="ita"${F.nat === "ita" ? " selected" : ""}>Solo italiani</option><option value="str"${F.nat === "str" ? " selected" : ""}>Solo stranieri</option></select></label>
+    <label class="ctl"><select data-f="team" aria-label="Squadra"><option value="">Tutte le squadre</option>${teams.map(([n, i]) => `<option value="${i}"${String(i) === F.team ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
+    <label class="chk"><input type="checkbox" data-f="u21"${F.u21 ? " checked" : ""}> Under 21</label>
+    ${withSearch ? `<label class="ctl grow"><input type="search" data-f="q" value="${esc(F.q)}" placeholder="Cerca giocatore o squadra" aria-label="Cerca"></label>` : ""}
+    <a class="note fl-info" href="${H("come-filtri")}">Chi è italiano / Under 21?</a>
+  </div>`;
+}
+function bindFilters(el, onChange) {
+  $$("[data-f]", el).forEach(inp => {
+    const ev = inp.type === "search" ? "input" : "change";
+    inp.addEventListener(ev, () => {
+      const k = inp.dataset.f;
+      F[k] = inp.type === "checkbox" ? inp.checked : inp.value;
+      if (k === "group" && F.team !== "" && T[+F.team].group !== F.group) F.team = "";
+      onChange(k);
+    });
+  });
+}
 
 /* ---------- tabelle ---------- */
 function makeTable(el, cols, state, data, opts = {}) {
@@ -59,9 +127,10 @@ function makeTable(el, cols, state, data, opts = {}) {
     const c = typeof va === "string" ? va.localeCompare(vb, "it") : va - vb;
     return dir === "asc" ? c : -c;
   });
+  const lim = opts.limit || 400;
   let h = "<thead><tr>" + cols.map(c => `<th class="${c.cls || ""} ${c.k === key ? "sorted " + (dir === "asc" ? "asc" : "") : ""}" data-k="${c.k}" title="${esc(c.t || c.h)}">${c.h}${c.i ? info(c.i) : ""}</th>`).join("") + "</tr></thead><tbody>";
-  if (!sorted.length) h += `<tr><td colspan="${cols.length}" class="empty">Nessun giocatore</td></tr>`;
-  sorted.forEach((r, i) => {
+  if (!sorted.length) h += `<tr><td colspan="${cols.length}" class="empty">Nessun giocatore con questi filtri</td></tr>`;
+  sorted.slice(0, lim).forEach((r, i) => {
     h += `<tr${opts.hl && opts.hl(r) ? ' class="hl"' : ""}>` + cols.map(c => `<td class="${c.cls || ""}">${c.f(r, i)}</td>`).join("") + "</tr>";
   });
   el.innerHTML = h + "</tbody>";
@@ -75,8 +144,9 @@ function makeTable(el, cols, state, data, opts = {}) {
 }
 const num = (k, d = 1) => r => fmt(r[k], d);
 const pmCell = (k, d = 1) => r => `<span class="${r[k] > 0 ? "p" : r[k] < 0 ? "n" : ""}">${sgn(r[k], d)}</span>`;
-const roleTag = r => `<span class="role" title="${esc(ROLES[r.role] || "Ruolo non disponibile")}">${r.role || "–"}</span>`;
-const nameCell = r => `<b>${esc(r.name)}</b><small>${roleTag(r)}${esc(r.team)}${r.extra ? " · " + esc(r.extra) : ""}</small>`;
+const roleTag = role => `<span class="role" title="${esc(ROLES[role] || "Ruolo non disponibile")}">${role || "–"}</span> `;
+const nameCell = r => `${plink(r.p, r.name)}<small>${roleTag(r.role)}${esc(r.team)}${r.extra ? " · " + esc(r.extra) : ""}</small>`;
+const formCell = r => r.forma == null ? "–" : `${fmt(r.forma)} <span class="arr ${r.trend === "↑" ? "p" : r.trend === "↓" ? "n" : ""}" title="${r.trend === "↑" ? "Sopra la media stagionale di almeno 2" : r.trend === "↓" ? "Sotto la media stagionale di almeno 2" : "In linea con la media"}">${r.trend}</span>`;
 
 /* ---------- pesi ---------- */
 function weightsCard() {
@@ -84,7 +154,7 @@ function weightsCard() {
     <div class="formula" id="formula"></div><div class="sliders" id="sliders">${Object.keys(WDEF).map(k =>
       `<label class="sl"><span>${WLBL[k]}</span><input type="range" min="0" max="3" step="0.1" value="${W[k]}" data-k="${k}" aria-label="Peso ${WLBL[k]}"><output>${fmt(W[k])}</output></label>`).join("")}</div>
     <div class="row" style="margin-top:8px"><button class="btn" id="reset">Ripristina valori di partenza</button>
-    <a href="#come-voto" class="note" style="margin:0">Come funziona il voto?</a></div></details>`;
+    <a href="${H("come-voto")}" class="note" style="margin:0">Come funziona il voto?</a></div></details>`;
 }
 function showFormula() {
   const f = (k, s) => `${W[k] === 1 ? "" : fmt(W[k]) + "×"}${s}`;
@@ -92,93 +162,126 @@ function showFormula() {
 }
 let tW;
 function bindWeights() {
+  if (!$("#sliders")) return;
   showFormula();
   $("#sliders").addEventListener("input", e => {
     const k = e.target.dataset.k; if (!k) return;
     W[k] = +e.target.value; e.target.nextElementSibling.textContent = fmt(W[k]);
     localStorage.setItem("a2-w", JSON.stringify(W)); showFormula();
-    clearTimeout(tW); tW = setTimeout(() => { seasonCache = null; render(); }, 60);
+    clearTimeout(tW); tW = setTimeout(() => { seasonCache = null; refresh(); }, 60);
   });
   $("#reset").onclick = () => {
     W = Object.assign({}, WDEF); localStorage.removeItem("a2-w");
     $$("#sliders input").forEach(i => { i.value = W[i.dataset.k]; i.nextElementSibling.textContent = fmt(W[i.dataset.k]); });
-    showFormula(); seasonCache = null; render();
+    showFormula(); seasonCache = null; refresh();
   };
 }
 
-/* ---------- STAGIONE ---------- */
+/* ---------- dati stagione ---------- */
 function seasonData() {
   if (seasonCache) return seasonCache;
   const acc = new Map();
   for (const r of rows) {
     let a = acc.get(r.p);
-    if (!a) { a = {p:r.p, gp:0, voto:0, sporco:0, min:0, pts:0, reb:0, oreb:0, dreb:0, ast:0, stl:0, blk:0, tov:0, pm:0, val:0, fga:0, fta:0}; acc.set(r.p, a); }
-    a.gp++; a.voto += voto(r); a.sporco += sporco(r);
-    for (const k of ["min","pts","reb","oreb","dreb","ast","stl","blk","tov","pm","val","fta","fga"]) a[k] += r[k];
+    if (!a) { a = {p:r.p, gp:0, voto:0, sporco:0, seq:[]}; SUMK.forEach(k => a[k] = 0); acc.set(r.p, a); }
+    const v = voto(r);
+    a.gp++; a.voto += v; a.sporco += sporco(r); a.seq.push(v);
+    for (const k of SUMK) a[k] += r[k];
   }
   seasonCache = [...acc.values()].map(a => {
     const n = a.gp, pl = P[a.p];
-    const o = {p:a.p, name:pl.name, team:teamShort(pl.team), t:pl.team, role:pl.role, gp:n, ts:tsOf(a.pts, a.fga, a.fta)};
+    const o = {p:a.p, name:pl.name, team:teamShort(pl.team), t:pl.team, role:pl.role, gp:n, ts:tsOf(a.pts, a.fga, a.fta), totMin:a.min, sums:a};
     for (const k of ["voto","sporco","min","pts","reb","oreb","dreb","ast","stl","blk","tov","pm","val"]) o[k] = a[k] / n;
     o.dv = o.voto - o.val;
+    const l5 = a.seq.slice(-5);
+    o.forma = l5.reduce((s, x) => s + x, 0) / l5.length;
+    const diff = o.forma - o.voto;
+    o.trend = diff >= 2 ? "↑" : diff <= -2 ? "↓" : "=";
+    // per 30 minuti
+    o.p30 = {};
+    for (const k of PER30K) o.p30[k] = a.min > 0 ? (k === "dv" ? (a.voto - a.val) : a[k]) / a.min * 30 : null;
     return o;
   });
   return seasonCache;
 }
-const S_COLS = () => [
-  {k:"_pos", h:"#", cls:"pos", f:(r, i) => i + 1},
-  {k:"name", h:"Giocatore", cls:"c0", f:nameCell},
-  {k:"gp", h:"PG", t:"Partite giocate (almeno 5')", f:r => r.gp},
-  {k:"voto", h:"Voto", i:"voto", t:"Voto medio", cls:"v", f:num("voto")},
-  {k:"sporco", h:"Sporco", i:"sporco", t:"Lavoro sporco medio", f:num("sporco")},
-  {k:"ts", h:"TS%", i:"ts", t:"True shooting % sul totale dei tiri", f:num("ts")},
-  {k:"val", h:"Val", i:"val", t:"Valutazione ufficiale Lega (media)", f:num("val")},
-  {k:"min", h:"Min", t:"Minuti a partita", f:num("min")},
-  {k:"pts", h:"Pt", t:"Punti a partita", f:num("pts")},
-  {k:"reb", h:"Rb", t:"Rimbalzi a partita", f:num("reb")},
-  {k:"oreb", h:"RO", t:"Rimbalzi offensivi", f:num("oreb")},
-  {k:"dreb", h:"RD", t:"Rimbalzi difensivi", f:num("dreb")},
-  {k:"ast", h:"As", t:"Assist", f:num("ast")},
-  {k:"stl", h:"Rec", t:"Recuperi", f:num("stl")},
-  {k:"blk", h:"Stp", t:"Stoppate", f:num("blk")},
-  {k:"tov", h:"PP", t:"Palle perse", f:num("tov")},
-  {k:"pm", h:"+/−", t:"Più/meno", f:pmCell("pm")},
-];
+function seasonRank(list) {  // posizione per voto medio
+  return list.slice().sort((a, b) => b.voto - a.voto);
+}
+
+/* ---------- STAGIONE ---------- */
+const S_COLS = () => {
+  const v = k => mode === "p30" ? (r => fmt(r.p30[k])) : num(k);
+  const pmv = mode === "p30" ? (r => `<span class="${r.p30.pm > 0 ? "p" : r.p30.pm < 0 ? "n" : ""}">${sgn(r.p30.pm)}</span>`) : pmCell("pm");
+  const dvv = mode === "p30" ? (r => `<span class="${r.p30.dv > 0 ? "p" : r.p30.dv < 0 ? "n" : ""}">${sgn(r.p30.dv)}</span>`) : pmCell("dv");
+  return [
+    {k:"_pos", h:"#", cls:"pos", f:(r, i) => i + 1},
+    {k:"name", h:"Giocatore", cls:"c0", f:nameCell},
+    {k:"gp", h:"PG", t:"Partite giocate (almeno 5')", f:r => r.gp},
+    {k:"voto", h:"Voto", i:"voto", t:mode === "p30" ? "Voto per 30 minuti" : "Voto medio", cls:"v", f:v("voto")},
+    {k:"forma", h:"Forma", i:"medie", t:"Voto medio nelle ultime 5 partite", f:formCell},
+    {k:"sporco", h:"Sporco", i:"sporco", t:"Lavoro sporco", f:v("sporco")},
+    {k:"ts", h:"TS%", i:"ts", t:"True shooting % sul totale dei tiri", f:num("ts")},
+    {k:"val", h:"Val", i:"val", t:"Valutazione ufficiale Lega", f:v("val")},
+    {k:"dv", h:"Voto−Val", i:"val", t:"Differenza tra il nostro voto e la valutazione Lega", f:dvv},
+    {k:"min", h:"Min", t:"Minuti a partita", f:num("min")},
+    {k:"pts", h:"Pt", t:"Punti", f:v("pts")},
+    {k:"reb", h:"Rb", t:"Rimbalzi", f:v("reb")},
+    {k:"oreb", h:"RO", t:"Rimbalzi offensivi", f:v("oreb")},
+    {k:"dreb", h:"RD", t:"Rimbalzi difensivi", f:v("dreb")},
+    {k:"ast", h:"As", t:"Assist", f:v("ast")},
+    {k:"stl", h:"Rec", t:"Recuperi", f:v("stl")},
+    {k:"blk", h:"Stp", t:"Stoppate", f:v("blk")},
+    {k:"tov", h:"PP", t:"Palle perse", f:v("tov")},
+    {k:"pm", h:"+/−", t:"Più/meno", f:pmv},
+  ];
+};
+function seasonList() {
+  const min = getMin();
+  let base = seasonData().filter(r => r.gp >= min && passes(r.p));
+  if (mode === "p30") base = base.filter(r => r.min >= 10).map(r => Object.assign({}, r, r.p30, {forma:r.forma, trend:r.trend, ts:r.ts, min:r.min, p30:r.p30}));
+  return base;
+}
 function viewSeason() {
   const maxGP = Math.max(1, ...seasonData().map(r => r.gp));
-  const saved = +localStorage.getItem("a2-min-" + D.league);
-  const minDef = Math.min(maxGP, saved || Math.max(1, Math.round(rounds.length / 2)));
+  const minV = Math.min(maxGP, getMin());
   app.innerHTML = weightsCard() + `
-  <section id="v-s">
+  <section>
     <div class="card">
-      <h2>Classifica stagione</h2>
+      <div class="row between"><h2>Classifica stagione</h2><button class="btn share" data-share="s">Condividi top 5</button></div>
+      <div class="seg mini" role="group" aria-label="Medie o per 30 minuti">
+        <button data-mode="avg" aria-pressed="${mode === "avg"}">Medie</button><button data-mode="p30" aria-pressed="${mode === "p30"}">Per 30 minuti</button></div>
       <div class="row">
         <label class="ctl range">Partite min.
-          <input type="range" id="s-min" min="1" max="${maxGP}" value="${minDef}"><output id="s-min-o">${minDef}</output></label>
-        <label class="ctl grow"><input type="search" id="s-q" placeholder="Cerca giocatore o squadra" aria-label="Cerca"></label>
+          <input type="range" id="s-min" min="1" max="${maxGP}" value="${minV}"><output id="s-min-o">${minV}</output></label>
       </div>
+      <div id="s-filters">${filtersCard()}</div>
       <p class="note" id="s-count"></p>
       <div class="tblwrap"><table id="s-tbl"></table></div>
     </div>
+    <div class="card" id="s-q5"></div>
     <div class="card" id="s-sc"></div>
   </section>`;
   bindWeights();
-  $("#s-min").oninput = e => { $("#s-min-o").textContent = e.target.value; localStorage.setItem("a2-min-" + D.league, e.target.value); renderSeason(); };
-  $("#s-q").oninput = () => renderSeason(true);
+  $("#s-min").oninput = e => { $("#s-min-o").textContent = e.target.value; localStorage.setItem("a2-min-" + LKEY, e.target.value); renderSeason(); };
+  const onF = k => { if (k === "group") { $("#s-filters").innerHTML = filtersCard(); bindFilters($("#s-filters"), onF); } renderSeason(k === "q"); };
+  bindFilters($("#s-filters"), onF);
+  $$("[data-mode]").forEach(b => b.onclick = () => { mode = b.dataset.mode; $$("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b)); renderSeason(); });
+  $("[data-share]").onclick = () => shareTop5("s");
   renderSeason();
 }
 function renderSeason(onlyTable) {
-  const min = +$("#s-min").value, q = $("#s-q").value.trim().toLowerCase();
-  const base = seasonData().filter(r => r.gp >= min);
-  const shown = q ? base.filter(r => (r.name + " " + r.team).toLowerCase().includes(q)) : base;
-  const t = thr.s;
-  makeTable($("#s-tbl"), S_COLS(), sState, shown, {rerender:() => renderSeason(true), hl:r => r.sporco >= t.sp && r.ts != null && r.ts >= t.ts});
-  $("#s-count").textContent = `${shown.length} giocatori con almeno ${min} ${min == 1 ? "partita" : "partite"} · tocca un'intestazione per ordinare · valori medi a partita`;
-  if (!onlyTable) scatter($("#s-sc"), "s", base, "Lavoro sporco medio vs TS% (stagione)");
+  const list = seasonList(), t = thr.s, min = getMin();
+  makeTable($("#s-tbl"), S_COLS(), sState, list, {rerender:() => renderSeason(true), hl:r => r.sporco >= t.sp && r.ts != null && r.ts >= t.ts});
+  const fl = filterLabel();
+  $("#s-count").textContent = `${list.length} giocatori con almeno ${min} ${min == 1 ? "partita" : "partite"}${mode === "p30" ? " e almeno 10 minuti di media" : ""}${fl ? " · " + fl : ""} · ${mode === "p30" ? "valori per 30 minuti" : "valori medi a partita"} · tocca un'intestazione per ordinare`;
+  if (!onlyTable) {
+    const base = seasonData().filter(r => r.gp >= min && passes(r.p));
+    quintet($("#s-q5"), base, `Quintetto ideale della stagione`, `miglior voto medio per ruolo, almeno ${min} partite${fl ? " · " + fl : ""}`);
+    scatter($("#s-sc"), "s", base, "Lavoro sporco medio vs TS% (stagione)");
+  }
 }
 
 /* ---------- GIORNATA ---------- */
-let gRound = null, gTeam = "";
 const G_COLS = () => [
   {k:"_pos", h:"#", cls:"pos", f:(r, i) => i + 1},
   {k:"name", h:"Giocatore", cls:"c0", f:nameCell},
@@ -186,6 +289,7 @@ const G_COLS = () => [
   {k:"sporco", h:"Sporco", i:"sporco", t:"Lavoro sporco", f:num("sporco")},
   {k:"ts", h:"TS%", i:"ts", f:num("ts", 0)},
   {k:"val", h:"Val", i:"val", t:"Valutazione ufficiale Lega", f:r => r.val},
+  {k:"dv", h:"Voto−Val", i:"val", t:"Differenza tra il nostro voto e la valutazione Lega", f:pmCell("dv")},
   {k:"min", h:"Min", f:r => r.min},
   {k:"pts", h:"Pt", f:r => r.pts},
   {k:"reb", h:"Rb", f:r => r.reb},
@@ -200,51 +304,79 @@ const G_COLS = () => [
   {k:"t3", h:"T3", t:"Tiri da 3", f:r => `${r.t3m}/${r.t3a}`},
   {k:"tl", h:"TL", t:"Tiri liberi", f:r => `${r.ftm}/${r.fta}`},
 ];
-function roundData(rd) {
-  return rows.filter(r => G[r.g].round === rd).map(r => {
-    const g = G[r.g], home = g.home === r.t, opp = home ? g.away : g.home;
-    return Object.assign({}, r, {name:pname(r.p), team:teamShort(r.t), role:roleOf(r.p), extra:(home ? "vs " : "@ ") + teamShort(opp),
-      opp:(home ? "vs " : "@ ") + teamShort(opp), voto:voto(r), sporco:sporco(r), ts:tsOf(r.pts, r.fga, r.fta), t2:r.t2m, t3:r.t3m, tl:r.ftm});
-  });
+function gameRow(r) {
+  const g = G[r.g], home = g.home === r.t, opp = home ? g.away : g.home, v = voto(r);
+  return Object.assign({}, r, {name:P[r.p].name, team:teamShort(r.t), role:P[r.p].role, opp:(home ? "vs " : "@ ") + teamShort(opp),
+    extra:(home ? "vs " : "@ ") + teamShort(opp), oppT:opp, round:g.round, voto:v, sporco:sporco(r), dv:v - r.val,
+    ts:tsOf(r.pts, r.fga, r.fta), t2:r.t2m, t3:r.t3m, tl:r.ftm,
+    won:(home ? g.sh > g.sa : g.sa > g.sh), score:home ? `${g.sh}-${g.sa}` : `${g.sa}-${g.sh}`});
 }
+const roundData = rd => rows.filter(r => G[r.g].round === rd).map(gameRow);
 const line = r => `${r.pts} pt · ${r.reb} rb · ${r.ast} as` + (r.pm ? ` · ${r.pm > 0 ? "+" : ""}${r.pm}` : "");
 function viewRound() {
   if (gRound == null || !rounds.includes(gRound)) gRound = rounds[rounds.length - 1];
   app.innerHTML = weightsCard() + `
-  <section id="v-g">
-    <div class="card"><div class="row">
+  <section>
+    <div class="card"><div class="row between">
       <label class="ctl">Giornata <select id="g-sel" aria-label="Scegli la giornata">${rounds.slice().reverse().map(r => `<option value="${r}"${r === gRound ? " selected" : ""}>${r}ª giornata</option>`).join("")}</select></label>
-      <span class="note" id="g-info" style="margin:0"></span></div></div>
+      <button class="btn share" data-share="g">Condividi top 5</button></div>
+      <p class="note" id="g-info"></p>
+      <div id="g-filters">${filtersCard()}</div></div>
     <div class="card"><h3>Podio</h3><div class="podium" id="g-pod"></div></div>
     <div class="card"><h3>Top 15</h3><ol class="top15" id="g-top"></ol></div>
+    <div class="card" id="g-q5"></div>
     <div class="card">
       <h2>Tutti i giocatori della giornata</h2>
-      <div class="row"><label class="ctl grow">Squadra <select id="g-team" style="flex:1"><option value="">Tutte</option>${
-        T.map((t, i) => [t.short, i]).sort((a, b) => a[0].localeCompare(b[0], "it")).map(([n, i]) => `<option value="${i}"${String(i) === gTeam ? " selected" : ""}>${esc(n)}</option>`).join("")}</select></label></div>
       <div class="tblwrap"><table id="g-tbl"></table></div>
     </div>
     <div class="card" id="g-sc"></div>
   </section>`;
   bindWeights();
   $("#g-sel").onchange = e => { gRound = +e.target.value; renderRound(); };
-  $("#g-team").onchange = e => { gTeam = e.target.value; renderRound(true); };
+  const onF = k => { if (k === "group") { $("#g-filters").innerHTML = filtersCard(); bindFilters($("#g-filters"), onF); } renderRound(); };
+  bindFilters($("#g-filters"), onF);
+  $("[data-share]").onclick = () => shareTop5("g");
   renderRound();
 }
 function renderRound(onlyTable) {
-  const data = roundData(gRound), byV = data.slice().sort((a, b) => b.voto - a.voto), t = thr.g;
+  const all = roundData(gRound), data = all.filter(r => passes(r.p, r.t));
+  const byV = data.slice().sort((a, b) => b.voto - a.voto), t = thr.g, fl = filterLabel();
   if (!onlyTable) {
-    const ng = G.filter(g => g.round === gRound).length;
-    $("#g-info").textContent = `${ng} ${ng == 1 ? "partita" : "partite"} · ${data.length} giocatori`;
+    const ng = G.filter(g => g.round === gRound && (!F.group || g.group === F.group)).length;
+    $("#g-info").textContent = `${ng} ${ng == 1 ? "partita" : "partite"} · ${data.length} giocatori${fl ? " · " + fl : ""}`;
     const pod = [byV[1], byV[0], byV[2]], cls = ["p2","p1","p3"], med = [2,1,3];
     $("#g-pod").innerHTML = pod.map((r, i) => r ? `<div class="pod ${cls[i]}"><div class="medal">${med[i]}</div>
-      <div class="nm">${esc(r.name)}</div><div class="tm">${r.role ? `<b>${r.role}</b> · ` : ""}${esc(r.team)}</div><div class="vt">${fmt(r.voto)}</div><div class="ln">${line(r)}</div></div>` : "<div></div>").join("");
-    const top = byV.slice(0, 15), mx = top.length ? top[0].voto : 1;
-    $("#g-top").innerHTML = top.map((r, i) => `<li><span class="k">${i + 1}</span><div><div class="nm">${esc(r.name)} <span class="ln">· ${r.role ? r.role + " · " : ""}${esc(r.team)} ${esc(r.opp)}</span></div>
-      <div class="ln">${line(r)} · ${r.min}'</div><div class="bar" style="width:${Math.max(4, r.voto / mx * 100)}%"></div></div><span class="vt">${fmt(r.voto)}</span></li>`).join("");
+      <div class="nm">${plink(r.p, r.name)}</div><div class="tm">${r.role ? `<b>${r.role}</b> · ` : ""}${esc(r.team)}</div><div class="vt">${fmt(r.voto)}</div><div class="ln">${line(r)}</div></div>` : "<div></div>").join("");
+    const top = byV.slice(0, 15), mx = top.length ? Math.max(1, top[0].voto) : 1;
+    $("#g-top").innerHTML = top.length ? top.map((r, i) => `<li><span class="k">${i + 1}</span><div><div class="nm">${plink(r.p, r.name)} <span class="ln">· ${r.role ? r.role + " · " : ""}${esc(r.team)} ${esc(r.opp)}</span></div>
+      <div class="ln">${line(r)} · ${r.min}'</div><div class="bar" style="width:${Math.max(4, r.voto / mx * 100)}%"></div></div><span class="vt">${fmt(r.voto)}</span></li>`).join("") : `<li class="empty">Nessun giocatore con questi filtri</li>`;
+    quintet($("#g-q5"), data, `Quintetto ideale della ${gRound}ª giornata`, `miglior voto per ruolo${fl ? " · " + fl : ""}`);
     scatter($("#g-sc"), "g", data, `Lavoro sporco vs TS% (${gRound}ª giornata)`);
   }
-  makeTable($("#g-tbl"), G_COLS(), gState, gTeam === "" ? data : data.filter(r => r.t === +gTeam),
-    {rerender:() => renderRound(true), hl:r => r.sporco >= t.sp && r.ts != null && r.ts >= t.ts});
+  makeTable($("#g-tbl"), G_COLS(), gState, data, {rerender:() => renderRound(true), hl:r => r.sporco >= t.sp && r.ts != null && r.ts >= t.ts});
+}
+
+/* ---------- quintetto ideale ---------- */
+function quintet(card, list, title, sub) {
+  const best = {};
+  for (const r of list) if (r.role && (!best[r.role] || r.voto > best[r.role].voto)) best[r.role] = r;
+  // posizioni sul campo (metà campo vista dall'alto, canestro in basso)
+  const pos = {PM:[200, 70], G:[70, 140], AP:[330, 140], AG:[110, 250], C:[290, 250]};
+  let s = `<svg viewBox="0 0 400 340" class="court" role="img" aria-label="${esc(title)}">
+    <rect x="6" y="6" width="388" height="328" rx="10" class="floor"/>
+    <g class="lines"><line x1="6" y1="6" x2="394" y2="6"/><circle cx="200" cy="6" r="44"/>
+    <path d="M30 334 V280 A170 170 0 0 1 370 280 V334"/><rect x="140" y="224" width="120" height="110"/>
+    <circle cx="200" cy="224" r="44"/><line x1="180" y1="318" x2="220" y2="318"/><circle cx="200" cy="306" r="8"/></g>`;
+  for (const k of ROLE_KEYS) {
+    const [x, y] = pos[k], r = best[k];
+    s += `<g class="spot${r ? "" : " none"}" transform="translate(${x},${y})">
+      ${r ? `<a href="${playerHref(r.p)}">` : ""}<circle r="22"/><text class="rk" y="5" text-anchor="middle">${k}</text>
+      <text class="nm" y="40" text-anchor="middle">${esc(r ? surname(r.name) : "–")}</text>
+      <text class="sb" y="55" text-anchor="middle">${r ? esc(r.team) + " · " + fmt(r.voto) : "nessuno"}</text>${r ? "</a>" : ""}</g>`;
+  }
+  s += `</svg>`;
+  card.innerHTML = `<h2>${esc(title)}</h2><p class="note">${esc(sub)}</p><div class="courtwrap">${s}</div>
+    <ul class="q5list">${ROLE_KEYS.map(k => best[k] ? `<li><b class="role">${k}</b> ${plink(best[k].p, best[k].name)} <span class="note">${esc(best[k].team)}</span> <span class="vt">${fmt(best[k].voto)}</span></li>` : `<li><b class="role">${k}</b> <span class="note">nessun giocatore con ruolo noto</span></li>`).join("")}</ul>`;
 }
 
 /* ---------- grafico a dispersione ---------- */
@@ -258,7 +390,7 @@ function scatter(card, id, data, title) {
         <label class="ctl range">TS% ≥ <input type="range" min="30" max="80" step="1" value="${t.ts}" data-t="ts"><output>${t.ts}%</output></label>
       </div>
       <div class="chart"><svg></svg><div class="tip"></div></div>
-      <div class="legend"><span><i style="background:var(--accent)"></i>Lavorano sporco e tirano bene</span><span><i style="background:var(--dot)"></i>Altri giocatori</span><a href="#come-grafico" class="note" style="margin:0">Come si legge?</a></div>
+      <div class="legend"><span><i style="background:var(--accent)"></i>Lavorano sporco e tirano bene</span><span><i style="background:var(--dot)"></i>Altri giocatori</span><a href="${H("come-grafico")}" class="note" style="margin:0">Come si legge?</a></div>
       <h3 style="margin-top:12px" class="lt"></h3><div class="chips"></div>`;
     $$("input[data-t]", card).forEach(inp => inp.oninput = () => {
       t[inp.dataset.t] = +inp.value;
@@ -293,7 +425,7 @@ function scatter(card, id, data, title) {
   const hs = pts.filter(isH).sort((a, b) => b.sporco - a.sporco);
   if (hs.length && hs.length <= 6) hs.forEach(r => {
     const cx = X(r.ts), right = cx > Wd * 0.7;
-    s += `<text class="lbl" x="${cx + (right ? -8 : 8)}" y="${Y(r.sporco) + 3.5}" text-anchor="${right ? "end" : "start"}">${esc(r.name.split(" ").slice(-1)[0])}</text>`;
+    s += `<text class="lbl" x="${cx + (right ? -8 : 8)}" y="${Y(r.sporco) + 3.5}" text-anchor="${right ? "end" : "start"}">${esc(surname(r.name))}</text>`;
   });
   svg.setAttribute("viewBox", `0 0 ${Wd} ${Hd}`);
   svg.innerHTML = s;
@@ -321,9 +453,259 @@ function scatter(card, id, data, title) {
   svg.onpointerleave = () => show(null);
   svg.onclick = ev => show(nearest(ev));
   $(".lt", card).textContent = `Lavorano sporco e tirano bene (${hs.length})`;
-  $(".chips", card).innerHTML = hs.length ? hs.map(r => `<span class="chip"><b>${esc(r.name)}</b> <span>${r.role ? r.role + " · " : ""}${esc(r.team)} · sporco ${fmt(r.sporco)} · TS ${fmt(r.ts, 0)}%</span></span>`).join("")
+  $(".chips", card).innerHTML = hs.length ? hs.map(r => `<a class="chip" href="${playerHref(r.p)}"><b>${esc(r.name)}</b> <span>${r.role ? r.role + " · " : ""}${esc(r.team)} · sporco ${fmt(r.sporco)} · TS ${fmt(r.ts, 0)}%</span></a>`).join("")
     : `<span class="note">Nessun giocatore sopra entrambe le soglie.</span>`;
 }
+
+/* ---------- grafico voto partita per partita ---------- */
+function lineChart(series, opts = {}) {
+  // series: [{name, cls, pts:[{x:round, y:voto, lab}], avg}]
+  const Wd = Math.max(300, (opts.width || 360)), Hd = 220, m = {l:34, r:12, t:14, b:28};
+  const allX = rounds, xs = series.flatMap(s => s.pts.map(p => p.x)), ys = series.flatMap(s => s.pts.map(p => p.y));
+  if (!xs.length) return `<p class="note">Nessuna partita.</p>`;
+  const x0 = Math.min(...allX), x1 = Math.max(...allX);
+  let y0 = Math.min(0, ...ys), y1 = Math.max(10, ...ys); y0 = Math.floor(y0 / 10) * 10; y1 = Math.ceil(y1 / 10) * 10;
+  const X = v => m.l + (x1 === x0 ? 0.5 : (v - x0) / (x1 - x0)) * (Wd - m.l - m.r);
+  const Y = v => Hd - m.b - (v - y0) / (y1 - y0) * (Hd - m.t - m.b);
+  let s = `<svg viewBox="0 0 ${Wd} ${Hd}" class="lc" role="img" aria-label="Voto partita per partita"><g class="grid">`;
+  for (let v = y0; v <= y1; v += 10) s += `<line x1="${m.l}" x2="${Wd - m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`;
+  s += `</g><g class="axis">`;
+  for (let v = y0; v <= y1; v += 10) s += `<text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end">${v}</text>`;
+  const step = allX.length > 20 ? 5 : allX.length > 10 ? 2 : 1;
+  allX.forEach(v => { if ((v - x0) % step === 0 || v === x1) s += `<text x="${X(v)}" y="${Hd - m.b + 16}" text-anchor="middle">${v}ª</text>`; });
+  s += `</g>`;
+  series.forEach(se => {
+    if (se.avg != null) s += `<line class="avg ${se.cls}" x1="${m.l}" x2="${Wd - m.r}" y1="${Y(se.avg)}" y2="${Y(se.avg)}"/>`;
+  });
+  series.forEach(se => {
+    const p = se.pts.slice().sort((a, b) => a.x - b.x);
+    // spezza la linea se manca una giornata
+    let d = "";
+    p.forEach((q, i) => { d += (i && q.x - p[i - 1].x === 1 ? "L" : "M") + X(q.x).toFixed(1) + " " + Y(q.y).toFixed(1); });
+    s += `<path class="ln ${se.cls}" d="${d}"/>`;
+    p.forEach(q => s += `<circle class="pt ${se.cls}" cx="${X(q.x).toFixed(1)}" cy="${Y(q.y).toFixed(1)}" r="4"><title>${esc(se.name)} · ${q.x}ª giornata · ${esc(q.lab || "")} · voto ${fmt(q.y)}</title></circle>`);
+  });
+  series.forEach((se, i) => {
+    if (se.avg != null) s += `<text class="avgl ${se.cls}" x="${Wd - m.r}" y="${Y(se.avg) - 4 - (series.length > 1 && i ? -14 : 0)}" text-anchor="end">media ${fmt(se.avg)}</text>`;
+  });
+  return s + `</svg>`;
+}
+
+/* ---------- SCHEDA GIOCATORE ---------- */
+function playerStats(p) {
+  const sd = seasonData(), me = sd.find(r => r.p === p);
+  const games = rows.filter(r => r.p === p).map(gameRow);
+  return {me, games};
+}
+function viewPlayer(key) {
+  const p = byPid.get(key);
+  if (p == null) { app.innerHTML = `<div class="card empty">Giocatore non trovato in ${esc(D.name)}. <a href="${H("stagione")}">Torna alla classifica</a></div>`; return; }
+  const pl = P[p], {me, games} = playerStats(p), min = getMin();
+  const eligible = seasonRank(seasonData().filter(r => r.gp >= min));
+  const posAll = eligible.findIndex(r => r.p === p) + 1;
+  const sameRole = eligible.filter(r => pl.role && r.role === pl.role);
+  const posRole = sameRole.findIndex(r => r.p === p) + 1;
+  const a = age(pl.birth);
+  const nat = pl.naz ? pl.naz + (pl.ita === 1 ? " · italiano per la Lega" : pl.ita === 0 ? " · straniero per la Lega" : "") : "–";
+  const stat = (lab, v, i) => `<div class="st"><div class="sv">${v}</div><div class="sl2">${lab}${i ? info(i) : ""}</div></div>`;
+  const cw = Math.min(900, app.clientWidth - 24);
+  app.innerHTML = `
+  <div class="card pcard">
+    <a class="back" href="javascript:history.length>1?history.back():location.hash='${H("stagione")}'">← Indietro</a>
+    <div class="phead"><div class="avatar">${esc(pl.role || "–")}</div><div>
+      <h2>${esc(pl.name)}</h2>
+      <div class="note">${esc(pl.role ? ROLES[pl.role] : "Ruolo non disponibile")}${pl.role_src ? ` (Lega: ${esc(pl.role_src)})` : ""} · ${esc(T[pl.team].short)}${T[pl.team].group ? " · girone " + T[pl.team].group : ""}</div>
+      <div class="note">Nazionalità: ${esc(nat)} · Età: ${a != null ? a + " anni" : "–"}${pl.birth ? ` (nato il ${new Date(pl.birth).toLocaleDateString("it-IT")})` : ""}${isU21(p) ? " · <b>Under 21</b>" : ""}</div>
+    </div></div>
+    <div class="row" style="margin-top:8px"><button class="btn" id="p-cmp">Confronta con un altro giocatore</button></div>
+    ${me ? `<div class="ranks"><div><b>${posAll ? posAll + "º" : "–"}</b><span>in classifica generale${posAll ? ` su ${eligible.length}` : ` (servono ${min} partite)`}</span></div>
+      <div><b>${posRole ? posRole + "º" : "–"}</b><span>${pl.role ? (pl.role === "G" || pl.role === "AP" || pl.role === "AG" ? "tra le " : "tra i ") + ROLES_PL[pl.role] + (posRole ? ` (${sameRole.length})` : "") : "nel ruolo (non noto)"}</span></div></div>
+    <p class="note">Classifiche per voto medio tra i giocatori con almeno ${min} partite (come nel filtro della classifica stagione).</p>
+    <div class="stats">
+      ${stat("Voto medio", fmt(me.voto), "voto")}${stat("Forma (ult. 5)", fmt(me.forma) + " " + me.trend, "medie")}
+      ${stat("Lavoro sporco", fmt(me.sporco), "sporco")}${stat("TS%", fmt(me.ts) + "%", "ts")}
+      ${stat("Val Lega", fmt(me.val), "val")}${stat("Voto − Val", sgn(me.dv), "val")}
+      ${stat("Partite", me.gp)}${stat("Minuti", fmt(me.min))}
+      ${stat("Punti", fmt(me.pts))}${stat("Rimbalzi", fmt(me.reb))}
+      ${stat("Assist", fmt(me.ast))}${stat("Recuperi", fmt(me.stl))}
+      ${stat("Stoppate", fmt(me.blk))}${stat("Palle perse", fmt(me.tov))}
+      ${stat("+/−", sgn(me.pm))}${stat("Tiri da 2 (tot.)", `${me.sums.fgm - me.sums.t3m}/${me.sums.fga - me.sums.t3a}`)}${stat("Tiri da 3 (tot.)", `${me.sums.t3m}/${me.sums.t3a}`)}${stat("Tiri liberi (tot.)", `${me.sums.ftm}/${me.sums.fta}`)}${stat("Età", age(pl.birth) != null ? age(pl.birth) : "–")}
+    </div>` : `<p class="note">Nessuna partita con almeno 5 minuti.</p>`}
+  </div>
+  <div class="card"><h2>Voto partita per partita</h2>
+    <div class="legend"><span><i style="background:var(--accent)"></i>Voto</span><span><i class="dash"></i>Media stagionale</span></div>
+    ${lineChart([{name:pl.name, cls:"s1", avg:me ? me.voto : null, pts:games.map(r => ({x:r.round, y:r.voto, lab:r.opp}))}], {width:cw})}</div>
+  <div class="card"><h2>Tutte le partite</h2>
+    <div class="tblwrap"><table id="p-tbl"></table></div></div>`;
+  const st = {key:"round", dir:"desc"};
+  const cols = [
+    {k:"round", h:"G.", t:"Giornata", cls:"pos", f:r => r.round},
+    {k:"opp", h:"Avversario", cls:"c0", f:r => `<b>${esc(r.opp)}</b><small><span class="${r.won ? "p" : "n"}">${r.won ? "V" : "P"}</span> ${r.score}</small>`},
+    {k:"min", h:"Min", f:r => r.min}, {k:"pts", h:"Pt", f:r => r.pts}, {k:"reb", h:"Rb", f:r => r.reb},
+    {k:"ast", h:"As", f:r => r.ast}, {k:"pm", h:"+/−", f:pmCell("pm", 0)},
+    {k:"voto", h:"Voto", i:"voto", cls:"v", f:num("voto")}, {k:"val", h:"Val", i:"val", f:r => r.val},
+    {k:"sporco", h:"Sporco", i:"sporco", f:num("sporco")}, {k:"ts", h:"TS%", i:"ts", f:num("ts", 0)},
+  ];
+  const draw = () => makeTable($("#p-tbl"), cols, st, games, {rerender:draw});
+  draw();
+  $("#p-cmp").onclick = () => { location.hash = H("confronta-" + pl.key); };
+}
+
+/* ---------- CONFRONTA ---------- */
+function viewCompare(arg) {
+  const keys = (arg || "").split("~").filter(Boolean);
+  const sd = seasonData();
+  const opts = sd.slice().sort((a, b) => a.name.localeCompare(b.name, "it"));
+  const label = r => `${r.name} (${r.team})`;
+  const pA = byPid.get(keys[0]), pB = byPid.get(keys[1]);
+  app.innerHTML = `<div class="card"><h2>Confronta due giocatori</h2>
+    <p class="note">Scrivi un nome e scegli dall'elenco.</p>
+    <datalist id="plist">${opts.map(r => `<option value="${esc(label(r))}"></option>`).join("")}</datalist>
+    <div class="cmpsel">
+      <label class="ctl grow"><i class="sw s1"></i><input list="plist" id="cA" placeholder="Primo giocatore" value="${pA != null ? esc(label(sd.find(r => r.p === pA) || {name:P[pA].name, team:teamShort(P[pA].team)})) : ""}"></label>
+      <label class="ctl grow"><i class="sw s2"></i><input list="plist" id="cB" placeholder="Secondo giocatore" value="${pB != null ? esc(label(sd.find(r => r.p === pB) || {name:P[pB].name, team:teamShort(P[pB].team)})) : ""}"></label>
+    </div></div><div id="cmp-out"></div>`;
+  const find = v => { const r = opts.find(o => label(o) === v); return r ? P[r.p].key : null; };
+  const upd = () => {
+    const a = find($("#cA").value), b = find($("#cB").value);
+    const h = H("confronta-" + [a || keys[0] || "", b || keys[1] || ""].join("~"));
+    if ((a || b) && location.hash !== h) history.replaceState(null, "", h);
+    drawCompare(a != null ? byPid.get(a) : pA, b != null ? byPid.get(b) : pB);
+  };
+  $("#cA").onchange = upd; $("#cB").onchange = upd;
+  drawCompare(pA, pB);
+}
+function drawCompare(pA, pB) {
+  const out = $("#cmp-out");
+  if (pA == null || pB == null) { out.innerHTML = `<div class="card empty">Scegli due giocatori per vederli affiancati.</div>`; return; }
+  const sd = seasonData(), a = sd.find(r => r.p === pA), b = sd.find(r => r.p === pB);
+  if (!a || !b) { out.innerHTML = `<div class="card empty">Uno dei due giocatori non ha partite con almeno 5 minuti.</div>`; return; }
+  const items = [
+    ["Voto medio", "voto", 1, true, "voto"], ["Forma (ult. 5)", "forma", 1, true, "medie"], ["Lavoro sporco", "sporco", 1, true, "sporco"],
+    ["TS%", "ts", 1, true, "ts"], ["Val Lega", "val", 1, true, "val"], ["Voto − Val", "dv", 1, null, "val"], ["Partite", "gp", 0, true],
+    ["Minuti", "min", 1, null], ["Punti", "pts", 1, true], ["Rimbalzi", "reb", 1, true], ["Rimb. offensivi", "oreb", 1, true],
+    ["Rimb. difensivi", "dreb", 1, true], ["Assist", "ast", 1, true], ["Recuperi", "stl", 1, true], ["Stoppate", "blk", 1, true],
+    ["Palle perse", "tov", 1, false], ["+/−", "pm", 1, true]];
+  const cw = Math.min(900, app.clientWidth - 24);
+  const ga = rows.filter(r => r.p === pA).map(gameRow), gb = rows.filter(r => r.p === pB).map(gameRow);
+  const head = (r, cls) => `<div class="ch ${cls}"><i class="sw ${cls}"></i>${plink(r.p, r.name)}<small>${roleTag(r.role)}${esc(r.team)}${P[r.p].birth ? " · " + age(P[r.p].birth) + " anni" : ""}</small></div>`;
+  out.innerHTML = `<div class="card"><div class="cmpgrid">
+      <div></div>${head(a, "s1")}${head(b, "s2")}
+      ${items.map(([lab, k, d, higher, inf]) => {
+        const va = a[k], vb = b[k];
+        let wa = "", wb = "";
+        if (higher != null && va != null && vb != null && va !== vb) { const aBetter = higher ? va > vb : va < vb; wa = aBetter ? "win" : ""; wb = aBetter ? "" : "win"; }
+        const f = v => k === "pm" || k === "dv" ? sgn(v, d) : fmt(v, d) + (k === "ts" ? "%" : "");
+        return `<div class="cl">${lab}${inf ? info(inf) : ""}</div><div class="cv ${wa}">${f(va)}</div><div class="cv ${wb}">${f(vb)}</div>`;
+      }).join("")}
+    </div><p class="note">In evidenza chi è meglio in ogni voce (per le palle perse vince chi ne perde meno). Valori medi a partita.</p></div>
+    <div class="card"><h2>Voto partita per partita</h2>
+      <div class="legend"><span><i class="sw s1"></i>${esc(a.name)}</span><span><i class="sw s2"></i>${esc(b.name)}</span><span><i class="dash"></i>medie</span></div>
+      ${lineChart([{name:a.name, cls:"s1", avg:a.voto, pts:ga.map(r => ({x:r.round, y:r.voto, lab:r.opp}))},
+                   {name:b.name, cls:"s2", avg:b.voto, pts:gb.map(r => ({x:r.round, y:r.voto, lab:r.opp}))}], {width:cw})}</div>`;
+}
+
+/* ---------- SQUADRE ---------- */
+function viewTeams() {
+  const sd = seasonData(), min = getMin();
+  const acc = T.map(t => ({t:t.i, name:t.short, group:t.group, n:0, voto:0, sporco:0, pts:0, fga:0, fta:0, val:0, w:0, l:0}));
+  for (const r of rows) { const a = acc[r.t]; a.n++; a.voto += voto(r); a.sporco += sporco(r); a.pts += r.pts; a.fga += r.fga; a.fta += r.fta; a.val += r.val; }
+  G.forEach(g => { if (g.sh > g.sa) { acc[g.home].w++; acc[g.away].l++; } else { acc[g.away].w++; acc[g.home].l++; } });
+  const list = acc.filter(a => !F.group || a.group === F.group).map(a => Object.assign(a, {voto:a.voto / a.n, sporco:a.sporco / a.n, val:a.val / a.n, ts:tsOf(a.pts, a.fga, a.fta)}));
+  app.innerHTML = weightsCard() + `<div class="card">
+    <h2>Classifica delle squadre</h2>
+    ${D.groups.length ? `<div class="filters"><label class="ctl"><select id="t-group" aria-label="Girone"><option value="">Tutti i gironi</option>${D.groups.map(g => `<option value="${g}"${F.group === g ? " selected" : ""}>Girone ${g}</option>`).join("")}</select></label></div>` : ""}
+    <p class="note">Voto e lavoro sporco: media di tutte le prestazioni dei giocatori della squadra (almeno 5'). TS%: sul totale dei tiri della squadra. V-P: vittorie e sconfitte.</p>
+    <div class="tblwrap"><table id="t-tbl"></table></div></div>
+    <div class="card"><h2>I migliori di ogni squadra</h2><p class="note">Giocatori con almeno ${min} partite (filtro della classifica stagione); per la TS% servono almeno 20 tiri.</p>
+    <div class="teams" id="t-cards"></div></div>`;
+  bindWeights();
+  if ($("#t-group")) $("#t-group").onchange = e => { F.group = e.target.value; F.team = ""; viewTeams(); };
+  const cols = [
+    {k:"_pos", h:"#", cls:"pos", f:(r, i) => i + 1},
+    {k:"name", h:"Squadra", cls:"c0", f:r => `<b>${esc(r.name)}</b>${r.group ? `<small>girone ${r.group}</small>` : ""}`},
+    {k:"w", h:"V-P", t:"Vittorie-sconfitte", f:r => `${r.w}-${r.l}`},
+    {k:"voto", h:"Voto", i:"voto", cls:"v", f:num("voto")},
+    {k:"sporco", h:"Sporco", i:"sporco", f:num("sporco")},
+    {k:"ts", h:"TS%", i:"ts", f:num("ts")},
+    {k:"val", h:"Val", i:"val", f:num("val")},
+  ];
+  const draw = () => makeTable($("#t-tbl"), cols, tState, list, {rerender:draw});
+  draw();
+  const elig = sd.filter(r => r.gp >= min);
+  $("#t-cards").innerHTML = list.slice().sort((x, y) => x.name.localeCompare(y.name, "it")).map(tm => {
+    const pl = elig.filter(r => r.t === tm.t);
+    const top3 = pl.slice().sort((x, y) => y.voto - x.voto).slice(0, 3);
+    const bs = pl.slice().sort((x, y) => y.sporco - x.sporco)[0];
+    const bt = pl.filter(r => r.sums.fga + r.sums.fta >= 20 && r.ts != null).sort((x, y) => y.ts - x.ts)[0];
+    return `<div class="tcard"><h3>${esc(tm.name)}</h3>
+      <ol>${top3.map(r => `<li>${plink(r.p, r.name)} ${roleTag(r.role)} <span class="vt">${fmt(r.voto)}</span></li>`).join("") || `<li class="note">nessuno</li>`}</ol>
+      <div class="tb"><span>Lavoro sporco</span>${bs ? `${plink(bs.p, bs.name)} <b>${fmt(bs.sporco)}</b>` : "–"}</div>
+      <div class="tb"><span>TS%</span>${bt ? `${plink(bt.p, bt.name)} <b>${fmt(bt.ts)}%</b>` : "–"}</div></div>`;
+  }).join("");
+}
+
+/* ---------- immagine "Condividi top 5" ---------- */
+async function shareTop5(kind) {
+  let list, title, sub;
+  const fl = filterLabel();
+  if (kind === "g") {
+    list = roundData(gRound).filter(r => passes(r.p, r.t)).sort((a, b) => b.voto - a.voto).slice(0, 5);
+    title = `Top 5${fl ? " " + fl : ""}`; sub = `${gRound}ª giornata · ${D.name} 2026/27`;
+  } else {
+    list = seasonList().sort((a, b) => (mode === "p30" ? b.voto - a.voto : b.voto - a.voto)).slice(0, 5);
+    title = `Top 5${fl ? " " + fl : ""}`; sub = `Stagione${mode === "p30" ? " · per 30 minuti" : ""} · ${D.name} 2026/27 · dopo ${rounds.length} giornate`;
+  }
+  if (!list.length) { alert("Nessun giocatore con questi filtri."); return; }
+  const c = document.createElement("canvas"); c.width = c.height = 1080;
+  const x = c.getContext("2d");
+  // sfondo originale: blu con linee di un campo stilizzato
+  const g = x.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, "#0f2f57"); g.addColorStop(1, "#1a5fae");
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
+  x.strokeStyle = "rgba(255,255,255,.08)"; x.lineWidth = 6;
+  x.beginPath(); x.arc(1080, 1080, 420, Math.PI, 1.5 * Math.PI); x.stroke();
+  x.beginPath(); x.arc(1080, 1080, 160, Math.PI, 1.5 * Math.PI); x.stroke();
+  x.strokeRect(-10, -10, 1100, 1100);
+  x.fillStyle = "#f47230"; x.beginPath(); x.arc(980, 120, 46, 0, 2 * Math.PI); x.fill();
+  x.strokeStyle = "#13253f"; x.lineWidth = 5; x.beginPath(); x.arc(980, 120, 46, 0, 2 * Math.PI); x.moveTo(934, 120); x.lineTo(1026, 120); x.moveTo(980, 74); x.lineTo(980, 166); x.stroke();
+  const font = (w, s) => `${w} ${s}px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
+  x.fillStyle = "#fff"; x.textBaseline = "alphabetic";
+  x.font = font(800, 76); x.fillText(title.length > 26 ? "Top 5" : title, 70, 150);
+  x.font = font(500, 34); x.fillStyle = "rgba(255,255,255,.82)"; x.fillText(sub, 72, 205);
+  if (title.length > 26) { x.font = font(600, 30); x.fillText(fl, 72, 250); }
+  const top = 290, h = 136;
+  list.forEach((r, i) => {
+    const y = top + i * h;
+    x.fillStyle = i === 0 ? "rgba(255,255,255,.16)" : "rgba(255,255,255,.08)";
+    roundRect(x, 60, y, 960, h - 18, 24); x.fill();
+    x.fillStyle = ["#e3b341", "#c9d1d9", "#d08a4f", "#ffffff", "#ffffff"][i];
+    x.beginPath(); x.arc(122, y + 59, 34, 0, 2 * Math.PI); x.fill();
+    x.fillStyle = i < 3 ? "#13253f" : "#1a5fae"; x.font = font(800, 36); x.textAlign = "center"; x.fillText(String(i + 1), 122, y + 72);
+    x.textAlign = "left"; x.fillStyle = "#fff"; x.font = font(700, 40);
+    x.fillText(clip(x, r.name, 600), 180, y + 52);
+    x.font = font(500, 27); x.fillStyle = "rgba(255,255,255,.8)";
+    const stats = kind === "g" ? `${r.pts} pt · ${r.reb} rb · ${r.ast} as${r.pm ? " · " + (r.pm > 0 ? "+" : "") + r.pm : ""}`
+      : `${fmt(r.pts)} pt · ${fmt(r.reb)} rb · ${fmt(r.ast)} as`;
+    x.fillText(clip(x, `${r.role || "–"} · ${r.team} · ${stats}`, 640), 180, y + 94);
+    x.textAlign = "right"; x.fillStyle = "#fff"; x.font = font(800, 54); x.fillText(fmt(r.voto), 990, y + 70);
+    x.font = font(500, 22); x.fillStyle = "rgba(255,255,255,.7)"; x.fillText("voto", 990, y + 100); x.textAlign = "left";
+  });
+  x.fillStyle = "rgba(255,255,255,.75)"; x.font = font(500, 26);
+  const custom = Object.keys(WDEF).some(k => W[k] !== WDEF[k]);
+  x.fillText(custom ? "Voto calcolato con pesi personalizzati" : "Voto = punti + 1,5×assist + rimbalzi + 0,5×(+/−) + recuperi + stoppate − 1,5×perse", 70, 1000);
+  x.fillStyle = "#fff"; x.font = font(700, 30); x.fillText(SITE_URL, 70, 1045);
+  const blob = await new Promise(res => c.toBlob(res, "image/png"));
+  const name = `top5-${LKEY}-${kind === "g" ? "giornata-" + gRound : "stagione"}${fl ? "-" + slug(fl) : ""}.png`;
+  const file = new File([blob], name, {type:"image/png"});
+  window.__lastShare = {name, size:blob.size, w:c.width, h:c.height};
+  if (navigator.canShare && navigator.canShare({files:[file]})) {
+    try { await navigator.share({files:[file], title, text:`${title} · ${sub}`}); return; } catch (e) { if (e.name === "AbortError") return; }
+  }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
+  setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
+}
+function roundRect(x, X, Y, w, h, r) { x.beginPath(); x.moveTo(X + r, Y); x.arcTo(X + w, Y, X + w, Y + h, r); x.arcTo(X + w, Y + h, X, Y + h, r); x.arcTo(X, Y + h, X, Y, r); x.arcTo(X, Y, X + w, Y, r); x.closePath(); }
+function clip(x, s, w) { if (x.measureText(s).width <= w) return s; while (s.length > 3 && x.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
 
 /* ---------- COME SI CALCOLA ---------- */
 function exTable(lines, total, totalLabel) {
@@ -332,35 +714,32 @@ function exTable(lines, total, totalLabel) {
 }
 function viewCome() {
   const lastR = rounds[rounds.length - 1];
-  const rd = roundData(lastR).filter(r => r.pmok);
-  // esempio voto/val/+/-: miglior voto (pesi di partenza) dell'ultima giornata
+  const rd = roundData(lastR).filter(r => r.pmok || !D.pm_available);
   const vEx = rd.slice().sort((a, b) => votoDef(b) - votoDef(a))[0];
   const sEx = rd.slice().sort((a, b) => sporco(b) - sporco(a))[0];
-  const gv = r => G[r.g];
-  const gameTxt = r => { const g = gv(r); return `${teamShort(g.home)}–${teamShort(g.away)} ${g.sh}-${g.sa}, ${g.round}ª giornata`; };
-  // esempio TS% stagione: miglior realizzatore con almeno metà delle partite
-  const sd = seasonData(), half = Math.max(1, Math.round(rounds.length / 2));
+  const gameTxt = r => { const g = G[r.g]; return `${teamShort(g.home)}–${teamShort(g.away)} ${g.sh}-${g.sa}, ${g.round}ª giornata${g.group ? " girone " + g.group : ""}`; };
+  const sd = seasonData(), half = minDefault();
   const tsP = sd.filter(r => r.gp >= half).sort((a, b) => b.pts - a.pts)[0];
   const tot = {pts:0, fga:0, fgm:0, fta:0, ftm:0, t3m:0, t3a:0, min:0, gp:0};
   const seq = [];
-  rows.filter(r => r.p === tsP.p).sort((a, b) => a.g - b.g).forEach(r => { for (const k in tot) if (k !== "gp") tot[k] += r[k]; tot.gp++; seq.push(r); });
+  if (tsP) rows.filter(r => r.p === tsP.p).forEach(r => { for (const k in tot) if (k !== "gp") tot[k] += r[k]; tot.gp++; seq.push(r); });
   const tsDen = 2 * (tot.fga + 0.44 * tot.fta), tsV = tot.pts / tsDen * 100, fgPct = tot.fgm / tot.fga * 100;
-  // esempio forma
-  const last5 = seq.slice(-5), seasonAvg = seq.reduce((s, r) => s + votoDef(r), 0) / seq.length, formV = last5.reduce((s, r) => s + votoDef(r), 0) / last5.length;
+  const last5 = seq.slice(-5), seasonAvg = seq.reduce((s, r) => s + votoDef(r), 0) / Math.max(1, seq.length), formV = last5.reduce((s, r) => s + votoDef(r), 0) / Math.max(1, last5.length);
   const arrow = formV - seasonAvg >= 2 ? "↑" : formV - seasonAvg <= -2 ? "↓" : "=";
-  // conteggi profili
-  const nRole = P.filter(p => p.role).length, nNaz = P.filter(p => p.ita != null).length, nBirth = P.filter(p => p.birth).length;
+  const dvTop = sd.filter(r => r.gp >= half).sort((a, b) => b.dv - a.dv)[0];
+  const nRole = P.filter(p => p.role).length, nBirth = P.filter(p => p.birth).length;
   const nIta = P.filter(p => p.ita === 1).length, nStr = P.filter(p => p.ita === 0).length;
   const nU21 = P.filter(p => p.birth && p.birth >= D.u21_from).length;
   const upd = D.updated ? new Date(D.updated).toLocaleString("it-IT", {timeZone:"Europe/Rome", day:"numeric", month:"long", year:"numeric", hour:"2-digit", minute:"2-digit"}) : "–";
   const missDiretta = G.filter(g => !g.pmok).length;
   const L = D.name;
-  const pmNote = D.pm_available ? "" : `<p><b>In ${esc(L)} il +/− non è disponibile</b>: diretta.it non pubblica il +/− per questo campionato, quindi vale 0 per tutti. Il voto e il lavoro sporco sono calcolati senza.</p>`;
+  const others = Object.entries(IDX).filter(([k]) => k !== LKEY);
+  const pmNote = D.pm_available ? "" : `<p class="warn"><b>In ${esc(L)} il +/− non è disponibile</b>: diretta.it non pubblica il +/− dei giocatori per questo campionato, quindi vale 0 per tutti. Il voto e il lavoro sporco si calcolano senza (il resto della formula non cambia).</p>`;
 
   app.innerHTML = `<div class="card doc">
     <h2>Come si calcola</h2>
-    <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.</p>
-    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="#come-${x[0]}">${x[1]}</a>`).join("")}</div>
+    <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.${others.length ? ` Le regole sono le stesse per ${others.map(([, v]) => esc(v.name)).join(" e ")}.` : ""}</p>
+    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
   </div>
 
   <div class="card doc" id="come-voto">
@@ -376,7 +755,8 @@ function viewCome() {
       <li><b>Stoppate</b>: tiri avversari bloccati.</li>
       <li><b>Palle perse</b>: palloni regalati agli avversari. <b>Tolgono</b> punti al voto perché ogni palla persa è un'azione in cui la squadra non tira e spesso concede un contropiede. Pesano 1,5.</li>
     </ul>
-    <p>I pesi (1, 1,5, 0,5…) sono quelli di partenza: puoi cambiarli con i cursori in <b>Pesi del voto</b>, nelle schede Stagione e Giornata. Il pulsante "Ripristina" li riporta come prima. In stagione si mostra il <b>voto medio</b> a partita.</p>
+    <p>I pesi (1, 1,5, 0,5…) sono quelli di partenza: puoi cambiarli con i cursori in <b>Pesi del voto</b>, nelle schede Stagione, Giornata e Squadre. Il pulsante "Ripristina" li riporta come prima. In stagione si mostra il <b>voto medio</b> a partita.</p>
+    ${pmNote}
     ${vEx ? `<div class="ex"><div class="t">Esempio: ${esc(vEx.name)} (${esc(vEx.team)}) in ${esc(gameTxt(vEx))}</div>
       ${exTable([
         [`Punti: ${vEx.pts} × 1`, fmt(vEx.pts * 1)],
@@ -391,9 +771,8 @@ function viewCome() {
   <div class="card doc" id="come-pm">
     <h2>Il +/− (più/meno)</h2>
     <p>È la <b>differenza di punteggio della squadra mentre il giocatore è in campo</b>. Se entra sul 40-40 ed esce sul 52-46, il suo +/− è +6 (la sua squadra ha fatto 12 punti e ne ha subiti 6).</p>
-    <p>Il boxscore della Lega non lo riporta: lo prendiamo da <b>diretta.it</b>, abbinando i giocatori per squadra e cognome. Per sicurezza controlliamo che i punti del giocatore siano uguali sui due siti: <b>se non coincidono, o se il giocatore manca su diretta.it, il +/− vale 0</b> (in ${esc(L)} succede in ${missDiretta} partite su ${G.length} per l'intera partita, e in qualche caso per singoli giocatori).</p>
-    ${pmNote}
-    ${vEx ? `<div class="ex"><div class="t">Esempio</div>${esc(vEx.name)} ha chiuso ${esc(gameTxt(vEx))} con +/− ${sgn(vEx.pm, 0)}: con lui in campo la sua squadra ha ${vEx.pm >= 0 ? "segnato" : "subito"} ${Math.abs(vEx.pm)} punti in più ${vEx.pm >= 0 ? "di quelli subiti" : "di quelli segnati"}. Nel voto conta ${sgn(vEx.pm, 0)} × 0,5 = ${sgn(vEx.pm * 0.5)}.</div>` : ""}
+    ${D.pm_available ? `<p>Il boxscore della Lega non lo riporta: lo prendiamo da <b>diretta.it</b>, abbinando i giocatori per squadra e cognome. Per sicurezza controlliamo che i punti del giocatore siano uguali sui due siti: <b>se non coincidono, o se il giocatore manca su diretta.it, il +/− vale 0</b> (in ${esc(L)} succede per l'intera partita in ${missDiretta} partite su ${G.length}, e in qualche altro caso per singoli giocatori).</p>` : pmNote}
+    ${vEx && D.pm_available ? `<div class="ex"><div class="t">Esempio</div>${esc(vEx.name)} ha chiuso ${esc(gameTxt(vEx))} con +/− ${sgn(vEx.pm, 0)}: con lui in campo la sua squadra ha ${vEx.pm >= 0 ? "segnato" : "subito"} ${Math.abs(vEx.pm)} punti in più ${vEx.pm >= 0 ? "di quelli subiti" : "di quelli segnati"}. Nel voto conta ${sgn(vEx.pm, 0)} × 0,5 = ${sgn(vEx.pm * 0.5)}.</div>` : ""}
   </div>
 
   <div class="card doc" id="come-sporco">
@@ -447,20 +826,22 @@ function viewCome() {
     <h2>Medie, per 30 minuti, forma e filtri</h2>
     <ul>
       <li><b>Valori medi</b>: in stagione ogni numero è la media a partita (totale diviso partite giocate).</li>
-      <li><b>Per 30 minuti</b>: rapporta le statistiche a 30 minuti giocati, per confrontare chi gioca tanto con chi gioca poco. Formula: valore ÷ minuti × 30. Per non premiare chi gioca 2 minuti e segna 3 punti, in questa vista compaiono solo i giocatori con almeno 10 minuti di media.
-        ${tsP ? `<div class="ex"><div class="t">Esempio: ${esc(tsP.name)}</div>${fmt(tot.pts / tot.gp)} punti a partita in ${fmt(tot.min / tot.gp)} minuti → ${fmt(tot.pts / tot.gp)} ÷ ${fmt(tot.min / tot.gp)} × 30 = <b>${fmt(tot.pts / tot.min * 30)} punti per 30 minuti</b>.</div>` : ""}</li>
-      <li><b>Forma recente</b>: voto medio delle ultime 5 partite giocate. La freccia ↑ indica almeno 2 punti sopra la sua media stagionale, ↓ almeno 2 sotto, = in linea.
+      <li><b>Per 30 minuti</b> (interruttore nella classifica stagione): rapporta le statistiche a 30 minuti giocati, per confrontare chi gioca tanto con chi gioca poco. Formula: totale ÷ minuti totali × 30. Per non premiare chi gioca 2 minuti e segna 3 punti, in questa vista compaiono solo i giocatori con <b>almeno 10 minuti di media</b>.
+        ${tsP ? `<div class="ex"><div class="t">Esempio: ${esc(tsP.name)}</div>${tot.pts} punti in ${tot.min} minuti → ${tot.pts} ÷ ${tot.min} × 30 = <b>${fmt(tot.pts / tot.min * 30)} punti per 30 minuti</b> (la sua media a partita è ${fmt(tot.pts / tot.gp)} in ${fmt(tot.min / tot.gp)} minuti).</div>` : ""}</li>
+      <li><b>Forma recente</b> (colonna "Forma"): voto medio delle ultime 5 partite giocate. La freccia ↑ indica almeno 2 punti sopra la sua media stagionale, ↓ almeno 2 sotto, = in linea.
         ${last5.length ? `<div class="ex"><div class="t">Esempio: ${esc(tsP.name)}</div>Ultime 5: ${last5.map(r => fmt(votoDef(r))).join(" · ")} → media <b>${fmt(formV)}</b>; media stagionale ${fmt(seasonAvg)}; differenza ${sgn(formV - seasonAvg)} → <b>${arrow}</b></div>` : ""}</li>
-      <li><b>Filtro partite minime</b>: in classifica stagione puoi nascondere chi ha giocato poche partite, così una sola grande serata non basta per finire in cima. Di partenza è metà delle giornate giocate.</li>
+      <li><b>Filtro partite minime</b>: in classifica stagione puoi nascondere chi ha giocato poche partite, così una sola grande serata non basta per finire in cima. Di partenza è metà delle giornate giocate. Lo stesso filtro vale per il quintetto ideale della stagione, le schede giocatore e la vista squadre.</li>
       <li><b>Meno di 5 minuti</b>: le partite in cui un giocatore è rimasto in campo meno di 5 minuti non contano, né in giornata né in stagione (non contano nemmeno come partita giocata).</li>
+      <li><b>Quintetto ideale</b>: il miglior voto per ognuno dei 5 ruoli (in stagione il miglior voto medio). Rispetta i filtri attivi.</li>
     </ul>
   </div>
 
   <div class="card doc" id="come-val">
     <h2>Valutazione ufficiale della Lega (Val)</h2>
-    <p>È il numero che la Lega pubblica in ogni boxscore: <b>è quella ufficiale</b>, non ricalcolata da noi. Si calcola così:</p>
+    <p>È il numero che la Lega pubblica in ogni boxscore: <b>è quella ufficiale</b>, non ricalcolata da noi (abbiamo controllato che torni con la formula in tutte le partite). Si calcola così:</p>
     <div class="formula-box"><b>Val = punti + rimbalzi + assist + recuperi + stoppate + falli subiti − tiri sbagliati (da 2, da 3, liberi) − palle perse − falli commessi − stoppate subite</b></div>
-    <p><b>Differenze con il nostro voto</b>: la Val toglie un punto per ogni tiro sbagliato, quindi punisce chi tira tanto e male; conta i falli; non usa il +/−; dà a tutte le voci lo stesso peso. Il nostro voto invece premia di più gli assist, penalizza di più le palle perse, usa il +/− e non guarda i tiri sbagliati (l'efficienza al tiro la misura la TS%). La colonna "Voto − Val" (nelle prossime versioni) mostra chi il nostro voto premia di più rispetto alla valutazione classica.</p>
+    <p><b>Differenze con il nostro voto</b>: la Val toglie un punto per ogni tiro sbagliato, quindi punisce chi tira tanto e male; conta i falli; non usa il +/−; dà a tutte le voci lo stesso peso. Il nostro voto invece premia di più gli assist, penalizza di più le palle perse, usa il +/− e non guarda i tiri sbagliati (l'efficienza al tiro la misura la TS%).</p>
+    <p>La colonna <b>Voto − Val</b> fa vedere chi il nostro sistema premia di più (valori positivi) o di meno (negativi) rispetto alla valutazione classica.${dvTop ? ` Per esempio ${esc(dvTop.name)} ha voto medio ${fmt(dvTop.voto)} e Val media ${fmt(dvTop.val)}: Voto − Val = ${sgn(dvTop.dv)}.` : ""}</p>
     ${vEx ? `<div class="ex"><div class="t">Esempio: ${esc(vEx.name)} in ${esc(gameTxt(vEx))}</div>
       ${exTable([
         [`Punti`, vEx.pts], [`Rimbalzi`, "+" + vEx.reb], [`Assist`, "+" + vEx.ast], [`Recuperi`, "+" + vEx.stl], [`Stoppate`, "+" + vEx.blk],
@@ -468,7 +849,7 @@ function viewCome() {
         [`Tiri sbagliati: da 2 ${vEx.t2a - vEx.t2m}, da 3 ${vEx.t3a - vEx.t3m}, liberi ${vEx.fta - vEx.ftm}`, "−" + vEx.miss],
         [`Palle perse`, "−" + vEx.tov], [`Falli commessi`, "−" + vEx.pf], [`Stoppate subite`, "−" + vEx.blka]],
         vEx.pts + vEx.reb + vEx.ast + vEx.stl + vEx.blk + vEx.fd - vEx.miss - vEx.tov - vEx.pf - vEx.blka, "Val calcolata")}
-      <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}.</p></div>` : ""}
+      <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
   <div class="card doc" id="come-ruoli">
@@ -480,7 +861,7 @@ function viewCome() {
 
   <div class="card doc" id="come-filtri">
     <h2>Italiani, stranieri e Under 21</h2>
-    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è formato in Italia o ha il passaporto italiano. Usiamo la <b>nazionalità sportiva</b> ("Naz. Sport") che la Lega pubblica nelle rose delle squadre: è proprio quella che conta per il campionato (per esempio un argentino con nazionalità sportiva argentina è straniero, anche se ha origini italiane). Se un giocatore non è più in rosa e la nazionalità sportiva non c'è, usiamo la nazionalità della sua scheda (o di diretta.it). I doppi passaporti con ITA contano come italiani.</p>
+    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è formato in Italia o ha il passaporto italiano. La Lega non pubblica la distinzione "formati / non formati", ma nelle rose delle squadre indica la <b>nazionalità sportiva</b> ("Naz. Sport"), cioè quella con cui il giocatore è tesserato: la usiamo per decidere (per esempio un argentino con nazionalità sportiva argentina è straniero, anche con origini italiane). Se un giocatore non è più in rosa e la nazionalità sportiva non c'è, usiamo la nazionalità della sua scheda (o di diretta.it). I doppi passaporti con ITA contano come italiani.</p>
     <p><b>Under 21</b>: per la stagione 2026/27 sono i nati <b>dal 1° gennaio 2006</b> in poi. Il regolamento 2026/27 non è pubblicato sul sito della Lega, ma la regola del premio "Miglior Under 21" LNP avanza di un anno ogni stagione (2003 nel 2023/24, 2004 nel 2024/25, 2005 nel 2025/26), quindi per il 2026/27 vale il 2006.</p>
     <p class="note">${esc(L)}: ${nIta} italiani, ${nStr} stranieri, ${P.length - nIta - nStr} senza dato; ${nU21} Under 21 (data di nascita nota per ${nBirth} giocatori su ${P.length}).</p>
   </div>
@@ -489,58 +870,98 @@ function viewCome() {
     <h2>Fonti e aggiornamento</h2>
     <ul>
       <li><b>Lega Nazionale Pallacanestro</b> (legapallacanestro.com): calendario, boxscore di ogni partita (punti, minuti, tiri, rimbalzi, assist, recuperi, palle perse, stoppate, falli, valutazione), rose delle squadre e schede giocatore (ruolo, data di nascita, nazionalità).</li>
-      <li><b>diretta.it</b>: +/− di ogni giocatore; ruolo, nazionalità e data di nascita solo quando la Lega non li ha.</li>
+      <li><b>diretta.it</b>: +/− di ogni giocatore${D.pm_available ? "" : " (non disponibile per " + esc(L) + ")"}; ruolo, nazionalità e data di nascita solo quando la Lega non li ha.</li>
     </ul>
     <p>Il sito si aggiorna da solo <b>ogni lunedì alle 9:30</b>. Ultimo aggiornamento di ${esc(L)}: <b>${esc(upd)}</b>.</p>
-    <p>Controlliamo ogni volta che i numeri tornino (somma dei punti uguale al risultato, tiri, rimbalzi, 10 partite per giornata, nessuna partita doppia). Le anomalie sono nel file <a href="https://github.com/mattiacremascoli99-app/serie-a2-top/blob/main/data/${esc(D.league)}/anomalie.txt" rel="noopener">anomalie.txt</a>.</p>
+    <p>Controlliamo ogni volta che i numeri tornino (somma dei punti uguale al risultato, tiri, rimbalzi, numero di partite per giornata, nessuna partita doppia). Le anomalie sono nel file <a href="https://github.com/mattiacremascoli99-app/serie-a2-top/blob/main/data/${esc(LKEY)}/anomalie.txt" rel="noopener">anomalie.txt</a>.</p>
+    <p>L'immagine "Condividi top 5" usa solo grafica originale del sito, senza loghi di squadre o della Lega.</p>
   </div>`;
 }
 
 /* ---------- navigazione ---------- */
-function setTab(v) {
-  view = v;
-  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === v));
+const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
+function drawTabs() {
+  $("#tabs").innerHTML = TABS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${view === v}">${l}</button>`).join("");
+  $$("#tabs button").forEach(b => b.onclick = () => {
+    const t = TABS.find(x => x[0] === b.dataset.v), h = H(t[2]);
+    if (location.hash === h) route(true); else location.hash = h;
+  });
 }
+function refresh() { const y = scrollY; render(); scrollTo(0, y); }
 function render() {
   if (!D) return;
-  const y = scrollY;
-  if (view === "s") viewSeason(); else if (view === "g") viewRound(); else if (view === "c") viewCome();
-  return y;
+  $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === view));
+  const fn = {s:viewSeason, g:viewRound, t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
+  fn();
 }
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1));
-  if (h.startsWith("come")) {
-    if (view !== "c" || !$("#come-voto")) { setTab("c"); render(); }
-    const el = h === "come" ? null : document.getElementById(h);
-    if (el) el.scrollIntoView({block:"start"}); else scrollTo(0, 0);
-    return;
-  }
-  const v = h === "giornata" ? "g" : "s";
-  if (v !== view || !app.firstElementChild || app.firstElementChild.classList.contains("loading")) { setTab(v); render(); scrollTo(0, 0); }
+function parseHash() {
+  let h = decodeURIComponent(location.hash.slice(1));
+  let lk = null;
+  const m = h.match(/^([a-z0-9]+)\/(.*)$/);
+  if (m && IDX[m[1]]) { lk = m[1]; h = m[2]; }
+  return {lk, h};
 }
-$$("#tabs button").forEach(b => b.onclick = () => {
-  const v = b.dataset.v;
-  const h = v === "g" ? "#giornata" : v === "c" ? "#come" : "#stagione";
-  if (location.hash === h) route(); else location.hash = h;
-});
-addEventListener("hashchange", route);
+async function route(force) {
+  const {lk, h} = parseHash();
+  if (lk && lk !== LKEY) { await loadLeague(lk); force = true; }
+  let v = "s", arg = null, anchor = null;
+  if (h.startsWith("come")) { v = "c"; anchor = h === "come" ? null : h; }
+  else if (h.startsWith("giornata")) { v = "g"; const n = +h.split("-")[1]; if (n) gRound = n; }
+  else if (h === "squadre") v = "t";
+  else if (h.startsWith("confronta")) { v = "x"; arg = h.slice(10); }
+  else if (h.startsWith("giocatore-")) { v = "p"; arg = h.slice(10).split("-")[0]; }
+  const same = v === view && arg === viewArg && !force && app.firstElementChild && !app.firstElementChild.classList.contains("loading");
+  view = v; viewArg = arg;
+  if (!same || v === "p" || v === "x") { render(); if (!anchor) scrollTo(0, 0); }
+  if (anchor) { const el = document.getElementById(anchor); if (el) el.scrollIntoView({block:"start"}); }
+}
+addEventListener("hashchange", () => route());
 let rz, lastW = innerWidth;
-addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (view !== "c") render(); }, 150); });
+addEventListener("resize", () => { if (innerWidth === lastW) return; lastW = innerWidth; clearTimeout(rz); rz = setTimeout(() => { if (view !== "c") refresh(); }, 150); });
+
+/* ---------- campionati ---------- */
+async function loadLeague(key) {
+  if (!cache[key]) {
+    app.innerHTML = `<div class="loading">Caricamento ${esc(IDX[key].name)}…</div>`;
+    cache[key] = await (await fetch(`data/${key}.json?v=${encodeURIComponent(IDX[key].v)}`)).json();
+  }
+  LKEY = key; localStorage.setItem("a2-league", key);
+  prepare(cache[key]);
+  $("#title").textContent = `${D.name} · Top giocatori`;
+  document.title = `${D.name} · Top giocatori`;
+  const d = D.updated ? new Date(D.updated) : null;
+  $("#upd").textContent = `Stagione 2026/27 · ${rounds.length} giornate${d ? " · agg. " + d.toLocaleDateString("it-IT", {day:"numeric", month:"short", timeZone:"Europe/Rome"}) : ""}`;
+  $("#foot").textContent = `${G.length} partite · ${P.length} giocatori`;
+  const ls = $("#league");
+  if (ls) $$("button", ls).forEach(b => b.setAttribute("aria-pressed", b.dataset.l === key));
+  const note = $("#lnote");
+  if (note) note.innerHTML = D.pm_available ? "" : `<div class="card warn">In ${esc(D.name)} il <b>+/− non è disponibile</b> (diretta.it non lo pubblica): vale 0, e voto e lavoro sporco sono calcolati senza. <a href="${H("come-pm")}">Dettagli</a></div>`;
+}
+function drawLeagueSwitch() {
+  const keys = Object.keys(IDX);
+  const el = $("#league");
+  if (!el || keys.length < 2) { if (el) el.hidden = true; return; }
+  el.hidden = false;
+  el.innerHTML = keys.map(k => `<button data-l="${k}" aria-pressed="${k === LKEY}">${esc(IDX[k].short || IDX[k].name)}</button>`).join("");
+  $$("button", el).forEach(b => b.onclick = () => {
+    const cur = parseHash().h || "stagione";
+    const keep = /^(giocatore|confronta)/.test(cur) ? "stagione" : cur;
+    location.hash = "#" + b.dataset.l + "/" + keep;
+  });
+}
 
 /* ---------- avvio ---------- */
 async function start() {
   try {
-    const idx = await (await fetch("data/leagues.json", {cache:"no-cache"})).json();
-    const key = idx.a2 ? "a2" : Object.keys(idx)[0];
-    const data = await (await fetch(`data/${key}.json?v=${encodeURIComponent(idx[key].v)}`)).json();
-    prepare(data);
-    $("#title").textContent = `${D.name} · Top giocatori`;
-    if (D.updated) {
-      const d = new Date(D.updated);
-      $("#upd").textContent = `Stagione 2026/27 · ${rounds.length} giornate · agg. ${d.toLocaleDateString("it-IT", {day:"numeric", month:"short", timeZone:"Europe/Rome"})}`;
-    }
-    $("#foot").textContent = `${G.length} partite · ${P.length} giocatori`;
-    view = null; route();
+    IDX = await (await fetch("data/leagues.json", {cache:"no-cache"})).json();
+    const {lk} = parseHash();
+    const saved = localStorage.getItem("a2-league");
+    const key = lk || (IDX[saved] ? saved : (IDX.a2 ? "a2" : Object.keys(IDX)[0]));
+    await loadLeague(key);
+    drawLeagueSwitch(); drawTabs();
+    // vecchi link senza campionato (#giornata, #come-voto...)
+    if (location.hash && !parseHash().lk) history.replaceState(null, "", "#" + LKEY + "/" + location.hash.slice(1));
+    view = null; await route(true);
   } catch (e) {
     app.innerHTML = `<div class="card empty">Impossibile caricare i dati (${esc(e.message)}). Riprova più tardi.</div>`;
     console.error(e);
