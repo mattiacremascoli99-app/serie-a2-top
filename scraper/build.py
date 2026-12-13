@@ -65,11 +65,54 @@ def gdate(g):
 
 
 def is_italian(prof):
-    """Regola LNP: conta la nazionalita' sportiva della Lega; se manca, quella anagrafica."""
+    """Italiano ai fini del campionato se una fonte lo dice (scraper/nationality.py);
+    altrimenti decide la nazionalità. None = non si può dire (giocatore "da verificare")."""
+    if "ita_camp" in prof:
+        if prof["ita_camp"] is not None:
+            return prof["ita_camp"]
+        n = prof.get("nazionalita")
+        if not n or "/" in n:
+            return None
+        return 1 if n == "ITA" else 0
     n = prof.get("naz_sport") or prof.get("naz")
-    if not n:
+    if not n or "/" in n:
         return None
-    return 1 if "ITA" in n.split("/") else 0
+    return 1 if n == "ITA" else 0
+
+
+def naz_sources(pr):
+    src = []
+    if pr.get("naz_sport"): src.append(f"rosa Lega {pr['naz_sport']}")
+    if pr.get("naz_scheda"): src.append(f"scheda Lega {pr['naz_scheda']}")
+    if pr.get("naz_diretta"): src.append(f"diretta.it {pr['naz_diretta']}")
+    return ", ".join(src) or None
+
+
+def da_verificare(arch, name):
+    prof = arch.get("profiles", {})
+    seen = {}
+    for g in arch["games"].values():
+        for t in g["teams"]:
+            for p in t["players"]:
+                if p["min"] >= MIN_MINUTES and p.get("pid"):
+                    seen[p["pid"]] = (name_fix(p["name"]), short(t["name"]))
+    out = []
+    for pid, (n, t) in sorted(seen.items(), key=lambda x: x[1]):
+        pr = prof.get(pid, {})
+        if pr.get("naz_verifica"):
+            cls = {1: "italiano", 0: "straniero"}.get(is_italian(pr), "escluso dal filtro Italiani/Stranieri")
+            out.append(f"- {n} ({t}, {pid}) – nel sito: {cls}\n    {pr.get('naz_note')}")
+    now = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
+    return (f"{name} – nazionalità da verificare ({len(out)} giocatori con almeno 5'), {now}\n"
+            "Fonti: rosa della squadra e scheda giocatore sul sito della Lega"
+            + (", rosa e statistiche partita su diretta.it" if name == "Serie A2" else " (diretta.it non copre la Serie B)")
+            + ".\nSe una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;"
+            "\nse nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.\n\n"
+            + ("\n".join(out) or "- nessuno") + "\n")
+
+
+def naz_shown(prof):
+    return prof.get("nazionalita") or prof.get("naz_sport") or prof.get("naz_scheda") or prof.get("naz")
 
 
 # ----------------------------------------------------------------- controlli
@@ -138,10 +181,8 @@ def check_profiles(arch):
         miss = []
         if not pr.get("ruolo"):
             miss.append("ruolo" + (f" (Lega: '{pr['ruolo_lega']}')" if pr.get("ruolo_lega") else ""))
-        if not (pr.get("naz_sport") or pr.get("naz")):
+        if not naz_shown(pr):
             miss.append("nazionalità")
-        elif not pr.get("naz_sport"):
-            miss.append("nazionalità sportiva (uso quella anagrafica " + pr["naz"] + ")")
         if not pr.get("nascita"):
             miss.append("data di nascita")
         if miss:
@@ -173,9 +214,10 @@ def site_data(arch, key):
                     pr = profs.get(p["pid"], {}) if p["pid"] else {}
                     pix[pkey] = len(players)
                     players.append([name_fix(p["name"]), team, pr.get("ruolo"), pr.get("nascita"),
-                                    pr.get("naz_sport") or pr.get("naz"), is_italian(pr),
+                                    naz_shown(pr), is_italian(pr),
                                     pr.get("ruolo_lega") or pr.get("ruolo_fonte"), p["pid"],
-                                    pr.get("alt")])
+                                    pr.get("alt"), 1 if pr.get("naz_verifica") else 0,
+                                    pr.get("naz_note") if pr.get("naz_verifica") else naz_sources(pr)])
                 players[pix[pkey]][1] = team  # squadra piu' recente
                 rows.append([pix[pkey], gi, team, p["min"], p["pts"], p["t2m"], p["t2a"], p["t3m"], p["t3a"],
                              p["ftm"], p["fta"], p["oreb"], p["dreb"], p["ast"], p["stl"], p["tov"], p["blk"],
@@ -189,7 +231,7 @@ def site_data(arch, key):
         "u21_from": U21_FROM,
         "teams": [[t, short(t), tgroup.get(t)] for t in teams],
         "players": players,
-        "pcols": ["name", "team", "role", "birth", "naz", "ita", "role_src", "pid", "alt"],
+        "pcols": ["name", "team", "role", "birth", "naz", "ita", "role_src", "pid", "alt", "nv", "nsrc"],
         "games": G,
         "cols": ["p", "g", "t", "min", "pts", "t2m", "t2a", "t3m", "t3a", "ftm", "fta",
                  "oreb", "dreb", "ast", "stl", "tov", "blk", "pm", "val", "pf", "fd", "blka", "pmok"],
@@ -230,7 +272,7 @@ def season_table(d):
             "giocatore": pl["name"], "squadra": d["teams"][pl["team"]][1],
             "girone": d["teams"][pl["team"]][2] or "",
             "ruolo": pl["role"] or "–", "naz": pl["naz"] or "–",
-            "ita": {1: "Italiano", 0: "Straniero"}.get(pl["ita"], "–"),
+            "ita": {1: "Italiano", 0: "Straniero"}.get(pl["ita"], "Da verificare" if pl.get("nv") else "–"),
             "nascita": pl["birth"] or "–",
             "u21": ("sì" if pl["birth"] >= U21_FROM else "no") if pl["birth"] else "–",
             "partite": int(n), "voto": a["voto"] / n, "forma": sum(last5) / len(last5),
@@ -281,6 +323,7 @@ def build_league(key):
         + "\n\nUltimo scaricamento:\n" + ("\n".join("- " + a for a in fetch_an) or "- nessuna anomalia")
         + "\n", encoding="utf-8")
 
+    (ROOT / "data" / key / "nazionalita_da_verificare.txt").write_text(da_verificare(arch, cfg["name"]), encoding="utf-8")
     d = site_data(arch, key)
     (OUT / "data").mkdir(parents=True, exist_ok=True)
     (OUT / "data" / f"{key}.json").write_text(json.dumps(d, ensure_ascii=False, separators=(",", ":")),

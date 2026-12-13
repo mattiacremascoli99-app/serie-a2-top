@@ -435,6 +435,7 @@ def main():
     ap.add_argument("--refresh-box", action="store_true",
                     help="riscarica i boxscore Lega delle partite gia' in archivio (tiene +/- e profili)")
     ap.add_argument("--no-profiles", action="store_true", help="non cercare ruoli/nazionalita'/eta'")
+    ap.add_argument("--naz-full", action="store_true", help="ricontrolla la nazionalità di tutti")
     ap.add_argument("--no-diretta", action="store_true", help="usa solo i dati della Lega")
     ap.add_argument("--full", action="store_true", help="riscarica tutto")
     ap.add_argument("--redo-diretta", action="store_true", help="ricalcola il +/- di tutte le partite")
@@ -530,6 +531,13 @@ def main():
             prof_stats = profiles.update(arch, CFG, anomalies, use_diretta=bool(DIRETTA_RESULTS) and not args.no_diretta)
         except Exception as e:
             anomalies.append(f"profili giocatori non aggiornati: {type(e).__name__}: {str(e)[:150]}")
+        import nationality
+        try:
+            nat = nationality.update(arch, CFG, anomalies, use_diretta=bool(DIRETTA_RESULTS) and not args.no_diretta,
+                                     full=args.naz_full)
+            prof_stats = dict(prof_stats or {}, nazionalita=nat)
+        except Exception as e:
+            anomalies.append(f"nazionalità non controllate: {type(e).__name__}: {str(e)[:150]}")
     arch["last_run"] = {"new_games": len(new), "diretta_tried": len(todo) if not args.no_diretta else 0,
                         "diretta_ok": diretta_ok, "profiles": prof_stats, "anomalies": anomalies}
     ARCHIVE.parent.mkdir(parents=True, exist_ok=True)

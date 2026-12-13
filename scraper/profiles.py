@@ -40,7 +40,18 @@ COUNTRY = {"italia": "ITA", "stati uniti": "USA", "usa": "USA", "argentina": "AR
            "israele": "ISR", "russia": "RUS", "slovacchia": "SVK", "austria": "AUT", "svizzera": "SUI",
            "danimarca": "DEN", "norvegia": "NOR", "islanda": "ISL", "cuba": "CUB", "rep. dominicana": "DOM",
            "repubblica dominicana": "DOM", "ghana": "GHA", "angola": "ANG", "egitto": "EGY",
-           "marocco": "MAR", "tunisia": "TUN", "capo verde": "CPV", "gambia": "GAM", "kosovo": "KOS"}
+           "marocco": "MAR", "tunisia": "TUN", "capo verde": "CPV", "gambia": "GAM", "kosovo": "KOS",
+           "bosnia & herzegovina": "BIH", "bosnia-erzegovina": "BIH", "sudan sud": "SSD", "sudan del sud": "SSD",
+           "stati uniti d'america": "USA", "gran bretagna e irlanda del nord": "GBR", "regno unito": "GBR",
+           "rd congo": "COD", "repubblica democratica del congo": "COD", "malta": "MLT", "bielorussia": "BLR",
+           "lussemburgo": "LUX", "nuova zelanda": "NZL", "messico": "MEX", "cile": "CHI", "colombia": "COL",
+           "peru": "PER", "perù": "PER", "giamaica": "JAM", "bahamas": "BAH", "haiti": "HAI", "cina": "CHN",
+           "giappone": "JPN", "filippine": "PHI", "corea del sud": "KOR", "iran": "IRI", "libano": "LBN",
+           "giordania": "JOR", "armenia": "ARM", "azerbaigian": "AZE", "kazakistan": "KAZ", "moldavia": "MDA",
+           "cipro": "CYP", "portogallo": "POR", "scozia": "SCO", "galles": "WAL", "irlanda del nord": "NIR",
+           "togo": "TOG", "burkina faso": "BUR", "niger": "NIG", "ciad": "CHA", "sudan": "SUD", "kenya": "KEN",
+           "uganda": "UGA", "tanzania": "TAN", "ruanda": "RWA", "gabon": "GAB", "guinea equatoriale": "GEQ",
+           "sierra leone": "SLE", "liberia": "LBR", "etiopia": "ETH", "sudafrica": "RSA", "zimbabwe": "ZIM"}
 
 
 def norm_country(s):

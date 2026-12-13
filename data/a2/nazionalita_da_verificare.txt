@@ -1,0 +1,31 @@
+Serie A2 – nazionalità da verificare (13 giocatori con almeno 5'), 13/12/2026 17:38
+Fonti: rosa della squadra e scheda giocatore sul sito della Lega, rosa e statistiche partita su diretta.it.
+Se una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;
+se nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.
+
+- Anthony Morse (Urania Milano, A72686) – nel sito: straniero
+    rosa Lega (Naz. Sport): ITA/USA; scheda Lega: ITA/USA; diretta.it: USA → la Lega indica ITA/USA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Aristide Mouaha (Pistoia, A93095) – nel sito: straniero
+    rosa Lega (Naz. Sport): CMR/ITA; scheda Lega: CMR/ITA; diretta.it: CMR → la Lega indica CMR/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Brandon Young (Sassari, A100424) – nel sito: straniero
+    scheda Lega: USA; diretta.it: BUL → diretta.it (BUL) non compare tra le nazionalità della Lega (USA)
+- Danilo Petrovic (Brindisi, A69123) – nel sito: escluso dal filtro Italiani/Stranieri
+    rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: SRB → diretta.it (SRB) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no
+- Hasan Varence (Mestre, A768032) – nel sito: straniero
+    rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CRO → diretta.it (CRO) non compare tra le nazionalità della Lega (USA)
+- Kristofers Strautmanis (Montecatini, A108334) – nel sito: straniero
+    rosa Lega (Naz. Sport): LAT/ITA; scheda Lega: LAT/ITA; diretta.it: LAT → la Lega indica LAT/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Lucas Fresno (Avellino, A788105) – nel sito: straniero
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG; diretta.it: ARG → la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Marcus Santos-Silva (Forlì, A402160) – nel sito: straniero
+    rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CPV → diretta.it (CPV) non compare tra le nazionalità della Lega (USA)
+- Micheal Anumba (Juvi Cremona, A108282) – nel sito: escluso dal filtro Italiani/Stranieri
+    rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: GBR → diretta.it (GBR) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no
+- Mikk Jurkatamm (Pesaro, A67960) – nel sito: straniero
+    rosa Lega (Naz. Sport): EST/ITA; scheda Lega: EST/ITA; diretta.it: EST → la Lega indica EST/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Mouhammed Falilou Mbacke (Ruvo di Puglia, A800963) – nel sito: straniero
+    rosa Lega (Naz. Sport): SEN/ITA; scheda Lega: SEN/ITA; diretta.it: SEN → la Lega indica SEN/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Prince Kahambwe Lumena (Ruvo di Puglia, A858196) – nel sito: straniero
+    rosa Lega (Naz. Sport): COD/ITA; scheda Lega: COD/ITA; diretta.it: COD → la Lega indica COD/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Simon Anumba (Fortitudo Bologna, A73905) – nel sito: escluso dal filtro Italiani/Stranieri
+    scheda Lega: ITA; diretta.it: USA → diretta.it (USA) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no

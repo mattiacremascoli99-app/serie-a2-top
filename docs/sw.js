@@ -1,5 +1,5 @@
 // Service worker: rete prima (per avere sempre i dati aggiornati), cache se offline.
-const CACHE = "a2-2026-12-13T160354-2026-12-13T160402";
+const CACHE = "a2-2026-12-13T161922-2026-12-13T163236";
 const ASSETS = ["./", "index.html", "app.js", "style.css", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS))); self.skipWaiting(); });
 self.addEventListener("activate", e => {

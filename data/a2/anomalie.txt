@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 13/12/2026 16:04
+Serie A2 – controllo dati del 13/12/2026 17:38
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
@@ -49,16 +49,8 @@ Controlli sull'archivio:
 - G14 Sassari-Rieti (ita2_538): Kaza Kajami-keane senza +/- (vale 0)
 - Giornata 14: 6 partite invece di 10 — mancano: Forlì-Pesaro (13/12/2026, ready); Rimini-Livorno (13/12/2026, ready); Ruvo di Puglia-Cento (13/12/2026, ready); Torino-Vigevano (13/12/2026, ready)
 
-Profili giocatori incompleti (9 su 231 con almeno 5'; nel sito: "–"):
-- Angelo Del Chiaro (Torino, A108299): manca nazionalità sportiva (uso quella anagrafica ITA)
-- Brandon Young (Sassari, A100424): manca nazionalità sportiva (uso quella anagrafica USA)
-- Cheick Modibo Sissoko (Pesaro, A800856): manca nazionalità sportiva (uso quella anagrafica MLI)
-- Emidio Zuccardi (Avellino, A859935): manca ruolo, nazionalità, data di nascita
-- Giovanni Pini (Pesaro, A76157): manca nazionalità sportiva (uso quella anagrafica ITA)
-- Mihajlo Jerkovic (Rieti, A93470): manca nazionalità sportiva (uso quella anagrafica SRB)
-- Pietro Aradori (Cento, A32343): manca nazionalità sportiva (uso quella anagrafica ITA)
-- Romello White (Rieti, A405085): manca nazionalità sportiva (uso quella anagrafica USA)
-- Simon Anumba (Fortitudo Bologna, A73905): manca nazionalità sportiva (uso quella anagrafica ITA)
+Profili giocatori incompleti (1 su 231 con almeno 5'; nel sito: "–"):
+- Emidio Zuccardi (Avellino, A859935): manca ruolo, data di nascita
 
 Ultimo scaricamento:
-- nessuna anomalia
+- nazionalità: 1 schede Lega non lette

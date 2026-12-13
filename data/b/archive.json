@@ -144836,7 +144836,7 @@
    "pm_source": null
   }
  },
- "updated": "2026-12-13T16:04:02+00:00",
+ "updated": "2026-12-13T16:32:36+00:00",
  "schedule": [
   {
    "id": "ita3_a_403",
@@ -145826,7 +145826,7 @@
    "date": "13/12/2026",
    "home": "Moncada Energy Agrigento",
    "away": "Fiorenzuola Bees",
-   "status": "ready"
+   "status": "live"
   },
   {
    "id": "ita3_a_513",
@@ -145835,7 +145835,7 @@
    "date": "13/12/2026",
    "home": "UCC Assigeco Piacenza",
    "away": "Infodrive Capo d'Orlando",
-   "status": "ready"
+   "status": "live"
   },
   {
    "id": "ita3_a_509",
@@ -150353,1218 +150353,2268 @@
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A61654": {
    "nascita": "1998-04-13",
    "alt": 208,
    "naz_sport": "SVK",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SVK",
+   "nazionalita": "SVK",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SVK; scheda Lega: SVK",
+   "naz_v": 3
   },
   "A69256": {
    "nascita": "2000-10-30",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73766": {
    "nascita": "1999-09-12",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A774109": {
    "nascita": "2003-12-01",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828386": {
    "nascita": "2001-07-30",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A847544": {
    "nascita": "2008-06-24",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A86310": {
    "nascita": "1998-04-30",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92976": {
    "nascita": "2000-12-05",
    "alt": 206,
    "naz_sport": "SRB/ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "SRB/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A94515": {
    "nascita": "2004-01-03",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71791": {
    "nascita": "1998-09-18",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758271": {
    "nascita": "2004-06-07",
    "alt": 210,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758318": {
    "nascita": "2004-03-08",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778862": {
    "nascita": "2002-08-28",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82783": {
    "nascita": "1997-03-27",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A84202": {
    "nascita": "1998-11-25",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A90344": {
    "nascita": "2001-05-26",
    "alt": 188,
    "naz_sport": "ITA/SUI",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA/SUI",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/SUI; scheda Lega: ITA/SUI → doppia nazionalità ITA/SUI e nessuna seconda fonte che indichi il paese; la Lega indica ITA/SUI: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A93400": {
    "nascita": "2000-03-16",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93518": {
    "nascita": "2004-04-27",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A59525": {
    "nascita": "1995-12-16",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A72420": {
    "nascita": "2000-04-19",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A774448": {
    "nascita": "2001-09-15",
    "alt": 191,
    "naz_sport": "SWE",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "SWE",
+   "nazionalita": "SWE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SWE; scheda Lega: SWE",
+   "naz_v": 3
   },
   "A827505": {
    "nascita": "2005-04-09",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828274": {
    "nascita": "2006-05-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A830781": {
    "tries": 3,
-   "alt": 190
+   "alt": 190,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A858508": {
    "nascita": "2006-01-01",
    "alt": 195,
    "naz_sport": "ITALIANA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITALIANA",
+   "nazionalita": "ITALIANA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITALIANA; scheda Lega: ITALIANA",
+   "naz_v": 3
   },
   "A858509": {
    "nascita": "2005-11-08",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858510": {
    "nascita": "1998-03-22",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94480": {
    "nascita": "2000-05-10",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A45854": {
    "nascita": "1990-07-22",
    "alt": 193,
    "naz_sport": "ARG/ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A77780": {
    "nascita": "1995-02-12",
    "alt": 211,
    "naz_sport": "CRO",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "CRO",
+   "nazionalita": "CRO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
+   "naz_v": 3
   },
   "A778821": {
    "nascita": "2004-03-11",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778822": {
    "nascita": "2005-06-27",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A790036": {
    "nascita": "2004-11-25",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A796991": {
    "nascita": "2007-08-25",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A81404": {
    "nascita": "1997-06-06",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844896": {
    "nascita": "2006-11-07",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A847329": {
    "nascita": "2007-05-23",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859216": {
    "nascita": "2007-05-10",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94512": {
    "nascita": "2004-02-10",
    "alt": 203,
    "naz_sport": "ITA/VEN",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA/VEN",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/VEN; scheda Lega: ITA/VEN → doppia nazionalità ITA/VEN e nessuna seconda fonte che indichi il paese; la Lega indica ITA/VEN: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A106165": {
    "nascita": "1995-03-13",
    "alt": 177,
    "naz_sport": "ARG",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A66228": {
    "nascita": "1994-05-10",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A68236": {
    "nascita": "2001-07-26",
    "alt": 204,
    "naz_sport": "BLR",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "BLR",
+   "nazionalita": "BLR",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BLR; scheda Lega: BLR",
+   "naz_v": 3
   },
   "A70841": {
    "nascita": "1998-10-19",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A755100": {
    "nascita": "2003-08-14",
    "alt": 181,
    "naz_sport": "ARG/ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ARG/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A756882": {
    "nascita": "2003-02-28",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A76099": {
    "nascita": "1992-08-04",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A800273": {
    "nascita": "2007-03-11",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828736": {
    "nascita": "2004-08-11",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A83692": {
    "nascita": "1997-06-18",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A427105": {
    "nascita": "1986-02-06",
    "alt": 192,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA",
+   "naz_v": 3
   },
   "A73850": {
    "nascita": "1999-05-14",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A777180": {
    "nascita": "2004-05-25",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82495": {
    "nascita": "1998-08-16",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82767": {
    "nascita": "1998-03-09",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828734": {
    "nascita": "2005-11-15",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844685": {
    "nascita": "2002-08-08",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845085": {
    "nascita": "2008-07-20",
    "alt": 203,
    "naz_sport": "SLO",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
+   "naz_v": 3
   },
   "A86548": {
    "nascita": "1996-11-28",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93106": {
    "nascita": "2000-02-01",
    "alt": 205,
    "naz_sport": "MNE",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
+   "naz_v": 3
   },
   "A94420": {
    "nascita": "2000-12-19",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A30857": {
    "nascita": "1988-09-16",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A439679": {
    "nascita": "1999-10-02",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758048": {
    "nascita": "2002-03-15",
    "alt": 206,
    "naz_sport": "SLO",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
+   "naz_v": 3
   },
   "A790125": {
    "nascita": "2005-08-05",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A801357": {
    "nascita": "2006-06-13",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A823542": {
    "nascita": "2006-02-14",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A854662": {
    "nascita": "2007-05-10",
    "alt": 207,
    "naz_sport": "NGR",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "NGR",
+   "nazionalita": "NGR",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): NGR; scheda Lega: NGR",
+   "naz_v": 3
   },
   "A854664": {
    "nascita": "2006-06-23",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A439984": {
    "ruolo_lega": "Guardia",
    "nascita": "1999-05-03",
    "alt": 191,
    "naz": "USA",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: USA",
+   "naz_v": 3
   },
   "A53580": {
    "nascita": "1995-09-18",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A773606": {
    "nascita": "2000-06-04",
    "alt": 197,
    "naz_sport": "SRB",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SRB",
+   "nazionalita": "SRB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB",
+   "naz_v": 3
   },
   "A77669": {
    "nascita": "1998-03-12",
    "alt": 201,
    "naz_sport": "ALB",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ALB",
+   "nazionalita": "ALB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
+   "naz_v": 3
   },
   "A777557": {
    "nascita": "1998-12-14",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82602": {
    "nascita": "1997-05-01",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82735": {
    "nascita": "1997-10-22",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858483": {
    "nascita": "2002-10-13",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92342": {
    "nascita": "2002-04-10",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94435": {
    "nascita": "1999-09-02",
    "alt": 203,
    "naz_sport": "SEN",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
+   "naz_v": 3
   },
   "A14300": {
    "nascita": "1982-03-26",
    "alt": 202,
    "naz_sport": "LTU",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A36144": {
    "nascita": "1986-04-17",
    "alt": 193,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A48866": {
    "nascita": "1993-12-09",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A59152": {
    "nascita": "1997-07-22",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A756820": {
    "nascita": "2003-10-02",
    "alt": 202,
    "naz_sport": "LAT",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A773850": {
    "nascita": "2003-06-30",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A773901": {
    "nascita": "1994-08-28",
    "alt": 211,
    "naz_sport": "UKR",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "UKR",
+   "nazionalita": "UKR",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): UKR; scheda Lega: UKR",
+   "naz_v": 3
   },
   "A821996": {
    "nascita": "2006-08-28",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844634": {
    "nascita": "2008-03-21",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858482": {
    "nascita": "2006-09-26",
    "alt": 204,
    "naz_sport": "CGO",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "CGO",
+   "nazionalita": "CGO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CGO; scheda Lega: CGO",
+   "naz_v": 3
   },
   "A93005": {
    "nascita": "2000-11-02",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A27611": {
    "nascita": "1985-02-28",
    "alt": 211,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A55647": {
    "nascita": "1994-11-06",
    "alt": 198,
    "naz_sport": "CRO",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "CRO",
+   "nazionalita": "CRO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
+   "naz_v": 3
   },
   "A58920": {
    "nascita": "1997-06-14",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69274": {
    "nascita": "1998-06-08",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69847": {
    "nascita": "1999-07-03",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A77177": {
    "nascita": "1996-01-08",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A788110": {
    "nascita": "2005-12-17",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845516": {
    "nascita": "2005-09-06",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93294": {
    "nascita": "2001-05-08",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A108293": {
    "nascita": "2001-06-02",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A36274": {
    "nascita": "1985-10-21",
    "alt": 195,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A59052": {
    "nascita": "1995-04-18",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A66829": {
    "nascita": "1999-06-09",
    "alt": 201,
    "naz_sport": "MNE",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
+   "naz_v": 3
   },
   "A69935": {
    "nascita": "1991-12-01",
    "alt": 201,
    "naz_sport": "AUT/USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "AUT/USA",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): AUT/USA; scheda Lega: AUT/USA → doppia nazionalità AUT/USA e nessuna seconda fonte che indichi il paese",
+   "naz_v": 3
   },
   "A790031": {
    "nascita": "2004-11-10",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A790100": {
    "nascita": "2004-12-14",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A821797": {
    "nascita": "2005-10-22",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82191": {
    "nascita": "1999-01-11",
    "alt": 181,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A87073": {
    "nascita": "2001-09-25",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A41209": {
    "nascita": "1990-06-28",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A41803": {
    "nascita": "1991-01-09",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A48942": {
    "nascita": "2001-10-18",
    "alt": 204,
    "naz_sport": "NGA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "NGA",
+   "nazionalita": "NGA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): NGA; scheda Lega: NGA",
+   "naz_v": 3
   },
   "A66082": {
    "nascita": "1994-05-04",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A67890": {
    "nascita": "2000-02-16",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758251": {
    "nascita": "2001-08-23",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A798961": {
    "nascita": "2003-11-30",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844927": {
    "nascita": "2005-01-26",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859937": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A53582": {
    "nascita": "1995-04-10",
    "alt": 190,
    "naz_sport": "CRO",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "CRO",
+   "nazionalita": "CRO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
+   "naz_v": 3
   },
   "A70968": {
    "nascita": "1999-01-20",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A72897": {
    "nascita": "1999-07-28",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A773917": {
    "nascita": "2001-03-30",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A789954": {
    "nascita": "2005-04-21",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A799942": {
    "nascita": "2004-08-01",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A840638": {
    "nascita": "2007-04-22",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A856848": {
    "nascita": "2009-02-10",
    "alt": 198,
    "naz_sport": "LAT",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A858481": {
    "nascita": "2004-03-05",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94474": {
    "nascita": "2000-03-10",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69242": {
    "nascita": "1998-06-04",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71282": {
    "nascita": "1995-02-05",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758276": {
    "nascita": "2004-08-24",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778983": {
    "nascita": "2004-11-03",
    "alt": 199,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A789104": {
    "nascita": "2002-01-11",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A827466": {
    "nascita": "2006-10-14",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844651": {
    "nascita": "2004-10-31",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844684": {
    "nascita": "2008-02-01",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855581": {
    "nascita": "2006-01-22",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855858": {
    "nascita": "2003-12-19",
    "alt": 206,
    "naz_sport": "CIV",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "CIV",
+   "nazionalita": "CIV",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CIV; scheda Lega: CIV",
+   "naz_v": 3
   },
   "A41355": {
    "nascita": "1994-03-19",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A44892": {
    "nascita": "1993-01-20",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A64575": {
    "nascita": "1998-04-22",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A800957": {
    "nascita": "2005-08-31",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A80525": {
    "nascita": "1996-06-22",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82788": {
    "nascita": "1998-08-13",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844632": {
    "nascita": "2003-09-06",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A84683": {
    "nascita": "2000-06-04",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93883": {
    "nascita": "2000-11-15",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A55452": {
    "nascita": "1995-04-20",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A63631": {
    "nascita": "1997-02-27",
    "alt": 198,
    "naz_sport": "ARG",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A73736": {
    "nascita": "2001-12-05",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73893": {
    "nascita": "1999-02-16",
    "alt": 205,
    "naz_sport": "MNE",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
+   "naz_v": 3
   },
   "A74062": {
    "nascita": "1993-10-27",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758323": {
    "nascita": "2002-09-21",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A83003": {
    "nascita": "1997-09-10",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844618": {
    "nascita": "2006-12-11",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92187": {
    "nascita": "2003-05-30",
    "alt": 191,
    "naz_sport": "SUI/ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "SUI/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): SUI/ITA; scheda Lega: SUI/ITA → doppia nazionalità SUI/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SUI/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A38279": {
    "nascita": "1987-04-14",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A754855": {
    "ruolo_lega": "Guardia/Ala",
    "nascita": "2001-11-08",
    "alt": 199,
    "naz": "SRB/CRO",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SRB/CRO",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "scheda Lega: SRB/CRO → doppia nazionalità SRB/CRO e nessuna seconda fonte che indichi il paese",
+   "naz_v": 3
   },
   "A756886": {
    "nascita": "2003-10-12",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A756889": {
    "nascita": "2003-03-21",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758274": {
    "nascita": "2004-04-18",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758280": {
    "nascita": "2004-02-04",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778860": {
    "nascita": "2000-03-24",
    "alt": 176,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82530": {
    "nascita": "1994-02-13",
    "alt": 191,
    "naz_sport": "ARG/ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A91426": {
    "nascita": "1997-05-01",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A95307": {
    "nascita": "1999-04-19",
    "alt": 204,
    "naz_sport": "MNE",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
+   "naz_v": 3
   },
   "A17149": {
    "nascita": "1998-06-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A42268": {
    "nascita": "1992-04-08",
    "alt": 194,
    "naz_sport": "LAT",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A69312": {
    "nascita": "2000-03-08",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74010": {
    "nascita": "1993-10-01",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74201": {
    "nascita": "2000-10-09",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A789960": {
    "nascita": "2005-03-11",
    "alt": 181,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A838923": {
    "nascita": "2008-01-21",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855859": {
    "nascita": "2005-02-05",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858572": {
    "nascita": "2001-12-01",
    "alt": 177,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A401444": {
    "tries": 3,
@@ -151572,1506 +152622,2820 @@
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
    "naz": "ITA",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73944": {
    "nascita": "2002-03-02",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A773994": {
    "nascita": "2000-09-27",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778988": {
    "nascita": "2002-09-04",
    "alt": 201,
    "naz_sport": "CMR",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "CMR",
+   "nazionalita": "CMR",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CMR; scheda Lega: CMR",
+   "naz_v": 3
   },
   "A800948": {
    "nascita": "2006-04-18",
    "alt": 200,
    "naz_sport": "ARG",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A847521": {
    "nascita": "2008-03-14",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858476": {
    "nascita": "2004-11-04",
    "alt": 184,
    "naz_sport": "NGA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "NGA",
+   "nazionalita": "NGA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): NGA; scheda Lega: NGA",
+   "naz_v": 3
   },
   "A858477": {
    "nascita": "2005-09-19",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858478": {
    "nascita": "2006-03-17",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A36110": {
    "nascita": "1989-09-25",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A40523": {
    "nascita": "1985-09-04",
    "alt": 203,
    "naz_sport": "USA/ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA → doppia nazionalità USA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica USA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A45196": {
    "nascita": "1993-02-01",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A56590": {
    "nascita": "1995-05-31",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A66036": {
    "nascita": "1994-05-13",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A66935": {
    "nascita": "1999-12-15",
    "alt": 196,
    "naz_sport": "SLO",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
+   "naz_v": 3
   },
   "A844639": {
    "nascita": "2006-03-21",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845077": {
    "nascita": "2006-04-07",
    "alt": 181,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93024": {
    "nascita": "1999-06-25",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A108290": {
    "nascita": "2001-01-17",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A45861": {
    "nascita": "1990-12-30",
    "alt": 198,
    "naz_sport": "ARG",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A58529": {
    "nascita": "1996-02-17",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A67900": {
    "nascita": "2000-08-01",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69236": {
    "nascita": "1999-01-22",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82467": {
    "nascita": "1995-09-16",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A831521": {
    "nascita": "2006-12-02",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A843968": {
    "nascita": "2007-03-08",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A847531": {
    "nascita": "2006-08-13",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94221": {
    "nascita": "2001-07-13",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A34387": {
    "nascita": "1989-03-12",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A42242": {
    "nascita": "1992-09-28",
    "alt": 203,
    "naz_sport": "LTU",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A71070": {
    "nascita": "1998-12-03",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71392": {
    "nascita": "1996-03-25",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A788299": {
    "nascita": "2006-04-22",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A798727": {
    "nascita": "2006-05-24",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A831393": {
    "nascita": "2007-03-05",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A850553": {
    "nascita": "2006-09-19",
    "alt": 202,
    "naz_sport": "ITA/NIG",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA/NIG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/NIG; scheda Lega: ITA/NIG → doppia nazionalità ITA/NIG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/NIG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A853865": {
    "nascita": "2008-11-17",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93098": {
    "nascita": "2002-02-25",
    "alt": 176,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A32956": {
    "nascita": "1989-11-18",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A72573": {
    "nascita": "1999-11-13",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74217": {
    "nascita": "2001-01-04",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A756864": {
    "nascita": "2004-01-27",
    "alt": 185,
    "naz_sport": "EST",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "EST",
+   "nazionalita": "EST",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): EST; scheda Lega: EST",
+   "naz_v": 3
   },
   "A757218": {
    "nascita": "2000-03-09",
    "alt": 190,
    "naz_sport": "LTU",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A773826": {
    "nascita": "2001-02-27",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A782760": {
    "nascita": "2003-07-28",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A801301": {
    "nascita": "2006-02-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A854778": {
    "nascita": "2007-10-10",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858511": {
    "nascita": "2006-03-10",
    "alt": 185,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A108784": {
    "ruolo_lega": "Ala",
    "nascita": "2002-05-21",
    "alt": 211,
    "naz": "SLO",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: SLO",
+   "naz_v": 3
   },
   "A39576": {
    "nascita": "1990-06-15",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A54181": {
    "nascita": "1996-01-15",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71053": {
    "nascita": "1999-12-22",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71680": {
    "nascita": "1998-04-19",
    "alt": 199,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73849": {
    "nascita": "1999-07-13",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778941": {
    "nascita": "2005-01-28",
    "alt": 175,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A83353": {
    "nascita": "1996-07-14",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A850062": {
    "nascita": "2003-12-06",
    "alt": 199,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93016": {
    "nascita": "2002-09-21",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A49107": {
    "nascita": "1993-02-19",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A65767": {
    "nascita": "1994-03-24",
    "alt": 204,
    "naz_sport": "BRA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "BRA",
+   "nazionalita": "BRA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BRA; scheda Lega: BRA",
+   "naz_v": 3
   },
   "A66013": {
    "nascita": "1994-09-01",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A72537": {
    "nascita": "1999-05-03",
    "alt": 205,
    "naz_sport": "SRB/ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SRB/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A73861": {
    "nascita": "2001-02-25",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A773877": {
    "nascita": "2002-09-15",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A775954": {
    "nascita": "2002-12-25",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A790084": {
    "nascita": "2004-05-27",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A79107": {
    "nascita": "1996-03-20",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A79546": {
    "nascita": "1997-01-16",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A821908": {
    "nascita": "2007-01-25",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A64637": {
    "nascita": "1998-04-01",
    "alt": 190,
    "naz_sport": "LTU",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A67166": {
    "nascita": "1998-08-12",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73851": {
    "nascita": "1998-11-12",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A822992": {
    "nascita": "2005-12-17",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82621": {
    "nascita": "1997-06-29",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855561": {
    "nascita": "2007-01-19",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A86300": {
    "nascita": "1999-10-27",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A89927": {
    "nascita": "2002-08-14",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92801": {
    "nascita": "2001-11-21",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A44983": {
    "nascita": "1992-06-30",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A67559": {
    "nascita": "1998-01-20",
    "alt": 185,
    "naz_sport": "ARG",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A779802": {
    "nascita": "2004-11-08",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A790121": {
    "nascita": "2003-02-21",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A823541": {
    "nascita": "2007-02-21",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A840301": {
    "nascita": "2004-11-08",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844652": {
    "nascita": "2006-08-06",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855564": {
    "nascita": "2006-06-16",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858502": {
    "nascita": "2008-03-06",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92956": {
    "nascita": "2000-10-06",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94469": {
    "nascita": "2003-06-29",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A30301": {
    "nascita": "1986-05-04",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A39861": {
    "nascita": "1990-10-31",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A42309": {
    "nascita": "1992-08-23",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A54299": {
    "nascita": "1994-09-14",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A58528": {
    "nascita": "1996-09-28",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A67895": {
    "nascita": "2000-05-25",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73913": {
    "nascita": "2000-01-31",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74029": {
    "nascita": "1993-08-05",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A79929": {
    "nascita": "1996-06-12",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A80453": {
    "nascita": "1994-09-18",
    "alt": 204,
    "naz_sport": "SLO",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
+   "naz_v": 3
   },
   "A47851": {
    "nascita": "1993-07-24",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69238": {
    "nascita": "1996-09-14",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74327": {
    "nascita": "1999-12-06",
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
    "naz": "ITA",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A756678": {
    "nascita": "2003-01-02",
    "alt": 201,
    "naz_sport": "MNE",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
+   "naz_v": 3
   },
   "A774113": {
    "nascita": "2003-03-27",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778886": {
    "nascita": "2005-01-23",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A779707": {
    "nascita": "2004-02-26",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A78409": {
    "nascita": "1996-01-12",
    "alt": 193,
    "naz_sport": "FIN",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "FIN",
+   "nazionalita": "FIN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): FIN; scheda Lega: FIN",
+   "naz_v": 3
   },
   "A78472": {
    "nascita": "1995-05-19",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858504": {
    "nascita": "2008-06-26",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858505": {
    "nascita": "2005-03-27",
    "alt": 203,
    "naz_sport": "MLI",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MLI",
+   "nazionalita": "MLI",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI",
+   "naz_v": 3
   },
   "A39903": {
    "nascita": "2002-10-15",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A71318": {
    "nascita": "1999-02-15",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A72390": {
    "nascita": "1996-04-18",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73857": {
    "nascita": "2000-10-16",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A75397": {
    "nascita": "1986-04-17",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A77342": {
    "nascita": "1997-12-03",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A836135": {
    "nascita": "2007-04-18",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A853867": {
    "nascita": "2007-03-08",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A87070": {
    "nascita": "2001-02-12",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94352": {
    "nascita": "2002-09-18",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94369": {
    "nascita": "2001-03-08",
    "alt": 201,
    "naz_sport": "SEN",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
+   "naz_v": 3
   },
   "A73750": {
    "nascita": "1998-10-31",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A780412": {
    "nascita": "1996-12-11",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A790009": {
    "nascita": "2005-06-25",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A797012": {
    "nascita": "2007-01-18",
    "alt": 201,
    "naz_sport": "ARG",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A799945": {
    "nascita": "2005-03-25",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828589": {
    "nascita": "2006-12-19",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828735": {
    "nascita": "2005-02-14",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844645": {
    "nascita": "2005-04-08",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94800": {
    "nascita": "2004-01-03",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69723": {
    "nascita": "1999-09-08",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A76235": {
    "nascita": "1995-08-19",
    "alt": 195,
    "naz_sport": "LTU",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A774110": {
    "nascita": "2003-07-05",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778791": {
    "nascita": "2004-07-17",
    "alt": 185,
    "naz_sport": "BRA/ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "BRA/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): BRA/ITA; scheda Lega: BRA/ITA → doppia nazionalità BRA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica BRA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A779125": {
    "nascita": "2005-05-20",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A819214": {
    "nascita": "2004-04-19",
    "alt": 203,
    "naz_sport": "MLI",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "MLI",
+   "nazionalita": "MLI",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI",
+   "naz_v": 3
   },
   "A855404": {
    "nascita": "2007-07-17",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858498": {
    "nascita": "2006-02-10",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858501": {
    "nascita": "2006-06-02",
    "alt": 200,
    "naz_sport": "SUD",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SUD",
+   "nazionalita": "SUD",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SUD; scheda Lega: SUD",
+   "naz_v": 3
   },
   "A90162": {
    "nascita": "1997-08-03",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93373": {
    "nascita": "2002-01-28",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A842093": {
    "nascita": "2007-10-21",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859215": {
    "nascita": "2008-02-07",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858487": {
    "nascita": "2008-02-04",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A45962": {
    "nascita": "1993-05-14",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A21338": {
    "nascita": "1993-05-31",
    "alt": 188,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A68934": {
    "nascita": "1997-05-13",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A70051": {
    "nascita": "1997-11-02",
    "alt": 184,
    "naz_sport": "ITA/DOM",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA/DOM",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A71154": {
    "nascita": "1999-12-15",
    "alt": 195,
    "naz_sport": "SLO/ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SLO/ITA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): SLO/ITA; scheda Lega: SLO/ITA → doppia nazionalità SLO/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SLO/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A757224": {
    "nascita": "1998-11-13",
    "alt": 195,
    "naz_sport": "LTU",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
+   "naz_v": 3
   },
   "A82251": {
    "nascita": "1999-01-16",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A94378": {
    "nascita": "2003-07-22",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A95023": {
    "nascita": "2000-03-31",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92343": {
    "nascita": "2002-01-13",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A41500": {
    "nascita": "1991-10-28",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A42333": {
    "nascita": "1992-09-25",
    "alt": 187,
    "naz_sport": "CRO",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "CRO",
+   "nazionalita": "CRO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
+   "naz_v": 3
   },
   "A64706": {
    "nascita": "1999-06-23",
    "alt": 203,
    "naz_sport": "SRB",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "SRB",
+   "nazionalita": "SRB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB",
+   "naz_v": 3
   },
   "A85566": {
    "nascita": "1998-04-03",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844623": {
    "nascita": "2007-08-11",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855469": {
    "nascita": "2007-02-05",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859539": {
    "nascita": "2008-08-02",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A847530": {
    "nascita": "2007-01-05",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A841036": {
    "nascita": "2008-03-11",
    "alt": 192,
    "naz_sport": "LAT",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A61307": {
    "nascita": "1997-07-07",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A69744": {
    "nascita": "1998-05-04",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A801500": {
    "nascita": "1997-08-10",
    "alt": 206,
    "naz_sport": "NED",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "NED",
+   "nazionalita": "NED",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): NED; scheda Lega: NED",
+   "naz_v": 3
   },
   "A820680": {
    "nascita": "2005-10-19",
    "alt": 175,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82623": {
    "nascita": "1997-03-22",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A829004": {
    "nascita": "2004-06-25",
    "alt": 195,
    "naz_sport": "ARG",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A83707": {
    "nascita": "1997-04-03",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92348": {
    "nascita": "2002-06-21",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A93903": {
    "nascita": "2002-09-18",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A800285": {
    "nascita": "2006-04-27",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A44115": {
    "nascita": "1985-12-17",
    "alt": 190,
    "naz_sport": "USA/MLT",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA/MLT",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): USA/MLT; scheda Lega: USA/MLT → doppia nazionalità USA/MLT e nessuna seconda fonte che indichi il paese",
+   "naz_v": 3
   },
   "A61007": {
    "nascita": "1995-01-13",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A73787": {
    "nascita": "1998-03-26",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A757031": {
    "ruolo_lega": "Guardia",
    "nascita": "2001-12-29",
    "alt": 191,
    "naz": "ITA",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA",
+   "naz_v": 3
   },
   "A76147": {
    "nascita": "1993-08-01",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A774558": {
    "nascita": "2002-01-10",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A778900": {
    "nascita": "2004-04-07",
    "alt": 190,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A82154": {
    "nascita": "1999-08-11",
    "alt": 210,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A824204": {
    "nascita": "2006-03-14",
    "alt": 186,
    "naz_sport": "ARG",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A86226": {
    "nascita": "1999-10-05",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A856795": {
    "nascita": "2009-01-15",
    "alt": 185,
    "naz_sport": "ALB",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ALB",
+   "nazionalita": "ALB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
+   "naz_v": 3
   },
   "A858493": {
    "nascita": "2009-12-09",
    "alt": 198,
    "naz_sport": "SEN",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
+   "naz_v": 3
   },
   "A847510": {
    "nascita": "2007-05-01",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A92975": {
    "nascita": "2000-07-09",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845624": {
    "nascita": "2009-03-18",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858496": {
    "nascita": "2008-05-18",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844686": {
    "nascita": "2008-11-08",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858490": {
    "nascita": "2008-01-01",
    "alt": 175,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A35832": {
    "nascita": "1990-09-07",
    "alt": 195,
    "naz_sport": "CZE",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "CZE",
+   "nazionalita": "CZE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CZE; scheda Lega: CZE",
+   "naz_v": 3
   },
   "A37699": {
    "nascita": "1990-02-11",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A47430": {
    "nascita": "1993-04-11",
    "alt": 208,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA/ARG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A48401": {
    "nascita": "1994-06-06",
    "alt": 186,
    "naz_sport": "ITA/DOM",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA/DOM",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A54486": {
    "nascita": "1993-09-01",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A55892": {
    "nascita": "1994-08-06",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A70808": {
    "nascita": "1994-12-16",
    "alt": 191,
    "naz_sport": "ITAARG",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITAARG",
+   "nazionalita": "ITAARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITAARG; scheda Lega: ITAARG",
+   "naz_v": 3
   },
   "A71558": {
    "nascita": "1993-10-03",
    "alt": 198,
    "naz_sport": "ALB",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ALB",
+   "nazionalita": "ALB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
+   "naz_v": 3
   },
   "A859577": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A94179": {
    "nascita": "2004-03-24",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A827643": {
    "nascita": "2008-01-24",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858500": {
    "nascita": "2009-03-11",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A860055": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A845592": {
    "nascita": "2009-08-18",
    "alt": 190,
    "naz_sport": "ITALIANA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITALIANA",
+   "nazionalita": "ITALIANA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITALIANA; scheda Lega: ITALIANA",
+   "naz_v": 3
   },
   "A69139": {
    "nascita": "1998-06-28",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A79247": {
    "nascita": "1995-06-30",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858484": {
    "nascita": "2007-08-23",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A45978": {
    "nascita": "1991-12-27",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A853982": {
    "tries": 3,
-   "alt": 190
+   "alt": 190,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A860278": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A847540": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A858471": {
    "nascita": "2007-05-14",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A82473": {
    "nascita": "1994-11-29",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A758405": {
    "nascita": "2002-04-07",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859938": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A860058": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A846618": {
    "nascita": "2009-09-09",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858044": {
    "nascita": "2007-01-01",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A90928": {
    "tries": 3,
@@ -153079,365 +155443,695 @@
    "naz_sport": "ARG",
    "ruolo_lega": "Guardia/Ala",
    "naz": "ARG",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A858499": {
    "nascita": "2009-07-07",
    "alt": 190,
    "naz_sport": "ITA/ENG",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA/ENG",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ENG; scheda Lega: ITA/ENG → doppia nazionalità ITA/ENG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ENG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A82038": {
    "nascita": "1999-01-03",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A55674": {
    "nascita": "1995-01-18",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845079": {
    "nascita": "2008-05-11",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A840637": {
    "nascita": "2007-04-22",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A854913": {
    "nascita": "2010-10-14",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A17254": {
    "ruolo_lega": "Play",
    "nascita": "2002-03-11",
    "alt": 183,
    "naz": "ITA",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855388": {
    "tries": 3,
    "alt": 190,
    "naz_sport": "ITA",
-   "naz": "ITA"
+   "naz": "ITA",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858516": {
    "nascita": "2009-07-11",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A861531": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A37749": {
    "nascita": "1990-05-09",
    "alt": 215,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858128": {
    "nascita": "2006-12-01",
    "alt": 202,
    "naz_sport": "SEN",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
+   "naz_v": 3
   },
   "A843103": {
    "nascita": "2008-03-17",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A832870": {
    "nascita": "2008-06-16",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845161": {
    "nascita": "2008-04-27",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859821": {
    "nascita": "2007-09-05",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A41858": {
    "nascita": "1992-09-22",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A863204": {
    "nascita": "2009-03-23",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": null,
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA",
+   "naz_v": 3
   },
   "A854628": {
    "tries": 3,
    "alt": 196,
    "naz_sport": "CGO",
-   "naz": "CGO"
+   "naz": "CGO",
+   "naz_scheda": "CGO",
+   "nazionalita": "CGO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CGO; scheda Lega: CGO",
+   "naz_v": 3
   },
   "A801364": {
    "tries": 3,
-   "alt": 190
+   "alt": 190,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A87074": {
    "nascita": "2001-06-06",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859540": {
    "nascita": "2011-11-01",
    "alt": 174,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844626": {
    "nascita": "2009-08-31",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A845782": {
    "nascita": "2008-07-11",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A61304": {
    "nascita": "1997-05-15",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858486": {
    "tries": 3,
    "nascita": "2008-03-31",
    "alt": 192,
    "naz_sport": "ITA",
-   "naz": "ITA"
+   "naz": "ITA",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A37752": {
    "nascita": "1991-07-10",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A863170": {
    "nascita": "2009-03-23",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858503": {
    "nascita": "2008-12-23",
    "alt": 196,
    "naz_sport": "LAT",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A854799": {
    "nascita": "2007-08-30",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A847504": {
    "nascita": "2008-12-26",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A854831": {
    "nascita": "2010-05-23",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A844889": {
    "ruolo_lega": "Guardia/Ala",
    "nascita": "2008-02-19",
    "alt": 188,
    "naz": "ITA",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA",
+   "naz_v": 3
   },
   "A858573": {
    "nascita": "2008-02-14",
    "alt": 205,
    "naz_sport": "CAM",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "CAM",
+   "nazionalita": "CAM",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CAM; scheda Lega: CAM",
+   "naz_v": 3
   },
   "A82728": {
    "nascita": "1995-01-21",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A859541": {
    "nascita": "2009-04-16",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A76120": {
    "nascita": "1991-03-16",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A855387": {
    "tries": 3,
    "alt": 190,
    "naz_sport": "ITA",
-   "naz": "ITA"
+   "naz": "ITA",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A74628": {
    "nascita": "2002-05-31",
    "alt": 196,
    "naz_sport": "FRA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "FRA",
+   "nazionalita": "FRA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): FRA; scheda Lega: FRA",
+   "naz_v": 3
   },
   "A78486": {
    "nascita": "1995-01-06",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A868443": {
    "nascita": "2009-05-02",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A797006": {
    "nascita": "2007-06-19",
    "alt": 200,
    "naz_sport": "ARG",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A779002": {
    "nascita": "2005-04-25",
    "alt": 188,
    "naz_sport": "SLO",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "SLO",
+   "nazionalita": "SLO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
+   "naz_v": 3
   },
   "A108299": {
    "nascita": "2001-03-02",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A108310": {
    "nascita": "1999-10-26",
    "alt": 188,
    "naz_sport": "LAT",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
+   "naz_v": 3
   },
   "A863617": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A870421": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A854910": {
    "tries": 3,
    "naz_sport": "ITA",
-   "naz": "ITA"
+   "naz": "ITA",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A76185": {
    "nascita": "1991-11-10",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A52964": {
    "nascita": "1994-11-13",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A828378": {
    "nascita": "2007-02-13",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "A48758": {
    "nascita": "1994-01-21",
    "alt": 180,
    "naz_sport": "ARG",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
+   "naz_v": 3
   },
   "A858513": {
    "nascita": "2009-08-18",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   },
   "D01912": {
    "nascita": "2000-04-10",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   }
  },
  "last_run": {
@@ -153445,9 +156139,13 @@
   "diretta_tried": 0,
   "diretta_ok": null,
   "profiles": {
-   "new": 21,
+   "new": 1,
    "total": 449,
-   "complete": 429
+   "complete": 429,
+   "nazionalita": {
+    "checked": 449,
+    "verifica": 24
+   }
   },
   "anomalies": []
  },

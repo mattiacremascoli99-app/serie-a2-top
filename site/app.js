@@ -511,7 +511,7 @@ function viewPlayer(key) {
   const sameRole = eligible.filter(r => pl.role && r.role === pl.role);
   const posRole = sameRole.findIndex(r => r.p === p) + 1;
   const a = age(pl.birth);
-  const nat = pl.naz ? pl.naz + (pl.ita === 1 ? " · italiano per la Lega" : pl.ita === 0 ? " · straniero per la Lega" : "") : "–";
+  const nat = (pl.naz || "–") + (pl.ita === 1 ? " · conta come italiano" : pl.ita === 0 ? " · conta come straniero" : "") + (pl.nv ? " · <b>da verificare</b>" : "");
   const stat = (lab, v, i) => `<div class="st"><div class="sv">${v}</div><div class="sl2">${lab}${i ? info(i) : ""}</div></div>`;
   const cw = Math.min(900, app.clientWidth - 24);
   app.innerHTML = `
@@ -520,7 +520,8 @@ function viewPlayer(key) {
     <div class="phead"><div class="avatar">${esc(pl.role || "–")}</div><div>
       <h2>${esc(pl.name)}</h2>
       <div class="note">${esc(pl.role ? ROLES[pl.role] : "Ruolo non disponibile")}${pl.role_src ? ` (Lega: ${esc(pl.role_src)})` : ""} · ${esc(T[pl.team].short)}${T[pl.team].group ? " · girone " + T[pl.team].group : ""}</div>
-      <div class="note">Nazionalità: ${esc(nat)} · Età: ${a != null ? a + " anni" : "–"}${pl.birth ? ` (nato il ${new Date(pl.birth).toLocaleDateString("it-IT")})` : ""}${isU21(p) ? " · <b>Under 21</b>" : ""}</div>
+      <div class="note">Nazionalità: ${nat} · Età: ${a != null ? a + " anni" : "–"}${pl.birth ? ` (nato il ${new Date(pl.birth).toLocaleDateString("it-IT")})` : ""}${isU21(p) ? " · <b>Under 21</b>" : ""}</div>
+      ${pl.nsrc ? `<div class="note">Fonti nazionalità: ${esc(pl.nsrc)} <a href="${H("come-filtri")}">(come funziona)</a></div>` : ""}
     </div></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="p-cmp">Confronta con un altro giocatore</button></div>
     ${me ? `<div class="ranks"><div><b>${posAll ? posAll + "º" : "–"}</b><span>in classifica generale${posAll ? ` su ${eligible.length}` : ` (servono ${min} partite)`}</span></div>
@@ -866,9 +867,14 @@ function viewCome() {
 
   <div class="card doc" id="come-filtri">
     <h2>Italiani, stranieri e Under 21</h2>
-    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è formato in Italia o ha il passaporto italiano. La Lega non pubblica la distinzione "formati / non formati", ma nelle rose delle squadre indica la <b>nazionalità sportiva</b> ("Naz. Sport"), cioè quella con cui il giocatore è tesserato: la usiamo per decidere (per esempio un argentino con nazionalità sportiva argentina è straniero, anche con origini italiane). Se un giocatore non è più in rosa e la nazionalità sportiva non c'è, usiamo la nazionalità della sua scheda (o di diretta.it). I doppi passaporti con ITA contano come italiani.</p>
+    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è formato in Italia o ha il passaporto italiano. Per ogni giocatore teniamo <b>due dati distinti</b>:</p>
+    <ul>
+      <li><b>Nazionalità</b>: il paese del giocatore (di nascita o della nazionale), confrontando la scheda giocatore e la rosa della squadra sul sito della Lega${LKEY === "a2" ? " con la bandiera di diretta.it (rosa della squadra o statistiche delle partite)" : " (diretta.it non copre la Serie B)"}.</li>
+      <li><b>Italiano ai fini del campionato</b> (sì/no): solo se una fonte lo dice. La Lega non pubblica la distinzione "formati / non formati"; nelle rose indica la <b>nazionalità sportiva</b> ("Naz. Sport"), cioè come è tesserato: se è solo "ITA" lo consideriamo italiano, se è solo un paese straniero lo consideriamo straniero.</li>
+    </ul>
+    <p>Il filtro usa il secondo dato quando c'è, altrimenti la nazionalità. Quando la Lega indica una <b>doppia nazionalità con ITA</b> (per esempio "ITA/USA"), il giocatore ha probabilmente il passaporto italiano, ma nessuna fonte dice se per il campionato conta come italiano: lo segniamo <b>da verificare</b> e usiamo la nazionalità indicata dall'altra fonte (per esempio "USA" su diretta.it → straniero). Se le fonti non sono d'accordo, o non c'è una seconda fonte, il giocatore è "da verificare" e, se nemmeno la nazionalità è certa, non compare né tra gli italiani né tra gli stranieri (compare solo con "Italiani e stranieri"). L'elenco con cosa dice ogni fonte è nel file <a href="https://github.com/mattiacremascoli99-app/serie-a2-top/blob/main/data/${esc(LKEY)}/nazionalita_da_verificare.txt" rel="noopener">nazionalita_da_verificare.txt</a>; nella scheda di ogni giocatore trovi le fonti.</p>
     <p><b>Under 21</b>: per la stagione 2026/27 sono i nati <b>dal 1° gennaio 2006</b> in poi. Il regolamento 2026/27 non è pubblicato sul sito della Lega, ma la regola del premio "Miglior Under 21" LNP avanza di un anno ogni stagione (2003 nel 2023/24, 2004 nel 2024/25, 2005 nel 2025/26), quindi per il 2026/27 vale il 2006.</p>
-    <p class="note">${esc(L)}: ${nIta} italiani, ${nStr} stranieri, ${P.length - nIta - nStr} senza dato; ${nU21} Under 21 (data di nascita nota per ${nBirth} giocatori su ${P.length}).</p>
+    <p class="note">${esc(L)}: ${nIta} italiani, ${nStr} stranieri, ${P.length - nIta - nStr} non classificati; ${P.filter(p => p.nv).length} da verificare; ${nU21} Under 21 (data di nascita nota per ${nBirth} giocatori su ${P.length}).</p>
   </div>
 
   <div class="card doc" id="come-fonti">

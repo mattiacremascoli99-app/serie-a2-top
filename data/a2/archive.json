@@ -89084,7 +89084,7 @@
    "code": "ita2"
   }
  },
- "updated": "2026-12-13T16:03:54+00:00",
+ "updated": "2026-12-13T16:19:22+00:00",
  "schedule": [
   {
    "id": "ita2_403",
@@ -92513,9 +92513,15 @@
   "diretta_ok": null,
   "profiles": {
    "new": 0,
-   "total": 260
+   "total": 260,
+   "nazionalita": {
+    "checked": 260,
+    "verifica": 14
+   }
   },
-  "anomalies": []
+  "anomalies": [
+   "nazionalità: 1 schede Lega non lette"
+  ]
  },
  "profiles": {
   "A440577": {
@@ -92523,70 +92529,140 @@
    "alt": 197,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A59109": {
    "nascita": "1994-02-14",
    "alt": 183,
    "naz_sport": "ARG",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ARG",
+   "naz_diretta": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG; diretta.it: ARG",
+   "naz_v": 3
   },
   "A61310": {
    "nascita": "1997-07-17",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69329": {
    "nascita": "2000-12-04",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69846": {
    "nascita": "1998-08-18",
    "alt": 212,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758225": {
    "nascita": "2003-05-05",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A777555": {
    "nascita": "2004-04-21",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A787394": {
    "nascita": "2004-10-12",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A827649": {
    "nascita": "2008-07-03",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A844648": {
    "nascita": "2003-11-22",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A402160": {
    "nascita": "1997-06-07",
@@ -92594,1109 +92670,2222 @@
    "naz_sport": "USA",
    "naz": "USA",
    "ruolo_fonte": "Ala (diretta.it)",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "CPV",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CPV → diretta.it (CPV) non compare tra le nazionalità della Lega (USA)",
+   "naz_v": 3
   },
   "A42310": {
    "nascita": "1992-02-07",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A44526": {
    "nascita": "1990-12-14",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A74089": {
    "nascita": "1993-08-03",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A788304": {
    "nascita": "2005-09-08",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789622": {
    "nascita": "2006-01-29",
    "alt": 206,
    "naz_sport": "MNE",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MNE",
+   "naz_diretta": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE; diretta.it: MNE",
+   "naz_v": 3
   },
   "A802073": {
    "nascita": "2006-05-10",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A821819": {
    "nascita": "2007-06-08",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94224": {
    "nascita": "2003-12-04",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A36367": {
    "nascita": "1988-03-07",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A54966": {
    "nascita": "1992-10-13",
    "alt": 204,
    "naz_sport": "LTU",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "LTU",
+   "naz_diretta": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU; diretta.it: LTU",
+   "naz_v": 3
   },
   "A61288": {
    "nascita": "1997-04-01",
    "alt": 197,
    "naz_sport": "MNE",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "MNE",
+   "naz_diretta": "MNE",
+   "nazionalita": "MNE",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE; diretta.it: MNE",
+   "naz_v": 3
   },
   "A61311": {
    "nascita": "1997-08-08",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A67893": {
    "nascita": "2000-04-13",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73905": {
    "ruolo_lega": "Ala",
    "nascita": "1996-08-28",
    "alt": 196,
    "naz": "ITA",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "USA",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "scheda Lega: ITA; diretta.it: USA → diretta.it (USA) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no",
+   "naz_v": 3
   },
   "A76037": {
    "nascita": "1992-05-07",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789554": {
    "nascita": "2007-05-21",
    "alt": 203,
    "naz_sport": "BIH",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "BIH",
+   "naz_diretta": "BIH",
+   "nazionalita": "BIH",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BIH; scheda Lega: BIH; diretta.it: BIH",
+   "naz_v": 3
   },
   "A81030": {
    "nascita": "1993-11-24",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A828585": {
    "nascita": "2005-05-06",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A858077": {
    "nascita": "2009-05-12",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A90488": {
    "nascita": "1992-11-14",
    "alt": 193,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A408822": {
    "nascita": "1996-09-26",
    "alt": 178,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A69194": {
    "nascita": "2000-12-01",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A72844": {
    "nascita": "2000-01-22",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A767517": {
    "nascita": "2002-04-22",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789620": {
    "nascita": "2006-02-13",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A800963": {
    "nascita": "2004-11-23",
    "alt": 204,
    "naz_sport": "SEN/ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SEN/ITA",
+   "naz_diretta": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): SEN/ITA; scheda Lega: SEN/ITA; diretta.it: SEN → la Lega indica SEN/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A84190": {
    "nascita": "1992-06-30",
    "alt": 198,
    "naz_sport": "USA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A858196": {
    "nascita": "2007-07-26",
    "alt": 205,
    "naz_sport": "COD/ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "COD/ITA",
+   "naz_diretta": "CGO",
+   "nazionalita": "COD",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): COD/ITA; scheda Lega: COD/ITA; diretta.it: COD → la Lega indica COD/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A92344": {
    "nascita": "2002-03-17",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A33607": {
    "nascita": "1988-10-25",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A401405": {
    "nascita": "1995-06-30",
    "alt": 208,
    "naz_sport": "USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A404119": {
    "nascita": "1998-01-03",
    "alt": 183,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A46796": {
    "nascita": "1993-10-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A67894": {
    "nascita": "2000-09-23",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A70816": {
    "nascita": "1994-09-30",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A77083": {
    "nascita": "1996-08-20",
    "alt": 183,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A788105": {
    "nascita": "2004-03-01",
    "alt": 194,
    "naz_sport": "ITA/ARG",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA/ARG",
+   "naz_diretta": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG; diretta.it: ARG → la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A82009": {
    "nascita": "1999-03-12",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A85283": {
    "nascita": "1996-04-30",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A859935": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A69682": {
    "nascita": "1997-05-09",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758313": {
    "nascita": "2003-02-11",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A772982": {
    "nascita": "2004-05-03",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A795790": {
    "nascita": "2003-04-06",
    "alt": 193,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A828718": {
    "nascita": "2006-07-20",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A843967": {
    "nascita": "2007-06-14",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A844895": {
    "nascita": "2006-07-02",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845153": {
    "nascita": "2007-06-26",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94392": {
    "nascita": "2002-01-06",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94639": {
    "nascita": "2000-04-21",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A101407": {
    "nascita": "1994-10-11",
    "alt": 198,
    "naz_sport": "USA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A110338": {
    "nascita": "1993-12-15",
    "alt": 188,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A67896": {
    "nascita": "2000-12-20",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758608": {
    "nascita": "2004-05-18",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789625": {
    "nascita": "2006-04-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A790123": {
    "nascita": "2005-03-03",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A791257": {
    "nascita": "2005-07-21",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A81028": {
    "nascita": "1992-02-18",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A86294": {
    "nascita": "1998-10-20",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A93062": {
    "nascita": "2001-12-03",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A39018": {
    "nascita": "1991-08-21",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A48047": {
    "nascita": "1994-07-19",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A787986": {
    "nascita": "2006-02-21",
    "alt": 179,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A80531": {
    "nascita": "1996-03-14",
    "alt": 206,
    "naz_sport": "LTU",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "LTU",
+   "naz_diretta": "LTU",
+   "nazionalita": "LTU",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU; diretta.it: LTU",
+   "naz_v": 3
   },
   "A82046": {
    "nascita": "1999-07-18",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A822143": {
    "nascita": "2007-05-13",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A828600": {
    "nascita": "2007-10-10",
    "alt": 211,
    "naz_sport": "MLI",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "MLI",
+   "naz_diretta": "MLI",
+   "nazionalita": "MLI",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI; diretta.it: MLI",
+   "naz_v": 3
   },
   "A831390": {
    "ruolo_lega": "Guardia",
    "nascita": "2007-02-01",
    "alt": 190,
    "naz": "ITA",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A835180": {
    "nascita": "1997-05-01",
    "alt": 200,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A841228": {
    "nascita": "2009-02-04",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94182": {
    "nascita": "2001-12-21",
    "alt": 216,
    "naz_sport": "SSD",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SSD",
+   "naz_diretta": "SSD",
+   "nazionalita": "SSD",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SSD; scheda Lega: SSD; diretta.it: SSD",
+   "naz_v": 3
   },
   "A108282": {
    "nascita": "1999-09-06",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "GBR",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: GBR → diretta.it (GBR) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no",
+   "naz_v": 3
   },
   "A31922": {
    "nascita": "1987-02-18",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A68933": {
    "nascita": "1998-05-26",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69126": {
    "nascita": "1999-08-29",
    "alt": 211,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69207": {
    "nascita": "1998-04-18",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A71502": {
    "nascita": "1998-04-15",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73545": {
    "nascita": "2001-11-01",
    "alt": 200,
    "naz_sport": "BEN",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "BEN",
+   "naz_diretta": "BEN",
+   "nazionalita": "BEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BEN; scheda Lega: BEN; diretta.it: BEN",
+   "naz_v": 3
   },
   "A789965": {
    "nascita": "2004-03-23",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A828406": {
    "nascita": "2000-02-03",
    "alt": 192,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A101352": {
    "nascita": "1994-06-12",
    "alt": 203,
    "naz_sport": "USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A107334": {
    "nascita": "1994-01-26",
    "alt": 188,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A29454": {
    "nascita": "1986-06-21",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A439317": {
    "nascita": "1999-10-22",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A58524": {
    "nascita": "1996-01-03",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A58784": {
    "nascita": "1997-07-14",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A61308": {
    "nascita": "1997-02-09",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A70760": {
    "nascita": "1999-03-10",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758223": {
    "nascita": "2003-10-23",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94361": {
    "nascita": "2000-10-11",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A37836": {
    "nascita": "1990-07-28",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A403981": {
    "nascita": "1998-12-29",
    "alt": 191,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A53578": {
    "nascita": "1995-03-04",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A64710": {
    "nascita": "1998-01-21",
    "alt": 180,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A71175": {
    "nascita": "1999-10-09",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A82207": {
    "nascita": "1999-08-25",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A83287": {
    "nascita": "1995-04-02",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A843050": {
    "nascita": "2008-01-29",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94227": {
    "nascita": "2001-05-10",
    "alt": 212,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94353": {
    "nascita": "2001-03-11",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A31873": {
    "nascita": "1987-03-11",
    "alt": 190,
    "naz_sport": "ARG/ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG/ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A401839": {
    "nascita": "1996-12-27",
    "alt": 200,
    "naz_sport": "NIG/USA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "NIG/USA",
+   "naz_diretta": "NGR",
+   "nazionalita": "NIG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): NIG/USA; scheda Lega: NIG/USA; diretta.it: NGR",
+   "naz_v": 3
   },
   "A44978": {
    "nascita": "1992-08-30",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A53248": {
    "nascita": "1992-12-31",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A59002": {
    "nascita": "1995-06-30",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A59196": {
    "nascita": "1989-12-16",
    "alt": 193,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A73070": {
    "nascita": "2001-03-16",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758314": {
    "nascita": "2002-09-26",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A81158": {
    "nascita": "1997-04-15",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A93095": {
    "nascita": "2000-08-18",
    "alt": 192,
    "naz_sport": "CMR/ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "CMR/ITA",
+   "naz_diretta": "CMR",
+   "nazionalita": "CMR",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): CMR/ITA; scheda Lega: CMR/ITA; diretta.it: CMR → la Lega indica CMR/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A18201": {
    "nascita": "1992-11-12",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A32229": {
    "nascita": "1989-08-20",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A43018": {
    "nascita": "1991-07-15",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A439994": {
    "nascita": "1998-09-04",
    "alt": 195,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A69728": {
    "nascita": "1999-09-27",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A70484": {
    "nascita": "1999-12-05",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A72686": {
    "nascita": "1994-04-13",
    "alt": 203,
    "naz_sport": "ITA/USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA/USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/USA; scheda Lega: ITA/USA; diretta.it: USA → la Lega indica ITA/USA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A788278": {
    "nascita": "2005-09-22",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A801696": {
    "nascita": "2006-06-23",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A100424": {
    "ruolo_lega": "Play",
    "nascita": "1991-11-16",
    "alt": 193,
    "naz": "USA",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "USA",
+   "naz_diretta": "BUL",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "scheda Lega: USA; diretta.it: BUL → diretta.it (BUL) non compare tra le nazionalità della Lega (USA)",
+   "naz_v": 3
   },
   "A403134": {
    "nascita": "1998-03-02",
    "alt": 201,
    "naz_sport": "USA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A54298": {
    "nascita": "1994-11-08",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A54676": {
    "nascita": "1989-06-12",
    "alt": 203,
    "naz_sport": "USA/ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA/ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73238": {
    "nascita": "1997-09-02",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A76101": {
    "nascita": "1993-04-03",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A790098": {
    "nascita": "2003-03-13",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A87041": {
    "nascita": "2002-03-06",
    "alt": 196,
    "naz_sport": "EST",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "EST",
+   "naz_diretta": "EST",
+   "nazionalita": "EST",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): EST; scheda Lega: EST; diretta.it: EST",
+   "naz_v": 3
   },
   "A94152": {
    "nascita": "2002-05-07",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A108334": {
    "nascita": "2001-03-10",
    "alt": 200,
    "naz_sport": "LAT/ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "LAT/ITA",
+   "naz_diretta": "LAT",
+   "nazionalita": "LAT",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): LAT/ITA; scheda Lega: LAT/ITA; diretta.it: LAT → la Lega indica LAT/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A405996": {
    "nascita": "1997-10-09",
    "alt": 194,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A41062": {
    "nascita": "1991-08-06",
    "alt": 213,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A55649": {
    "nascita": "1993-07-12",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69237": {
    "nascita": "1997-07-30",
    "alt": 197,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73071": {
    "nascita": "1996-01-27",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A775237": {
    "nascita": "2000-06-22",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A783479": {
    "nascita": "2003-05-03",
    "alt": 194,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A82651": {
    "nascita": "1996-06-17",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94406": {
    "nascita": "2001-01-03",
    "alt": 182,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A102139": {
    "nascita": "1989-10-09",
    "alt": 203,
    "naz_sport": "USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A30854": {
    "nascita": "1988-05-31",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A45004": {
    "nascita": "1993-11-17",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A49538": {
    "nascita": "1993-10-08",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69290": {
    "nascita": "2000-04-18",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73010": {
    "nascita": "1999-12-07",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A82838": {
    "nascita": "1998-05-08",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A84974": {
    "nascita": "1998-03-10",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A858105": {
    "nascita": "2007-10-08",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A90537": {
    "nascita": "1993-12-02",
    "alt": 193,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A400251": {
    "nascita": "1997-02-02",
    "alt": 188,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A405085": {
    "ruolo_lega": "Centro",
    "nascita": "1998-05-09",
    "alt": 203,
    "naz": "USA",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A66065": {
    "nascita": "1994-02-12",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A72945": {
    "nascita": "1999-08-13",
    "alt": 178,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A76097": {
    "nascita": "1993-04-23",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A843966": {
    "nascita": "2007-02-20",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845183": {
    "nascita": "2007-04-06",
    "alt": 212,
    "naz_sport": "SEN",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "SEN",
+   "naz_diretta": "SEN",
+   "nazionalita": "SEN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN; diretta.it: SEN",
+   "naz_v": 3
   },
   "A92347": {
    "nascita": "2002-06-11",
    "alt": 201,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A93791": {
    "nascita": "2002-11-18",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A102208": {
    "nascita": "1992-05-05",
    "alt": 198,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A400393": {
    "alt": 203,
@@ -93705,611 +94894,1247 @@
    "naz": "USA",
    "ruolo": "AG",
    "nascita": "1996-01-08",
-   "nascita_src": "diretta.it"
+   "nascita_src": "diretta.it",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A48948": {
    "nascita": "1995-11-02",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A61633": {
    "nascita": "1997-05-13",
    "alt": 203,
    "naz_sport": "BIH",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "BIH",
+   "naz_diretta": "BIH",
+   "nazionalita": "BIH",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BIH; scheda Lega: BIH; diretta.it: BIH",
+   "naz_v": 3
   },
   "A66718": {
    "nascita": "2000-01-10",
    "alt": 189,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A72892": {
    "nascita": "1998-09-08",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73124": {
    "nascita": "2000-06-15",
    "alt": 193,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A82593": {
    "nascita": "1996-05-13",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A84126": {
    "nascita": "1997-10-13",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A93469": {
    "nascita": "2001-03-21",
    "alt": 176,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A108299": {
    "ruolo_lega": "Centro",
    "nascita": "2001-03-02",
    "alt": 206,
    "naz": "ITA",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A442075": {
    "nascita": "2001-02-23",
    "alt": 194,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A47996": {
    "nascita": "1993-03-29",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A799025": {
    "nascita": "2004-05-25",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A82831": {
    "nascita": "1998-05-01",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A834598": {
    "nascita": "2002-09-29",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A844630": {
    "nascita": "2008-12-12",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A854622": {
    "nascita": "2008-02-06",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A858469": {
    "nascita": "2006-10-02",
    "alt": 190,
    "naz_sport": "ARG/ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG/ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A86517": {
    "nascita": "1993-12-29",
    "alt": 202,
    "naz_sport": "USA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A94358": {
    "nascita": "2001-02-06",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A439960": {
    "nascita": "1998-12-27",
    "alt": 193,
    "naz_sport": "USA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A57480": {
    "nascita": "1995-06-15",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A768032": {
    "nascita": "1997-03-30",
    "alt": 203,
    "naz_sport": "USA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA",
+   "naz_diretta": "CRO",
+   "nazionalita": null,
+   "ita_camp": 0,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CRO → diretta.it (CRO) non compare tra le nazionalità della Lega (USA)",
+   "naz_v": 3
   },
   "A774652": {
    "nascita": "2004-02-09",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A775669": {
    "nascita": "2002-02-13",
    "alt": 186,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A777077": {
    "nascita": "2004-01-28",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A779478": {
    "nascita": "2004-06-16",
    "alt": 206,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A828400": {
    "nascita": "2007-08-08",
    "alt": 187,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A855489": {
    "nascita": "2009-03-07",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A94649": {
    "nascita": "2002-12-20",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A90217": {
    "nascita": "1998-04-10",
    "alt": 191,
    "naz_sport": "CRO",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "CRO",
+   "naz_diretta": "CRO",
+   "nazionalita": "CRO",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO; diretta.it: CRO",
+   "naz_v": 3
   },
   "A859844": {
    "nascita": "2008-01-01",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A69757": {
    "nascita": "1992-12-19",
    "alt": 203,
    "naz_sport": "USA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A850242": {
    "nascita": "2009-05-26",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A400424": {
    "nascita": "1994-03-15",
    "alt": 203,
    "naz_sport": "USA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A73554": {
    "nascita": "2001-11-10",
    "alt": 200,
    "naz_sport": "SRB",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "SRB",
+   "naz_diretta": "SRB",
+   "nazionalita": "SRB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB; diretta.it: SRB",
+   "naz_v": 3
   },
   "A821336": {
    "nascita": "2005-02-28",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A819541": {
    "nascita": "2007-06-22",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A859562": {
    "nascita": "2009-02-04",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A81151": {
    "nascita": "1998-09-10",
    "alt": 190,
    "naz_sport": "ARG",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ARG",
+   "naz_diretta": "ARG",
+   "nazionalita": "ARG",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG; diretta.it: ARG",
+   "naz_v": 3
   },
   "A854661": {
    "nascita": "2007-05-21",
    "alt": 191,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A63766": {
    "nascita": "1996-09-10",
    "alt": 188,
    "naz_sport": "IRL",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "IRL",
+   "naz_diretta": "IRL",
+   "nazionalita": "IRL",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): IRL; scheda Lega: IRL; diretta.it: IRL",
+   "naz_v": 3
   },
   "A76157": {
    "ruolo_lega": "Centro",
    "nascita": "1992-07-25",
    "alt": 205,
    "naz": "ITA",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A823540": {
    "nascita": "2007-03-08",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A836694": {
    "nascita": "2007-09-12",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73776": {
    "nascita": "1998-07-04",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A44248": {
    "nascita": "1991-10-26",
    "alt": 208,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A842092": {
    "nascita": "2008-09-08",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A34392": {
    "nascita": "1991-10-31",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A788168": {
    "nascita": "2005-04-11",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845159": {
    "nascita": "2007-12-15",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A73620": {
    "nascita": "1995-04-12",
    "alt": 173,
    "naz_sport": "USA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A831461": {
    "nascita": "2008-01-01",
    "alt": 195,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A858467": {
    "nascita": "2009-01-01",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A855485": {
    "nascita": "2009-03-02",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A828398": {
    "nascita": "2007-07-19",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845058": {
    "nascita": "2008-05-24",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A758220": {
    "nascita": "2004-06-16",
    "alt": 202,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A66141": {
    "nascita": "1994-05-14",
    "alt": 192,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A32343": {
    "ruolo_lega": "Guardia/Ala",
    "nascita": "1988-12-09",
    "alt": 194,
    "naz": "ITA",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A849798": {
    "tries": 3,
-   "alt": 190
+   "alt": 190,
+   "naz_scheda": null,
+   "naz_diretta": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A827641": {
    "nascita": "2008-05-31",
    "alt": 198,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789626": {
    "nascita": "2006-08-08",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A110869": {
    "nascita": "1995-04-29",
    "alt": 205,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A862357": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A93470": {
    "ruolo_lega": "Ala",
    "nascita": "1999-06-21",
    "alt": 204,
    "naz": "SRB",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "SRB",
+   "naz_diretta": "SRB",
+   "nazionalita": "SRB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: SRB; diretta.it: SRB",
+   "naz_v": 3
   },
   "A800856": {
    "nascita": "2007-10-26",
    "naz": "MLI",
    "ruolo_fonte": "Centro (diretta.it)",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "MLI",
+   "naz_diretta": "MLI",
+   "nazionalita": "MLI",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "scheda Lega: MLI; diretta.it: MLI",
+   "naz_v": 3
   },
   "A773867": {
    "nascita": "1992-10-30",
    "alt": 207,
    "naz_sport": "ITA",
    "ruolo_lega": "Centro",
-   "ruolo": "C"
+   "ruolo": "C",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A855850": {
    "nascita": "2009-08-01",
    "alt": 204,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala/Centro",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A858928": {
    "nascita": "2009-07-13",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Play",
-   "ruolo": "PM"
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A789973": {
    "nascita": "2004-04-19",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A801195": {
    "nascita": "2007-11-26",
    "alt": 201,
    "naz_sport": "ALB",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ALB",
+   "naz_diretta": "ALB",
+   "nazionalita": "ALB",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB; diretta.it: ALB",
+   "naz_v": 3
   },
   "A69123": {
    "nascita": "1999-05-10",
    "alt": 203,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "ITA",
+   "naz_diretta": "SRB",
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: SRB → diretta.it (SRB) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no",
+   "naz_v": 3
   },
   "A855562": {
    "nascita": "2009-01-01",
    "alt": 196,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845962": {
    "nascita": "2008-08-24",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A845160": {
    "nascita": "2007-05-20",
    "alt": 184,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A101258": {
    "nascita": "1994-05-16",
    "alt": 184,
    "naz_sport": "USA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "USA",
+   "naz_diretta": "USA",
+   "nazionalita": "USA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
+   "naz_v": 3
   },
   "A830793": {
    "nascita": "2009-01-17",
    "alt": 190,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A860056": {
    "nascita": "2009-02-07",
    "alt": 194,
    "naz_sport": "ITA",
    "ruolo_lega": "Guardia/Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A860057": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A860884": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": null,
+   "nazionalita": null,
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "nessuna fonte",
+   "naz_v": 3
   },
   "A67960": {
    "nascita": "2000-09-18",
    "alt": 195,
    "naz_sport": "EST/ITA",
    "ruolo_lega": "Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "EST/ITA",
+   "naz_diretta": "EST",
+   "nazionalita": "EST",
+   "ita_camp": null,
+   "naz_verifica": true,
+   "naz_note": "rosa Lega (Naz. Sport): EST/ITA; scheda Lega: EST/ITA; diretta.it: EST → la Lega indica EST/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_v": 3
   },
   "A852995": {
    "nascita": "2009-01-10",
    "alt": 200,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A870418": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A870419": {
-   "tries": 3
+   "tries": 3,
+   "naz_scheda": null,
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A407644": {
    "nascita": "1995-01-11",
    "alt": 208,
    "naz_sport": "USA/BEL",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "USA/BEL",
+   "naz_diretta": "BEL",
+   "nazionalita": "BEL",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): USA/BEL; scheda Lega: USA/BEL; diretta.it: BEL",
+   "naz_v": 3
   },
   "A840772": {
    "tries": 3,
    "naz": "ITA",
-   "naz_src": "diretta.it"
+   "naz_src": "diretta.it",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": null,
+   "naz_verifica": false,
+   "naz_note": "diretta.it: ITA",
+   "naz_v": 3
   },
   "A769951": {
    "nascita": "1999-06-10",
    "alt": 203,
    "naz_sport": "BRA",
    "ruolo_lega": "Ala",
-   "ruolo": "AG"
+   "ruolo": "AG",
+   "naz_scheda": "BRA",
+   "naz_diretta": "BRA",
+   "nazionalita": "BRA",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): BRA; scheda Lega: BRA; diretta.it: BRA",
+   "naz_v": 3
   },
   "A844676": {
    "nascita": "2008-11-15",
    "alt": 188,
    "naz_sport": "ITA",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A860491": {
    "nascita": "2008-04-03",
    "alt": 185,
    "naz_sport": "ITA",
    "ruolo_lega": "Ala",
-   "ruolo": "AP"
+   "ruolo": "AP",
+   "naz_scheda": "ITA",
+   "naz_diretta": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: ITA",
+   "naz_v": 3
   },
   "A100634": {
    "nascita": "1994-01-27",
    "alt": 188,
    "naz_sport": "CAN",
    "ruolo_lega": "Play/Guardia",
-   "ruolo": "G"
+   "ruolo": "G",
+   "naz_scheda": "CAN",
+   "naz_diretta": "CAN",
+   "nazionalita": "CAN",
+   "ita_camp": 0,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CAN; scheda Lega: CAN; diretta.it: CAN",
+   "naz_v": 3
   }
  },
  "pm_available": true
