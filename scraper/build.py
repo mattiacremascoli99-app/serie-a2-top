@@ -266,6 +266,7 @@ def site_data(arch, key):
         "standings": {grp: [dict(r, t=tix.get(r["team"])) for r in rows_]
                       for grp, rows_ in arch.get("standings", {}).items()},
         "standings_round": arch.get("standings_round", {}),
+        "codes": {(g.get("group") or "_"): g["code"] for g in arch["games"].values() if g.get("code")},
     }
 
 

@@ -803,7 +803,7 @@ function viewCome() {
   app.innerHTML = `<div class="card doc">
     <h2>Come si calcola</h2>
     <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.${others.length ? ` Le regole sono le stesse per ${others.map(([, v]) => esc(v.name)).join(" e ")}.` : ""}</p>
-    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
+    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["live","Live"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
   </div>
 
   <div class="card doc" id="come-voto">
@@ -916,7 +916,7 @@ function viewCome() {
       <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
-${comeRating()}${comeAdvisor()}${comeCampionato()}
+${comeRating()}${comeAdvisor()}${comeCampionato()}${comeLive()}
   <div class="card doc" id="come-ruoli">
     <h2>Ruoli e sigle</h2>
     <div class="roles"><b>PM</b><span>Playmaker</span><b>G</b><span>Guardia</span><b>AP</b><span>Ala piccola</span><b>AG</b><span>Ala grande</span><b>C</b><span>Centro</span></div>
@@ -1236,8 +1236,106 @@ function comeCampionato() {
     </ul></div>`;
 }
 
+/* ---------- LIVE (quasi live: punteggi dal calendario ufficiale della Lega) ---------- */
+const LIVE_URL = (code, r) => `https://lnpstat.domino.it/getstatisticsfiles?task=schedule&year=x2627&league=${code}&round=${r}`;
+const LIVE_EVERY = 30;           // secondi tra una lettura e l'altra (solo con la scheda aperta)
+let liveTimer = null, liveTick = null, liveAt = null, liveData = null, liveErr = null, liveOpen = null;
+const todayKey = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, "0")}-${String(n.getDate()).padStart(2, "0")}`; };
+function liveStop() { clearTimeout(liveTimer); clearInterval(liveTick); liveTimer = liveTick = null; }
+function liveTargets() {
+  // giornate con partite oggi (o in corso), per ogni girone
+  const t = todayKey(), set = new Map();
+  for (const u of upcomingRows()) if (dkey(u.date) === t || u.status === "live") set.set((u.group || "_") + "|" + u.round, {grp:u.group || "_", round:u.round});
+  for (const g of G) if (dkey(g.date) === t) set.set((g.group || "_") + "|" + g.round, {grp:g.group || "_", round:g.round});
+  return [...set.values()].filter(x => D.codes && D.codes[x.grp]);
+}
+async function liveFetch() {
+  const tg = liveTargets();
+  if (!tg.length) { liveData = []; liveAt = Date.now(); return; }
+  const t = todayKey(), out = [];
+  for (const x of tg) {
+    const r = await fetch(LIVE_URL(D.codes[x.grp], x.round), {cache:"no-store"});
+    if (!r.ok) throw new Error("HTTP " + r.status);
+    const js = await r.json();
+    if (!Array.isArray(js)) continue;
+    for (const g of js) if (dkey(g.date) === t || g.game_status === "live") out.push(Object.assign(g, {grp:x.grp}));
+  }
+  liveData = out; liveAt = Date.now(); liveErr = null;
+}
+function teamIdx(name) { const i = T.findIndex(t => t.full === name); return i < 0 ? null : i; }
+function liveState(g) {
+  const s = (g.game_status || "").toLowerCase();
+  if (s === "live" || s === "inprogress" || s === "in_progress") return "live";
+  if (s === "finished" || s === "final" || s === "ended") return "fin";
+  return "sched";
+}
+function viewLive() {
+  liveStop();
+  app.innerHTML = `<div class="card"><h2>Live</h2><p class="note">Carico le partite di oggi…</p></div>`;
+  const run = async () => {
+    if (view !== "live") return liveStop();
+    try { await liveFetch(); } catch (e) { liveErr = e.message || String(e); }
+    if (view !== "live") return liveStop();
+    drawLive();
+    const anyLive = (liveData || []).some(g => liveState(g) === "live");
+    // con partite in corso ogni 30", altrimenti ogni 5' (per accorgersi dell'inizio)
+    if (!document.hidden) liveTimer = setTimeout(run, (anyLive ? LIVE_EVERY : 300) * 1000);
+  };
+  run();
+  liveTick = setInterval(() => { const el = $("#live-age"); if (el && liveAt) el.textContent = ago(liveAt); }, 1000);
+  document.onvisibilitychange = () => { if (view === "live" && !document.hidden) { clearTimeout(liveTimer); run(); } else if (document.hidden) clearTimeout(liveTimer); };
+}
+const ago = t => { const s = Math.round((Date.now() - t) / 1000); return s < 5 ? "adesso" : s < 60 ? s + " secondi fa" : Math.round(s / 60) + " min fa"; };
+function liveCard(g) {
+  const st = liveState(g), hi = teamIdx(g.teamname_home), ai = teamIdx(g.teamname_away);
+  const nm = (i, n) => i != null ? esc(T[i].short) : esc(n);
+  const sh = +g.score_home || 0, sa = +g.score_away || 0, open = liveOpen === g.gameid;
+  const arch = G.findIndex(x => x.id === g.gameid);
+  return `<div class="gm live-${st}${open ? " open" : ""}" data-gid="${esc(g.gameid)}" role="button" tabindex="0">
+    <div class="gm-d">${st === "live" ? `<b class="livebadge">● in corso</b>` : st === "fin" ? "finita" : "ore " + esc(g.time || "")}${D.groups.length && g.grp !== "_" ? " · girone " + esc(g.grp) : ""} · ${esc(g.arena || "")}</div>
+    <div class="gm-t ${st !== "sched" && sh > sa ? "win" : ""}"><span>${nm(hi, g.teamname_home)}</span>${st !== "sched" ? `<b>${sh}</b>` : ""}</div>
+    <div class="gm-t ${st !== "sched" && sa > sh ? "win" : ""}"><span>${nm(ai, g.teamname_away)}</span>${st !== "sched" ? `<b>${sa}</b>` : ""}</div>
+    ${open ? liveDetail(g, hi, ai, st, arch) : ""}
+  </div>`;
+}
+function liveDetail(g, hi, ai, st, arch) {
+  const watch = i => { if (i == null) return ""; const top = RT.list.filter(r => r.team === i).sort((a, b) => b.rating - a.rating).slice(0, 3);
+    return `<div class="note"><b>${esc(T[i].short)}</b>: ${top.map(r => `${esc(r.name)} (${r.tier.short} ${r.rating}, ${fmt(r.voto)} di voto medio)`).join(", ")}</div>`; };
+  return `<div class="ldet">
+    ${st === "fin" ? (arch >= 0 ? `<a class="btn sm" href="${gameHref(arch)}">Tabellino completo</a>` : `<p class="note">Il tabellino ufficiale arriva dopo la partita: lo trovi qui dopo il prossimo aggiornamento del sito (stasera o domattina).</p>`) : ""}
+    ${st === "live" ? `<p class="note">Quarto, tempo, statistiche dei giocatori e play-by-play in diretta non sono pubblicati gratuitamente dalla Lega: qui c'è solo il punteggio. <a href="${H("come-live")}">Perché</a></p>` : ""}
+    <h3 style="margin:8px 0 2px">Da tenere d'occhio (rating stagionale)</h3>${watch(hi)}${watch(ai)}
+    ${g.stream_url ? `<p class="note"><a href="${esc(g.stream_url)}" target="_blank" rel="noopener">Diretta video (sito ufficiale, può essere a pagamento)</a></p>` : ""}
+  </div>`;
+}
+function drawLive() {
+  const list = (liveData || []).slice().sort((a, b) => { const o = {live:0, sched:1, fin:2}; return o[liveState(a)] - o[liveState(b)] || (a.time || "").localeCompare(b.time || ""); });
+  const nLive = list.filter(g => liveState(g) === "live").length;
+  let next = "";
+  if (!list.length) {
+    const up = upcomingRows().filter(u => dkey(u.date) >= todayKey()).sort((a, b) => (dkey(a.date) + (a.time || "")).localeCompare(dkey(b.date) + (b.time || ""))).slice(0, 10);
+    next = `<h3>Prossime partite</h3><div class="games">${up.map(futureCard).join("") || `<p class="note">Nessuna partita in calendario.</p>`}</div>`;
+  }
+  app.innerHTML = `<div class="card"><div class="row between"><h2>Live${nLive ? ` · ${nLive} in corso` : ""}</h2>
+      <span class="note">aggiornato <b id="live-age">${liveAt ? ago(liveAt) : "–"}</b></span></div>
+    <p class="note">Punteggi dal calendario ufficiale della Lega, riletti ogni ${LIVE_EVERY} secondi mentre questa scheda è aperta (ogni 5 minuti se nessuna partita è in corso). <a href="${H("come-live")}">Cosa c'è e cosa no</a></p>
+    ${liveErr ? `<p class="note n">Non riesco a leggere i punteggi (${esc(liveErr)}): riprovo tra poco.</p>` : ""}
+    ${list.length ? `<p class="note">Partite di oggi: tocca una partita per i dettagli.</p><div class="games">${list.map(liveCard).join("")}</div>` : `<p class="note">Oggi non ci sono partite${D.groups.length ? " in questo campionato" : ""}.</p>${next}`}
+    <div class="row" style="margin-top:8px"><button class="btn sm" id="live-now">Aggiorna ora</button></div>
+  </div>`;
+  $$(".gm[data-gid]").forEach(el => el.onclick = e => { if (e.target.closest("a")) return; liveOpen = liveOpen === el.dataset.gid ? null : el.dataset.gid; drawLive(); });
+  $("#live-now").onclick = () => viewLive();
+}
+function comeLive() {
+  return `<div class="card doc" id="come-live">
+    <h2>Live</h2>
+    <p>La scheda Live mostra le partite di oggi (in corso, da giocare, finite) con il <b>punteggio aggiornato</b>, letto dal calendario ufficiale della Lega direttamente dal tuo telefono ogni 30 secondi, solo mentre la scheda è aperta e solo se c'è una partita in corso.</p>
+    <p><b>Cosa non c'è, e perché.</b> Durante la partita la Lega pubblica solo il punteggio: il tabellino con le statistiche dei giocatori compare sul suo sito a partita finita. LNP Pass è il servizio video a pagamento e non offre statistiche leggibili da altri siti. Non c'è un feed pubblico di statistiche live (tipo FIBA LiveStats) per Serie A2 e Serie B, e leggere di continuo diretta.it non è permesso dalle sue condizioni d'uso. Per questo quarto, tempo, box score live, chi è in campo, play-by-play e voto live non ci sono.</p>
+    <p>A partita finita, il tabellino completo con voti e migliore in campo arriva nel sito con l'aggiornamento successivo (sabato, domenica e mercoledì sera e lunedì mattina).</p></div>`;
+}
+
 /* ---------- navigazione ---------- */
-const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["adv","Costruisci","costruisci"],["camp","Campionato","campionato"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
+const TABS = [["s","Stagione","stagione"],["g","Giornata","giornata"],["top","Top player","top"],["adv","Costruisci","costruisci"],["camp","Campionato","campionato"],["live","Live","live"],["t","Squadre","squadre"],["x","Confronta","confronta"],["c","Come si calcola","come"]];
 function drawTabs() {
   $("#tabs").innerHTML = TABS.map(([v, l]) => `<button role="tab" data-v="${v}" aria-selected="${view === v}">${l}</button>`).join("");
   $$("#tabs button").forEach(b => b.onclick = () => {
@@ -1250,7 +1348,7 @@ function render() {
   if (!D) return;
   const tv = {m:"camp", sq:"camp"}[view] || view;
   $$("#tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.v === tv));
-  const fn = {s:viewSeason, g:viewRound, top:viewTop, adv:() => viewAdvisor(viewArg), camp:viewCamp, m:() => viewGame(viewArg), sq:() => viewTeamPage(viewArg), t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
+  const fn = {s:viewSeason, g:viewRound, top:viewTop, adv:() => viewAdvisor(viewArg), camp:viewCamp, live:viewLive, m:() => viewGame(viewArg), sq:() => viewTeamPage(viewArg), t:viewTeams, x:() => viewCompare(viewArg), c:viewCome, p:() => viewPlayer(viewArg)}[view];
   fn();
 }
 function parseHash() {
@@ -1267,6 +1365,7 @@ async function route(force) {
   if (h.startsWith("come")) { v = "c"; anchor = h === "come" ? null : h; }
   else if (h.startsWith("giornata")) { v = "g"; const n = +h.split("-")[1]; if (n) gRound = n; }
   else if (h === "squadre") v = "t";
+  else if (h === "live") v = "live";
   else if (h === "campionato") { v = "camp"; campSub = "cl"; arg = "cl"; }
   else if (h.startsWith("calendario")) { v = "camp"; campSub = "ri"; const n = +h.split("-")[1]; if (n) campRound = n; arg = "ri" + (n || ""); }
   else if (h.startsWith("partita-")) { v = "m"; arg = h.slice(8); }
@@ -1276,8 +1375,9 @@ async function route(force) {
   else if (h.startsWith("confronta")) { v = "x"; arg = h.slice(10); }
   else if (h.startsWith("giocatore-")) { v = "p"; arg = h.slice(10).split("-")[0]; }
   const same = v === view && arg === viewArg && !force && app.firstElementChild && !app.firstElementChild.classList.contains("loading");
+  if (v !== "live") liveStop();
   view = v; viewArg = arg;
-  if (!same || ["p", "x", "adv", "m", "sq", "camp"].includes(v)) { render(); if (!anchor) scrollTo(0, 0); }
+  if (!same || ["p", "x", "adv", "m", "sq", "camp", "live"].includes(v)) { render(); if (!anchor) scrollTo(0, 0); }
   if (anchor) { const el = document.getElementById(anchor); if (el) el.scrollIntoView({block:"start"}); }
 }
 addEventListener("hashchange", () => route());

@@ -376,3 +376,7 @@ table.stand tr.z-po td.pos{box-shadow:inset 5px 0 0 #2e8b57}
 table.stand tr.z-pi td.pos{box-shadow:inset 5px 0 0 #5b8def}
 table.stand tr.z-pout td.pos{box-shadow:inset 5px 0 0 #e08a2c}
 table.stand tr.z-retro td.pos{box-shadow:inset 5px 0 0 #c4373a}
+.gm.live-live{border-color:#c4373a}
+.gm[data-gid]{cursor:pointer}
+.ldet{margin-top:8px;border-top:1px solid var(--line2);padding-top:6px}
+.note.n{color:#c4373a}
