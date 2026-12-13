@@ -71,10 +71,10 @@ function compute(data) {
     r.reb = r.oreb + r.dreb; r.fga = r.t2a + r.t3a; r.fgm = r.t2m + r.t3m;
     let a = acc.get(r.p);
     if (!a) { a = {p: r.p, gp: 0, min: 0, pts: 0, reb: 0, oreb: 0, dreb: 0, ast: 0, stl: 0, blk: 0, tov: 0, pm: 0, val: 0,
-                   fga: 0, fta: 0, t3m: 0, t3a: 0, voto: 0, sporco: 0, seq: [], g: []}; acc.set(r.p, a); }
+                   fga: 0, fta: 0, ftm: 0, t2m: 0, t2a: 0, t3m: 0, t3a: 0, voto: 0, sporco: 0, seq: [], g: []}; acc.set(r.p, a); }
     const v = votoDef(r);
     a.gp++; a.voto += v; a.sporco += sporcoOf(r); a.seq.push([r.g, v]);
-    for (const k of ["min", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "tov", "pm", "val", "fga", "fta", "t3m", "t3a"]) a[k] += r[k];
+    for (const k of ["min", "pts", "reb", "oreb", "dreb", "ast", "stl", "blk", "tov", "pm", "val", "fga", "fta", "ftm", "t2m", "t2a", "t3m", "t3a"]) a[k] += r[k];
   }
   const L = [...acc.values()].map(a => {
     const n = a.gp, pl = P[a.p];
@@ -88,7 +88,10 @@ function compute(data) {
       blk: a.blk / n, tov: a.tov / n, pm: a.pm / n, t3m: a.t3m, t3a: a.t3a, t3pg: a.t3a / n,
       tsa: a.fga + 0.44 * a.fta, ts: (a.fga + 0.44 * a.fta) > 0 ? a.pts / (2 * (a.fga + 0.44 * a.fta)) * 100 : null,
       forma: last.reduce((s, x) => s + x, 0) / last.length, nForma: last.length,
-      totAst: a.ast, totTov: a.tov, lastG: a.seq.length ? a.seq[a.seq.length - 1][0] : null,
+      totAst: a.ast, totTov: a.tov, tot: {min: a.min, pts: a.pts, reb: a.reb, oreb: a.oreb, ast: a.ast, stl: a.stl, blk: a.blk, tov: a.tov,
+        fga: a.fga, fta: a.fta, ftm: a.ftm, t2m: a.t2m, t2a: a.t2a, t3m: a.t3m, t3a: a.t3a, sporco: a.sporco, voto: a.voto, pm: a.pm},
+      vsd: (() => { const v = a.seq.map(x => x[1]), m = a.voto / n; return n > 1 ? Math.sqrt(v.reduce((s, x) => s + (x - m) ** 2, 0) / (n - 1)) : null; })(),
+      lastG: a.seq.length ? a.seq[a.seq.length - 1][0] : null,
     };
   });
   if (!L.length) return {list: [], byKey: new Map(), ref: {}};

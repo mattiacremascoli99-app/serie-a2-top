@@ -380,3 +380,5 @@ table.stand tr.z-retro td.pos{box-shadow:inset 5px 0 0 #c4373a}
 .gm[data-gid]{cursor:pointer}
 .ldet{margin-top:8px;border-top:1px solid var(--line2);padding-top:6px}
 .note.n{color:#c4373a}
+.scout .arch{display:inline-block;background:var(--accent);color:#fff;font-weight:700;font-size:13px;padding:4px 10px;border-radius:999px;margin-bottom:6px}
+.scout-t{font-size:16px;line-height:1.55;margin:6px 0 8px}

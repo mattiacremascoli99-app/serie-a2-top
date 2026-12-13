@@ -557,6 +557,7 @@ function viewPlayer(key) {
       ${stat("+/−", sgn(me.pm))}${stat("Tiri da 2 (tot.)", `${me.sums.fgm - me.sums.t3m}/${me.sums.fga - me.sums.t3a}`)}${stat("Tiri da 3 (tot.)", `${me.sums.t3m}/${me.sums.t3a}`)}${stat("Tiri liberi (tot.)", `${me.sums.ftm}/${me.sums.fta}`)}${stat("Età", age(pl.birth) != null ? age(pl.birth) : "–")}
     </div>` : `<p class="note">Nessuna partita con almeno 5 minuti.</p>`}
   </div>
+  ${scoutBlock(p)}
   <div class="card"><h2>Voto partita per partita</h2>
     <div class="legend"><span><i style="background:var(--accent)"></i>Voto</span><span><i class="dash"></i>Media stagionale</span></div>
     ${lineChart([{name:pl.name, cls:"s1", avg:me ? me.voto : null, pts:games.map(r => ({x:r.round, y:r.voto, lab:r.opp}))}], {width:cw})}</div>
@@ -582,6 +583,17 @@ function profBars(r, opts = {}) {
     return `<div class="pf"><span class="pl2">${esc(pf.label)}</span><span class="bar2"><i style="width:${Math.max(2, v)}%"></i></span>
       <span class="pv" title="percentile nel campionato${vr != null ? " / nel ruolo" : ""}">${v}${vr != null && !opts.short ? `<small> · ruolo ${vr}</small>` : ""}</span></div>`;
   }).join("")}</div>`;
+}
+function scoutOf(p) {
+  if (!RT.scoutAll) RT.scoutAll = LNPSCOUT.describeAll(RT.list, LNPSCOUT.prepare(RT.list, {pm:D.pm_available, league:LKEY}));
+  const r = rt(p); return r ? RT.scoutAll.get(r.key) : null;
+}
+function scoutBlock(p) {
+  const s = scoutOf(p); if (!s) return "";
+  return `<div class="card scout"><div class="note">Archetipo</div><div class="arch">${esc(s.arch)}</div><h2>Commento tecnico ${info("scout")}</h2>
+    <div class="note">${esc(P[p].name)} · ${esc(T[P[p].team].short)} · ${esc(P[p].role ? ROLES[P[p].role] : "ruolo non noto")}</div>
+    <p class="scout-t">${esc(s.text)}</p>
+    <p class="note">Scritto in automatico a partire dai numeri, confrontati con i giocatori dello stesso ruolo in ${esc(D.name)}: descrive lo stile, non sostituisce la visione delle partite.</p></div>`;
 }
 function ratingBlock(p) {
   const r = rt(p); if (!r) return "";
@@ -803,7 +815,7 @@ function viewCome() {
   app.innerHTML = `<div class="card doc">
     <h2>Come si calcola</h2>
     <p>Qui trovi come nascono i numeri del sito, spiegati semplici e con esempi veri presi dalle partite di ${esc(L)}.${others.length ? ` Le regole sono le stesse per ${others.map(([, v]) => esc(v.name)).join(" e ")}.` : ""}</p>
-    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["live","Live"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
+    <div class="toc">${[["voto","Voto"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","TS%"],["grafico","Grafico"],["medie","Medie, per 30', forma"],["val","Valutazione Lega"],["rating","Rating e fasce"],["profili","Profili di gioco"],["scout","Commento tecnico"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["live","Live"],["ruoli","Ruoli"],["filtri","Italiani e Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
   </div>
 
   <div class="card doc" id="come-voto">
@@ -916,7 +928,7 @@ function viewCome() {
       <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
-${comeRating()}${comeAdvisor()}${comeCampionato()}${comeLive()}
+${comeRating()}${comeScout()}${comeAdvisor()}${comeCampionato()}${comeLive()}
   <div class="card doc" id="come-ruoli">
     <h2>Ruoli e sigle</h2>
     <div class="roles"><b>PM</b><span>Playmaker</span><b>G</b><span>Guardia</span><b>AP</b><span>Ala piccola</span><b>AG</b><span>Ala grande</span><b>C</b><span>Centro</span></div>
@@ -991,6 +1003,19 @@ function comeRating() {
   </div>`;
 }
 
+function comeScout() {
+  const names = [...new Set(LNPSCOUT.ARCH.map(a => a.name))];
+  return `<div class="card doc" id="come-scout">
+    <h2>Commento tecnico e archetipi</h2>
+    <p>Il commento nella scheda giocatore descrive <b>che tipo di giocatore è</b>, a parole. Si costruisce dai numeri, ma ogni numero è prima trasformato in un confronto con i giocatori dello <b>stesso ruolo nello stesso campionato</b> (con almeno 3 partite e 10 minuti di media), usando valori per 30 minuti o rapporti, così chi gioca poco non è penalizzato.</p>
+    <ul>
+      <li><b>Cosa si guarda</b>: quota di tiri da tre sul totale e percentuale, liberi tentati rispetto ai tiri (chi attacca il ferro), percentuale da due, assist e rapporto assist/perse, punti e volume di tiri, rimbalzi (soprattutto offensivi), stoppate, recuperi, lavoro sporco, +/− (solo Serie A2), minuti, regolarità del voto e forma recente.</li>
+      <li><b>Archetipo</b>: ogni archetipo ha una condizione (per esempio "tanti tiri da tre e buona percentuale" per il tiratore) e vince quello che il giocatore soddisfa di più, tra quelli adatti al suo ruolo. Se nessuno è netto, le soglie si allentano un po'; altrimenti resta "giocatore di rotazione".</li>
+      <li><b>Il testo</b>: una frase sull'archetipo, i tratti più marcati, cosa gli manca, la continuità o il momento, e dove rende meglio. Le frasi sono scritte a mano in più versioni: due giocatori simili non hanno mai lo stesso testo.</li>
+      <li><b>Limiti</b>: i numeri non dicono nulla su difesa sull'uomo, atletismo, carattere o meccanica di tiro, e il commento non ne parla. Con meno di 5 partite o 100 minuti chiude con "profilo da confermare"; in Serie B ricorda che va verificato contro avversari di livello superiore.</li>
+    </ul>
+    <p class="note">Archetipi (${names.length}): ${names.map(esc).join(", ")}.</p></div>`;
+}
 function comeAdvisor() {
   return `<div class="card doc" id="come-advisor">
     <h2>Costruisci squadra (advisor)</h2>
