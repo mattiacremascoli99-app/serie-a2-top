@@ -6,7 +6,7 @@ const ROLE_KEYS = ["PM", "G", "AP", "AG", "C"];
 const SLOTS = {PM: 2, G: 2, AP: 2, AG: 2, C: 2};   // 10 posti, 2 per ruolo
 const MAX_ROSTER = 10;
 const B_DISCOUNT = 0.85;   // profili di un giocatore di B valutati per la A2: -15% (avversari più deboli)
-const DEF_CONS = {maxStr: 3, minU21: 1, minMin: 10, minGp: 5, maxTop: ""};
+const DEF_CONS = {maxStr: 2, minU21: 1, minMin: 10, minGp: 5, maxTop: "", v: 2};
 const LS = "a2-adv", LS_SAVED = "a2-adv-saved";
 
 let X = null;          // helper passati da app.js
@@ -18,6 +18,7 @@ function load() {
   try { S = JSON.parse(localStorage.getItem(LS)); } catch (e) { S = null; }
   if (!S || !S.cons) S = {target: "a2", roster: [], cons: Object.assign({}, DEF_CONS), filt: {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""}, name: ""};
   S.cons = Object.assign({}, DEF_CONS, S.cons);
+  if (!S.cons.v) { S.cons.maxStr = DEF_CONS.maxStr; S.cons.v = 2; }   // regolamento: 2 stranieri (prima il valore di partenza era 3)
 }
 const save = () => localStorage.setItem(LS, JSON.stringify(S));
 const savedAll = () => { try { return JSON.parse(localStorage.getItem(LS_SAVED)) || {}; } catch (e) { return {}; } };
@@ -96,10 +97,10 @@ function checkCons(players, cons) {
   const nStr = players.filter(isStr).length, nUnk = players.filter(p => p.ita == null).length;
   const nU = players.filter(p => p.u21).length, nTop = players.filter(p => p.tier.key === "top").length;
   if (players.length > MAX_ROSTER) w.push(`Roster di ${players.length}: il massimo è ${MAX_ROSTER}.`);
-  if (nStr > cons.maxStr) w.push(`Troppi stranieri: ${nStr} su un massimo di ${cons.maxStr} (conta la nazionalità: chi è formato in Italia può contare come italiano).`); else ok.push(`Stranieri: ${nStr} su ${cons.maxStr}.`);
+  if (nStr > cons.maxStr) w.push(`Troppi stranieri: ${nStr} su un massimo di ${cons.maxStr}. Il regolamento ne permette 2: chi è formato in Italia o ha il passaporto italiano conta come italiano.`); else ok.push(`Stranieri: ${nStr} su ${cons.maxStr}.`);
   if (nUnk) w.push(`${nUnk} ${nUnk == 1 ? "giocatore ha" : "giocatori hanno"} nazionalità da verificare: controlla se contano come stranieri.`);
   if (nU < cons.minU21) w.push(`Under 21: ${nU}, ne servono almeno ${cons.minU21}.`); else ok.push(`Under 21: ${nU} (minimo ${cons.minU21}).`);
-  if (cons.maxTop !== "" && nTop > +cons.maxTop) w.push(`Top player: ${nTop}, il limite impostato è ${cons.maxTop}.`);
+  if (cons.maxTop !== "" && nTop > +cons.maxTop) w.push(`Fuoriclasse: ${nTop}, il limite impostato è ${cons.maxTop}.`);
   for (const r of ROLE_KEYS) {
     const n = players.filter(p => p.role === r).length;
     if (!n) w.push(`Nessun ${X.ROLES[r].toLowerCase()} (${r}).`);
@@ -270,22 +271,22 @@ function draw(app) {
 
   app.innerHTML = `
   <div class="card warn">I suggerimenti si basano <b>solo sulle statistiche</b>: niente stipendi, contratti né disponibilità dei giocatori.</div>
-  <div class="card"><h2>Costruisci squadra</h2>
+  <div class="card"><h2>Costruisci squadra</h2><p class="lead">Fai il direttore sportivo: scegli 10 giocatori di A2 e B e guarda punti di forza e lacune della tua squadra.</p>
     <div class="advgrid">
       <label class="ctl">Campionato <select id="a-target">${Object.entries(LG).map(([k, L]) => `<option value="${k}"${k === target ? " selected" : ""}>${X.esc(L.short)}</option>`).join("")}</select></label>
       <label class="ctl grow">Parti da <select id="a-start"><option value="">— scegli una squadra —</option><option value="zero">Da zero (roster vuoto)</option>${teamOpts}</select></label>
     </div>
     <label class="ctl grow" style="margin-top:8px"><input id="a-search" type="search" placeholder="Cerca un giocatore di A2 o B da aggiungere" autocomplete="off"></label>
     <div id="a-res" class="ares"></div>
-    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " top player" : ""})</summary>
+    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
       <div class="advgrid" style="margin-top:8px">
         <label class="ctl">Max stranieri <input type="number" min="0" max="10" data-c="maxStr" value="${cons.maxStr}"></label>
         <label class="ctl">Min Under 21 <input type="number" min="0" max="10" data-c="minU21" value="${cons.minU21}"></label>
         <label class="ctl">Minuti min. di media <input type="number" min="0" max="40" data-c="minMin" value="${cons.minMin}"></label>
         <label class="ctl">Partite min. <input type="number" min="1" max="40" data-c="minGp" value="${cons.minGp}"></label>
-        <label class="ctl">Max top player <input type="number" min="0" max="10" data-c="maxTop" value="${cons.maxTop}" placeholder="nessuno"></label>
+        <label class="ctl">Max fuoriclasse <input type="number" min="0" max="10" data-c="maxTop" value="${cons.maxTop}" placeholder="nessuno"></label>
       </div>
-      <p class="note">Il regolamento LNP 2026/27 sul numero di stranieri e sugli Under non è pubblicato online: i valori di partenza (3 stranieri, 1 Under 21) sono modificabili. "Straniero" qui vuol dire nazionalità non italiana: chi è nato all'estero ma è formato in Italia per il regolamento può contare come italiano. <a href="#${X.LKEY}/come-advisor">Dettagli</a></p>
+      <p class="note">Valori di partenza: <b>2 stranieri</b> (la regola LNP), almeno 1 Under 21, 10 minuti e 5 partite. Puoi cambiarli. È straniero chi non è formato in Italia e non ha il passaporto italiano: i nati all'estero cresciuti nei vivai italiani contano come italiani. <a href="#${X.LKEY}/come-filtri">Come lo stabiliamo</a></p>
     </details>
   </div>
 
@@ -297,7 +298,7 @@ function draw(app) {
     ${noRole.length ? `<div class="slot"><div class="slot-h"><b>?</b> Ruolo non noto</div>${noRole.map(p => pRow(p, target)).join("")}</div>` : ""}
   </div>
 
-  <div class="card"><h2>Analisi</h2>
+  <div class="card"><h2>Analisi</h2><p class="lead">Come è fatta la tua squadra rispetto alle altre del campionato.</p>
     <div class="cons">${C.w.map(t => `<div class="cw">⚠️ ${X.esc(t)}</div>`).join("")}${C.ok.map(t => `<div class="co">✓ ${X.esc(t)}</div>`).join("")}</div>
     <h3>Profilo della squadra</h3>
     <div class="legend"><span><i class="sw s1"></i>La tua squadra</span><span><i class="sw s2"></i>Prime 4 di ${X.esc(LG[target].short)}</span><span><i class="sw s0"></i>Media del campionato</span></div>
@@ -312,7 +313,7 @@ function draw(app) {
       ${!A.strengths.length && !A.gaps.length ? `<li>Nessun profilo molto sopra o sotto la media.</li>` : ""}</ul>
   </div>
 
-  <div class="card"><h2>Suggerimenti</h2>
+  <div class="card"><h2>Suggerimenti</h2><p class="lead">I giocatori che coprirebbero meglio i punti deboli, rispettando i vincoli.</p>
     <div class="filters">
       <label class="chk"><input type="checkbox" data-f2="u21"${S.filt.u21 ? " checked" : ""}> Solo Under 21</label>
       <label class="chk"><input type="checkbox" data-f2="ita"${S.filt.ita ? " checked" : ""}> Solo italiani</label>
@@ -325,7 +326,7 @@ function draw(app) {
         return `<h3>${A.gaps.some(g => g.k === k) ? "Lacuna" : "Da migliorare"}: ${X.esc(pf.label)}</h3>${list.length ? list.map(x => pRow(x.p, target, {add: true, why: why(x.p, k, players, target)})).join("") : `<p class="note">Nessun giocatore rispetta vincoli e filtri.</p>`}`; }).join("")}
   </div>
 
-  <div class="card"><h2>Salva e condividi</h2>
+  <div class="card"><h2>Salva e condividi</h2><p class="lead">Tieni la squadra nel telefono o mandala a un amico.</p>
     <div class="advgrid"><label class="ctl grow"><input id="a-name" placeholder="Nome della squadra" value="${X.esc(S.name)}"></label>
       <button class="btn" id="a-save">Salva nel telefono</button></div>
     <div class="row" style="margin-top:8px"><button class="btn" id="a-link">Copia link</button><button class="btn" id="a-img">Immagine "La mia squadra"</button></div>
@@ -348,7 +349,7 @@ function savedTable(saved) {
     ${rows.map(r => `<tr><td class="c0"><b>${X.esc(r.n)}</b></td><td>${X.esc(LG[r.tgt].short)}</td><td>${r.pl.length}</td><td class="v">${Math.round(r.avgR)}</td><td>${r.pl.filter(p => p.tier.key === "top").length}</td>
       ${profs.map(pf => `<td>${Math.round(r.tp[pf.k] || 0)}</td>`).join("")}
       <td><button class="btn sm" data-open="${X.esc(r.n)}">Apri</button> <button class="btn sm ghost" data-rm="${X.esc(r.n)}" aria-label="Elimina ${X.esc(r.n)}">✕</button></td></tr>`).join("")}
-  </tbody></table></div><p class="note">Confronto tra le squadre salvate: rating medio, numero di top player e punteggio di ogni profilo.</p>`;
+  </tbody></table></div><p class="note">Confronto tra le squadre salvate: rating medio, numero di fuoriclasse e punteggio di ogni profilo.</p>`;
 }
 
 function bind(app) {
@@ -421,7 +422,7 @@ async function teamImage() {
   const c = document.createElement("canvas"); c.width = c.height = 1080; const x = c.getContext("2d");
   const g = x.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, "#0f2f57"); g.addColorStop(1, "#1a5fae"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
   const font = (w, s) => `${w} ${s}px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
-  const TC = {top: "#f2c94c", alto: "#6fb0ff", tit: "#6fd08a", rot: "#c9ced6", pan: "#9a9a9a"};
+  const TC = {top: "#f2c94c", alto: "#c9a7ff", tit: "#6fd08a", rot: "#6fb0ff", pan: "#9a9a9a"};
   x.fillStyle = "#fff"; x.font = font(800, 64); x.fillText(clip(x, S.name || "La mia squadra", 940), 60, 110);
   x.font = font(500, 30); x.fillStyle = "rgba(255,255,255,.8)"; x.fillText(`Costruita per la ${LG[target].name} 2026/27 · rating medio ${Math.round(pl.reduce((s, p) => s + p.rating, 0) / pl.length)}`, 62, 160);
   // campo con il quintetto
@@ -460,7 +461,7 @@ async function teamImage() {
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click();
   setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1000);
 }
-const tlab = t => t.key === "alto" ? "Titolare alto" : t.label.split(" /")[0];
+const tlab = t => t.label;
 function rr(x, X0, Y, w, h, r) { x.beginPath(); x.moveTo(X0 + r, Y); x.arcTo(X0 + w, Y, X0 + w, Y + h, r); x.arcTo(X0 + w, Y + h, X0, Y + h, r); x.arcTo(X0, Y + h, X0, Y, r); x.arcTo(X0, Y, X0 + w, Y, r); x.closePath(); }
 function clip(x, s, w) { if (x.measureText(s).width <= w) return s; while (s.length > 3 && x.measureText(s + "…").width > w) s = s.slice(0, -1); return s + "…"; }
 

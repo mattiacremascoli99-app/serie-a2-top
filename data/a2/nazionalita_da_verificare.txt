@@ -1,31 +1,32 @@
-Serie A2 – nazionalità da verificare (13 giocatori con almeno 5'), 14/12/2026 08:38
+Serie A2 – nazionalità da verificare (8 giocatori con almeno 5'), 14/12/2026 10:34
 Fonti: rosa della squadra e scheda giocatore sul sito della Lega, rosa e statistiche partita su diretta.it.
 Se una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;
 se nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.
 
-- Anthony Morse (Urania Milano, A72686) – nel sito: straniero
-    rosa Lega (Naz. Sport): ITA/USA; scheda Lega: ITA/USA; diretta.it: USA → la Lega indica ITA/USA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Aristide Mouaha (Pistoia, A93095) – nel sito: straniero
-    rosa Lega (Naz. Sport): CMR/ITA; scheda Lega: CMR/ITA; diretta.it: CMR → la Lega indica CMR/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Andrija Josovic (Forlì, A789622) – nel sito: italiano
+    rosa Lega (Naz. Sport): MNE; scheda Lega: MNE; diretta.it: MNE · probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
 - Brandon Young (Sassari, A100424) – nel sito: straniero
     scheda Lega: USA; diretta.it: BUL → diretta.it (BUL) non compare tra le nazionalità della Lega (USA)
 - Danilo Petrovic (Brindisi, A69123) – nel sito: escluso dal filtro Italiani/Stranieri
     rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: SRB → diretta.it (SRB) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no
 - Hasan Varence (Mestre, A768032) – nel sito: straniero
     rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CRO → diretta.it (CRO) non compare tra le nazionalità della Lega (USA)
-- Kristofers Strautmanis (Montecatini, A108334) – nel sito: straniero
-    rosa Lega (Naz. Sport): LAT/ITA; scheda Lega: LAT/ITA; diretta.it: LAT → la Lega indica LAT/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Lucas Fresno (Avellino, A788105) – nel sito: straniero
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG; diretta.it: ARG → la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
 - Marcus Santos-Silva (Forlì, A402160) – nel sito: straniero
     rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CPV → diretta.it (CPV) non compare tra le nazionalità della Lega (USA)
 - Micheal Anumba (Juvi Cremona, A108282) – nel sito: escluso dal filtro Italiani/Stranieri
     rosa Lega (Naz. Sport): ITA; scheda Lega: ITA; diretta.it: GBR → diretta.it (GBR) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no
-- Mikk Jurkatamm (Pesaro, A67960) – nel sito: straniero
-    rosa Lega (Naz. Sport): EST/ITA; scheda Lega: EST/ITA; diretta.it: EST → la Lega indica EST/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Mouhammed Falilou Mbacke (Ruvo di Puglia, A800963) – nel sito: straniero
-    rosa Lega (Naz. Sport): SEN/ITA; scheda Lega: SEN/ITA; diretta.it: SEN → la Lega indica SEN/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Prince Kahambwe Lumena (Ruvo di Puglia, A858196) – nel sito: straniero
-    rosa Lega (Naz. Sport): COD/ITA; scheda Lega: COD/ITA; diretta.it: COD → la Lega indica COD/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Mihajlo Jerkovic (Ruvo di Puglia, A93470) – nel sito: italiano
+    scheda Lega: SRB; diretta.it: SRB · probabile formato in Italia: nei campionati LNP dalla stagione 2019/20, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
 - Simon Anumba (Fortitudo Bologna, A73905) – nel sito: escluso dal filtro Italiani/Stranieri
     scheda Lega: ITA; diretta.it: USA → diretta.it (USA) non compare tra le nazionalità della Lega (ITA); la Lega lo tessera come italiano, diretta.it no
+
+Contano come italiani perché formati in Italia (dedotto dalla carriera, 9 giocatori):
+- Cheick Modibo Sissoko (Pesaro, A800856), MLI: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni
+- Cheick Yaya Sissoko (Pesaro, A828600), MLI: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2024/25, a 17 anni
+- Damir Hadzic (Caserta, A61633), BIH: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2013/14, a 16 anni
+- Dut Mabor Biar (Pesaro, A94182), SSD: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni
+- Joonas Riismaa (Sassari, A87041), EST: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 18 anni
+- Mame Samba Deme El Hadji (Rieti, A845183), SEN: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni
+- Nemanja Gajic (Vigevano, A73554), SRB: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 19 anni
+- Todor Radonjic (Fortitudo Bologna, A61288), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2014/15, a 17 anni
+- Ursulo D’almeida (Juvi Cremona, A73545), BEN: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 16 anni

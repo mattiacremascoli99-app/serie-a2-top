@@ -6,12 +6,12 @@
 "use strict";
 
 /* ===== FASCE: unico punto in cui si cambiano le soglie ===== */
-const TIERS = [
-  {min: 90, key: "top", label: "Top player",               short: "Top"},
-  {min: 75, key: "alto", label: "Titolare di alto livello", short: "Alto"},
-  {min: 55, key: "tit", label: "Titolare",                  short: "Tit"},
-  {min: 35, key: "rot", label: "Rotazione",                 short: "Rot"},
-  {min: 0,  key: "pan", label: "Panchina / marginale",      short: "Pan"},
+const TIERS = [   // fasce: soglie di rating, nomi, colori (style.css, classi t-<key>) e frase breve. Un solo punto da cambiare.
+  {min: 90, key: "top",  label: "Fuoriclasse",       short: "Fuoriclasse", desc: "il meglio del campionato: fa la differenza da solo"},
+  {min: 75, key: "alto", label: "Stella",            short: "Stella",      desc: "tra i migliori del campionato nel suo ruolo"},
+  {min: 55, key: "tit",  label: "Titolare",          short: "Titolare",    desc: "giocatore affidabile, da quintetto"},
+  {min: 35, key: "rot",  label: "Uomo di rotazione", short: "Rotazione",   desc: "utile a partita in corso, entrando dalla panchina"},
+  {min: 0,  key: "pan",  label: "Fine panchina",     short: "Panchina",    desc: "per ora gioca poco o incide poco"},
 ];
 const tierOf = r => TIERS.find(t => r >= t.min) || TIERS[TIERS.length - 1];
 

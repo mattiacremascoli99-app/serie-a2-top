@@ -62,7 +62,7 @@ def norm_country(s):
     if k in COUNTRY:
         return COUNTRY[k]
     parts = [p.strip().upper() for p in re.split(r"[/\-,]", s) if p.strip()]
-    parts = ["ITA" if p == "ITALIA" else p for p in parts]
+    parts = ["ITA" if p in ("ITALIA", "ITALIANA", "ITALIANO") else p for p in parts]
     # sigle doppie scritte attaccate ("ITAARG") -> "ITA/ARG"
     parts = [q for p in parts for q in ([p[:3], p[3:]] if len(p) == 6 and p.isalpha() else [p])]
     return "/".join(parts) if parts else None

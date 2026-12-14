@@ -70,11 +70,9 @@ def decide(pr):
             dubbi.append("diretta.it lo indica italiano, la Lega no")
         else:
             ita = 0
-    elif has_ita and foreign and D == "ITA":
-        ita = 1                           # doppia con ITA, e diretta.it lo indica italiano
     elif has_ita and foreign:
-        dubbi.append(f"la Lega indica {lega}: possibile passaporto italiano, nessuna fonte dice se "
-                     "conta come italiano per il campionato")
+        ita = 1                           # la Lega lo tessera con doppia nazionalità che comprende ITA:
+                                          # passaporto italiano -> italiano per il campionato (regola LNP)
     if naz:   # mostra la sigla come la scrive la Lega (le equivalenze servono solo per confrontare)
         orig = [p for p in (lega or "").split("/") if p and EQUIV.get(p, p) == naz]
         naz = orig[0] if orig else naz
@@ -252,3 +250,98 @@ def update(arch, cfg, anomalies, use_diretta=True, full=False):
     if errors:
         anomalies.append(f"nazionalità: {errors} schede Lega non lette")
     return {"checked": len(todo), "verifica": sum(1 for pid in seen if profiles.get(pid, {}).get("naz_verifica"))}
+
+
+# ----------------------------------------------------------------- formati in Italia
+LIMITE_STRANIERI = 2      # regolamento LNP: al massimo 2 stranieri per squadra (A2 e B)
+ETA_FORMATO = 19          # chi gioca nei campionati LNP già a 19 anni (o prima) è cresciuto nei settori giovanili italiani
+ETA_FORMATO_SQUADRA = 21  # soglia usata solo quando la squadra risulterebbe sopra il limite
+
+
+def lnp_first_season(pid):
+    """Prima stagione del giocatore nei campionati LNP, dalla sua scheda sul sito della Lega (0 = nessuna)."""
+    s = PR.BeautifulSoup(PR.U.get(f"{PR.LEGA}/giocatore/wp/{pid}").text, "lxml")
+    years = set()
+    for tb in s.select("table")[:1]:
+        for tr in tb.select("tbody tr"):
+            td = tr.find("td")
+            m = td and re.search(r"(\d\d)/(\d\d)\s*:", td.get_text(" ", strip=True))
+            if m:
+                years.add(2000 + int(m.group(1)))
+    return min(years) if years else 0
+
+
+def _age_first(pr):
+    y, b = pr.get("lnp_first"), (pr.get("nascita") or "")[:4]
+    return y - int(b) if y and b.isdigit() else None
+
+
+def formati(arch, anomalies):
+    """Italiano ai fini del campionato anche per chi è formato in Italia.
+    La Lega non pubblica chi è "formato": lo deduciamo dalla carriera (prima stagione nei campionati LNP
+    da ragazzo) e controlliamo che ogni squadra non superi il limite di stranieri."""
+    profiles = arch.setdefault("profiles", {})
+    for pr in profiles.values():
+        for k in ("ita_dedotto", "ita_note", "naz_squadra"):
+            pr.pop(k, None)
+        for k in ("naz_sport", "naz_scheda"):
+            if pr.get(k):
+                pr[k] = PR.norm_country(pr[k])
+        if pr.get("naz_sport") or pr.get("naz_scheda"):
+            decide(pr)
+    games = sorted(arch["games"].values(), key=lambda g: g["date"][6:] + g["date"][3:5] + g["date"][:2])
+    by_team, seen = {}, set()
+    for g in games:
+        for t in g["teams"]:
+            by_team.setdefault(t["name"], []).append({p["pid"] for p in t["players"] if p.get("pid") and p["min"] > 0})
+            seen |= by_team[t["name"]][-1]
+    # 1) carriera: solo per chi risulta straniero e non è ancora stato controllato
+    errors = 0
+    for pid in seen:
+        pr = profiles.get(pid)
+        if pr and pr.get("ita_camp") == 0 and "lnp_first" not in pr:
+            try:
+                pr["lnp_first"] = lnp_first_season(pid)
+            except Exception:
+                errors += 1
+            time.sleep(0.12)
+    for pid in seen:
+        pr = profiles.get(pid)
+        if not pr or pr.get("ita_camp") != 0:
+            continue
+        a = _age_first(pr)
+        if a is not None and a <= ETA_FORMATO:
+            y = pr["lnp_first"]
+            pr["ita_camp"], pr["ita_dedotto"] = 1, True
+            pr["ita_note"] = (f"formato in Italia (dedotto): gioca nei campionati LNP dalla stagione "
+                              f"{y}/{str(y + 1)[2:]}, a {a} anni")
+    # 2) limite di stranieri per squadra (giocatori scesi in campo nelle ultime 3 partite)
+    report = []
+    for team, lst in sorted(by_team.items()):
+        # conta partita per partita: tra una partita e l'altra uno straniero può essere sostituito
+        per_game = [[pid for pid in g if profiles.get(pid, {}).get("ita_camp") == 0] for g in lst[-3:]]
+        worst = max(per_game, key=len)
+        if len(worst) <= LIMITE_STRANIERI:
+            continue
+        stran = worst
+        cand = [pid for pid in stran if (_age_first(profiles[pid]) or 99) <= ETA_FORMATO_SQUADRA]
+        if cand and len(stran) - len(cand) <= LIMITE_STRANIERI:
+            for pid in cand:
+                pr = profiles[pid]
+                pr["ita_camp"], pr["ita_dedotto"], pr["naz_verifica"] = 1, True, True
+                pr["ita_note"] = (f"probabile formato in Italia: nei campionati LNP dalla stagione {pr['lnp_first']}/"
+                                  f"{str(pr['lnp_first'] + 1)[2:]}, a {_age_first(pr)} anni, e altrimenti la squadra "
+                                  f"avrebbe {len(stran)} stranieri (limite {LIMITE_STRANIERI})")
+            report.append((team, len(stran), "sistemata", cand))
+            continue
+        for pid in stran:
+            pr = profiles[pid]
+            pr["naz_verifica"] = True
+            pr["naz_squadra"] = (f"la squadra risulta con {len(stran)} stranieri (limite {LIMITE_STRANIERI}): "
+                                 "uno di loro potrebbe essere formato in Italia o avere il passaporto italiano")
+        anomalies.append(f"stranieri: {team} risulta con {len(stran)} stranieri in campo nelle ultime partite "
+                         f"(limite {LIMITE_STRANIERI}); nessuna fonte dice chi conta come italiano")
+        report.append((team, len(stran), "da verificare", stran))
+    if errors:
+        anomalies.append(f"stranieri: {errors} schede Lega non lette per la carriera")
+    return report

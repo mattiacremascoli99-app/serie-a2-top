@@ -165994,7 +165994,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SVK; scheda Lega: SVK",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A69256": {
    "nascita": "2000-10-30",
@@ -166082,9 +166083,9 @@
    "ruolo": "PM",
    "naz_scheda": "SRB/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A94515": {
@@ -166186,9 +166187,9 @@
    "ruolo": "G",
    "naz_scheda": "ITA/SUI",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/SUI; scheda Lega: ITA/SUI → doppia nazionalità ITA/SUI e nessuna seconda fonte che indichi il paese; la Lega indica ITA/SUI: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/SUI; scheda Lega: ITA/SUI → doppia nazionalità ITA/SUI e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A93400": {
@@ -166254,7 +166255,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SWE; scheda Lega: SWE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A827505": {
    "nascita": "2005-04-09",
@@ -166295,14 +166297,14 @@
   "A858508": {
    "nascita": "2006-01-01",
    "alt": 195,
-   "naz_sport": "ITALIANA",
+   "naz_sport": "ITA",
    "ruolo_lega": "Ala",
    "ruolo": "AP",
-   "naz_scheda": "ITALIANA",
-   "nazionalita": "ITALIANA",
-   "ita_camp": 0,
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
    "naz_verifica": false,
-   "naz_note": "rosa Lega (Naz. Sport): ITALIANA; scheda Lega: ITALIANA",
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
    "naz_v": 3
   },
   "A858509": {
@@ -166352,9 +166354,9 @@
    "ruolo": "G",
    "naz_scheda": "ARG/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A77780": {
@@ -166368,7 +166370,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A778821": {
    "nascita": "2004-03-11",
@@ -166482,9 +166485,9 @@
    "ruolo": "AP",
    "naz_scheda": "ITA/VEN",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/VEN; scheda Lega: ITA/VEN → doppia nazionalità ITA/VEN e nessuna seconda fonte che indichi il paese; la Lega indica ITA/VEN: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/VEN; scheda Lega: ITA/VEN → doppia nazionalità ITA/VEN e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A106165": {
@@ -166498,7 +166501,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A66228": {
    "nascita": "1994-05-10",
@@ -166521,10 +166525,13 @@
    "ruolo": "C",
    "naz_scheda": "BLR",
    "nazionalita": "BLR",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BLR; scheda Lega: BLR",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni"
   },
   "A70841": {
    "nascita": "1998-10-19",
@@ -166547,9 +166554,9 @@
    "ruolo": "PM",
    "naz_scheda": "ARG/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A756882": {
@@ -166628,7 +166635,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2015
   },
   "A73850": {
    "nascita": "1999-05-14",
@@ -166716,10 +166724,13 @@
    "ruolo": "AG",
    "naz_scheda": "SLO",
    "nazionalita": "SLO",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 17 anni"
   },
   "A86548": {
    "nascita": "1996-11-28",
@@ -166742,10 +166753,13 @@
    "ruolo": "C",
    "naz_scheda": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2018,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2018/19, a 18 anni"
   },
   "A94420": {
    "nascita": "2000-12-19",
@@ -166797,7 +166811,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A790125": {
    "nascita": "2005-08-05",
@@ -166846,10 +166861,13 @@
    "ruolo": "C",
    "naz_scheda": "NGR",
    "nazionalita": "NGR",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): NGR; scheda Lega: NGR",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 18 anni"
   },
   "A854664": {
    "nascita": "2006-06-23",
@@ -166875,7 +166893,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "scheda Lega: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A53580": {
    "nascita": "1995-09-18",
@@ -166901,7 +166920,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A77669": {
    "nascita": "1998-03-12",
@@ -166911,10 +166931,13 @@
    "ruolo": "AP",
    "naz_scheda": "ALB",
    "nazionalita": "ALB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2015,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2015/16, a 17 anni"
   },
   "A777557": {
    "nascita": "1998-12-14",
@@ -166989,10 +167012,13 @@
    "ruolo": "C",
    "naz_scheda": "SEN",
    "nazionalita": "SEN",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2019/20, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A14300": {
    "nascita": "1982-03-26",
@@ -167005,7 +167031,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A36144": {
    "nascita": "1986-04-17",
@@ -167015,9 +167042,9 @@
    "ruolo": "G",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A48866": {
@@ -167054,10 +167081,13 @@
    "ruolo": "C",
    "naz_scheda": "LAT",
    "nazionalita": "LAT",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 16 anni"
   },
   "A773850": {
    "nascita": "2003-06-30",
@@ -167083,7 +167113,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): UKR; scheda Lega: UKR",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2018
   },
   "A821996": {
    "nascita": "2006-08-28",
@@ -167119,10 +167150,13 @@
    "ruolo": "AG",
    "naz_scheda": "CGO",
    "nazionalita": "CGO",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): CGO; scheda Lega: CGO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A93005": {
    "nascita": "2000-11-02",
@@ -167161,7 +167195,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A58920": {
    "nascita": "1997-06-14",
@@ -167275,9 +167310,9 @@
    "ruolo": "AP",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A59052": {
@@ -167301,10 +167336,13 @@
    "ruolo": "AG",
    "naz_scheda": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni"
   },
   "A69935": {
    "nascita": "1991-12-01",
@@ -167317,7 +167355,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): AUT/USA; scheda Lega: AUT/USA → doppia nazionalità AUT/USA e nessuna seconda fonte che indichi il paese",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017
   },
   "A790031": {
    "nascita": "2004-11-10",
@@ -167418,10 +167457,13 @@
    "ruolo": "C",
    "naz_scheda": "NGA",
    "nazionalita": "NGA",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): NGA; scheda Lega: NGA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2020,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 19 anni"
   },
   "A66082": {
    "nascita": "1994-05-04",
@@ -167508,7 +167550,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A70968": {
    "nascita": "1999-01-20",
@@ -167596,10 +167639,13 @@
    "ruolo": "AP",
    "naz_scheda": "LAT",
    "nazionalita": "LAT",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 17 anni"
   },
   "A858481": {
    "nascita": "2004-03-05",
@@ -167755,7 +167801,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CIV; scheda Lega: CIV",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A41355": {
    "nascita": "1994-03-19",
@@ -167898,7 +167945,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A73736": {
    "nascita": "2001-12-05",
@@ -167921,10 +167969,13 @@
    "ruolo": "C",
    "naz_scheda": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni"
   },
   "A74062": {
    "nascita": "1993-10-27",
@@ -167986,9 +168037,9 @@
    "ruolo": "G",
    "naz_scheda": "SUI/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): SUI/ITA; scheda Lega: SUI/ITA → doppia nazionalità SUI/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SUI/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): SUI/ITA; scheda Lega: SUI/ITA → doppia nazionalità SUI/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A38279": {
@@ -168015,7 +168066,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "scheda Lega: SRB/CRO → doppia nazionalità SRB/CRO e nessuna seconda fonte che indichi il paese",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A756886": {
    "nascita": "2003-10-12",
@@ -168090,9 +168142,9 @@
    "ruolo": "AP",
    "naz_scheda": "ARG/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A91426": {
@@ -168116,10 +168168,13 @@
    "ruolo": "AG",
    "naz_scheda": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni"
   },
   "A17149": {
    "nascita": "1998-06-11",
@@ -168145,7 +168200,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A69312": {
    "nascita": "2000-03-08",
@@ -168286,10 +168342,13 @@
    "ruolo": "C",
    "naz_scheda": "CMR",
    "nazionalita": "CMR",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CMR; scheda Lega: CMR",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2021,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2021/22, a 19 anni"
   },
   "A800948": {
    "nascita": "2006-04-18",
@@ -168299,10 +168358,13 @@
    "ruolo": "AP",
    "naz_scheda": "ARG",
    "nazionalita": "ARG",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2023/24, a 17 anni"
   },
   "A847521": {
    "nascita": "2008-03-14",
@@ -168328,7 +168390,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): NGA; scheda Lega: NGA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A858477": {
    "nascita": "2005-09-19",
@@ -168377,9 +168440,9 @@
    "ruolo": "C",
    "naz_scheda": "USA/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA → doppia nazionalità USA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica USA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA → doppia nazionalità USA/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A45196": {
@@ -168432,7 +168495,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A844639": {
    "nascita": "2006-03-21",
@@ -168497,7 +168561,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023
   },
   "A58529": {
    "nascita": "1996-02-17",
@@ -168627,7 +168692,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A71070": {
    "nascita": "1998-12-03",
@@ -168702,9 +168768,9 @@
    "ruolo": "C",
    "naz_scheda": "ITA/NIG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/NIG; scheda Lega: ITA/NIG → doppia nazionalità ITA/NIG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/NIG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/NIG; scheda Lega: ITA/NIG → doppia nazionalità ITA/NIG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A853865": {
@@ -168780,10 +168846,13 @@
    "ruolo": "PM",
    "naz_scheda": "EST",
    "nazionalita": "EST",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): EST; scheda Lega: EST",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 15 anni"
   },
   "A757218": {
    "nascita": "2000-03-09",
@@ -168796,7 +168865,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A773826": {
    "nascita": "2001-02-27",
@@ -168858,9 +168928,9 @@
    "ruolo": "PM",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A108784": {
@@ -168874,7 +168944,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A39576": {
    "nascita": "1990-06-15",
@@ -169017,7 +169088,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BRA; scheda Lega: BRA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A66013": {
    "nascita": "1994-09-01",
@@ -169040,9 +169112,9 @@
    "ruolo": "AG",
    "naz_scheda": "SRB/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A73861": {
@@ -169147,7 +169219,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A67166": {
    "nascita": "1998-08-12",
@@ -169277,7 +169350,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023
   },
   "A779802": {
    "nascita": "2004-11-08",
@@ -169524,7 +169598,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A47851": {
    "nascita": "1993-07-24",
@@ -169573,10 +169648,13 @@
    "ruolo": "AG",
    "naz_scheda": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2021,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2021/22, a 18 anni"
   },
   "A774113": {
    "nascita": "2003-03-27",
@@ -169628,7 +169706,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): FIN; scheda Lega: FIN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A78472": {
    "nascita": "1995-05-19",
@@ -169667,7 +169746,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A39903": {
    "nascita": "2002-10-15",
@@ -169807,10 +169887,13 @@
    "ruolo": "C",
    "naz_scheda": "SEN",
    "nazionalita": "SEN",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni"
   },
   "A73750": {
    "nascita": "1998-10-31",
@@ -169859,10 +169942,13 @@
    "ruolo": "AG",
    "naz_scheda": "ARG",
    "nazionalita": "ARG",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 18 anni"
   },
   "A799945": {
    "nascita": "2005-03-25",
@@ -169953,7 +170039,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023
   },
   "A774110": {
    "nascita": "2003-07-05",
@@ -169976,9 +170063,9 @@
    "ruolo": "G",
    "naz_scheda": "BRA/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): BRA/ITA; scheda Lega: BRA/ITA → doppia nazionalità BRA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica BRA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): BRA/ITA; scheda Lega: BRA/ITA → doppia nazionalità BRA/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A779125": {
@@ -170002,10 +170089,13 @@
    "ruolo": "C",
    "naz_scheda": "MLI",
    "nazionalita": "MLI",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2024/25, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A855404": {
    "nascita": "2007-07-17",
@@ -170041,10 +170131,13 @@
    "ruolo": "AP",
    "naz_scheda": "SUD",
    "nazionalita": "SUD",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): SUD; scheda Lega: SUD",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A90162": {
    "nascita": "1997-08-03",
@@ -170132,9 +170225,9 @@
    "ruolo": "G",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A68934": {
@@ -170158,9 +170251,9 @@
    "ruolo": "PM",
    "naz_scheda": "ITA/DOM",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A71154": {
@@ -170171,9 +170264,9 @@
    "ruolo": "AP",
    "naz_scheda": "SLO/ITA",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): SLO/ITA; scheda Lega: SLO/ITA → doppia nazionalità SLO/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SLO/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): SLO/ITA; scheda Lega: SLO/ITA → doppia nazionalità SLO/ITA e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A757224": {
@@ -170187,7 +170280,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A82251": {
    "nascita": "1999-01-16",
@@ -170265,7 +170359,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2016
   },
   "A64706": {
    "nascita": "1999-06-23",
@@ -170275,10 +170370,13 @@
    "ruolo": "G",
    "naz_scheda": "SRB",
    "nazionalita": "SRB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2015,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2015/16, a 16 anni"
   },
   "A85566": {
    "nascita": "1998-04-03",
@@ -170353,10 +170451,13 @@
    "ruolo": "AP",
    "naz_scheda": "LAT",
    "nazionalita": "LAT",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2024/25, a 16 anni"
   },
   "A61307": {
    "nascita": "1997-07-07",
@@ -170395,7 +170496,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): NED; scheda Lega: NED",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A820680": {
    "nascita": "2005-10-19",
@@ -170434,7 +170536,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A83707": {
    "nascita": "1997-04-03",
@@ -170499,7 +170602,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): USA/MLT; scheda Lega: USA/MLT → doppia nazionalità USA/MLT e nessuna seconda fonte che indichi il paese",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2014
   },
   "A61007": {
    "nascita": "1995-01-13",
@@ -170574,9 +170678,9 @@
    "ruolo": "PM",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A82154": {
@@ -170603,7 +170707,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A86226": {
    "nascita": "1999-10-05",
@@ -170626,10 +170731,13 @@
    "ruolo": "G",
    "naz_scheda": "ALB",
    "nazionalita": "ALB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 17 anni"
   },
   "A858493": {
    "nascita": "2009-12-09",
@@ -170639,10 +170747,13 @@
    "ruolo": "AP",
    "naz_scheda": "SEN",
    "nazionalita": "SEN",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 17 anni"
   },
   "A847510": {
    "nascita": "2007-05-01",
@@ -170733,7 +170844,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CZE; scheda Lega: CZE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A37699": {
    "nascita": "1990-02-11",
@@ -170756,9 +170868,9 @@
    "ruolo": "C",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A48401": {
@@ -170769,9 +170881,9 @@
    "ruolo": "PM",
    "naz_scheda": "ITA/DOM",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A54486": {
@@ -170808,9 +170920,9 @@
    "ruolo": "G",
    "naz_scheda": "ITA/ARG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A71558": {
@@ -170821,10 +170933,13 @@
    "ruolo": "AP",
    "naz_scheda": "ALB",
    "nazionalita": "ALB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2011,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2011/12, a 18 anni"
   },
   "A859577": {
    "tries": 3,
@@ -170886,14 +171001,14 @@
   "A845592": {
    "nascita": "2009-08-18",
    "alt": 190,
-   "naz_sport": "ITALIANA",
+   "naz_sport": "ITA",
    "ruolo_lega": "Play",
    "ruolo": "PM",
-   "naz_scheda": "ITALIANA",
-   "nazionalita": "ITALIANA",
-   "ita_camp": 0,
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
    "naz_verifica": false,
-   "naz_note": "rosa Lega (Naz. Sport): ITALIANA; scheda Lega: ITALIANA",
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
    "naz_v": 3
   },
   "A69139": {
@@ -171071,7 +171186,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A858499": {
    "nascita": "2009-07-07",
@@ -171081,9 +171197,9 @@
    "ruolo": "AP",
    "naz_scheda": "ITA/ENG",
    "nazionalita": null,
-   "ita_camp": null,
+   "ita_camp": 1,
    "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ENG; scheda Lega: ITA/ENG → doppia nazionalità ITA/ENG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ENG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ENG; scheda Lega: ITA/ENG → doppia nazionalità ITA/ENG e nessuna seconda fonte che indichi il paese",
    "naz_v": 3
   },
   "A82038": {
@@ -171222,7 +171338,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A843103": {
    "nascita": "2008-03-17",
@@ -171312,7 +171429,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CGO; scheda Lega: CGO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A801364": {
    "tries": 3,
@@ -171436,10 +171554,13 @@
    "ruolo": "AP",
    "naz_scheda": "LAT",
    "nazionalita": "LAT",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 18 anni"
   },
   "A854799": {
    "nascita": "2007-08-30",
@@ -171501,10 +171622,13 @@
    "ruolo": "AG",
    "naz_scheda": "CAM",
    "nazionalita": "CAM",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CAM; scheda Lega: CAM",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 18 anni"
   },
   "A82728": {
    "nascita": "1995-01-21",
@@ -171568,7 +171692,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): FRA; scheda Lega: FRA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A78486": {
    "nascita": "1995-01-06",
@@ -171604,10 +171729,13 @@
    "ruolo": "AP",
    "naz_scheda": "ARG",
    "nazionalita": "ARG",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni"
   },
   "A779002": {
    "nascita": "2005-04-25",
@@ -171620,7 +171748,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SLO; scheda Lega: SLO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A108299": {
    "nascita": "2001-03-02",
@@ -171646,7 +171775,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LAT; scheda Lega: LAT",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A863617": {
    "tries": 3,
@@ -171727,7 +171857,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A858513": {
    "nascita": "2009-08-18",

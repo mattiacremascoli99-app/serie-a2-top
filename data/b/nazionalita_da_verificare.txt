@@ -1,53 +1,85 @@
-Serie B Nazionale – nazionalità da verificare (24 giocatori con almeno 5'), 14/12/2026 08:38
+Serie B Nazionale – nazionalità da verificare (28 giocatori con almeno 5'), 14/12/2026 10:34
 Fonti: rosa della squadra e scheda giocatore sul sito della Lega (diretta.it non copre la Serie B).
 Se una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;
 se nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.
 
-- Adrian Chiera (Virtus Roma, A70808) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Albano Chiarastella (Agrigento, A36274) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Aleksa Nikolic (Latina, A72537) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Arsenije Stepanovic (Legnano, A92976) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SRB/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Bernardo Musso (Capo d'Orlando, A36144) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Adrian Chiera (Virtus Roma, A70808) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Albano Chiarastella (Agrigento, A36274) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Aleksa Nikolic (Latina, A72537) – nel sito: italiano
+    rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese
+- Arsenije Stepanovic (Legnano, A92976) – nel sito: italiano
+    rosa Lega (Naz. Sport): SRB/ITA; scheda Lega: SRB/ITA → doppia nazionalità SRB/ITA e nessuna seconda fonte che indichi il paese
+- Baye Modou Diouf (Reggio Calabria, A94435) – nel sito: italiano
+    rosa Lega (Naz. Sport): SEN; scheda Lega: SEN · probabile formato in Italia: nei campionati LNP dalla stagione 2019/20, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
+- Bernardo Musso (Capo d'Orlando, A36144) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
 - Bryce Douvier (Agrigento, A69935) – nel sito: straniero
     rosa Lega (Naz. Sport): AUT/USA; scheda Lega: AUT/USA → doppia nazionalità AUT/USA e nessuna seconda fonte che indichi il paese
-- Christian Burns (Brescia, A40523) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA → doppia nazionalità USA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica USA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Christian Burns (Brescia, A40523) – nel sito: italiano
+    rosa Lega (Naz. Sport): USA/ITA; scheda Lega: USA/ITA → doppia nazionalità USA/ITA e nessuna seconda fonte che indichi il paese
 - Darryl Jackson (Scandone Avellino, A44115) – nel sito: straniero
     rosa Lega (Naz. Sport): USA/MLT; scheda Lega: USA/MLT → doppia nazionalità USA/MLT e nessuna seconda fonte che indichi il paese
-- Denis Alibegovic (Piazza Armerina, A71154) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): SLO/ITA; scheda Lega: SLO/ITA → doppia nazionalità SLO/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SLO/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Fabrizio Pugliatti (Luiss Roma, A94512) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/VEN; scheda Lega: ITA/VEN → doppia nazionalità ITA/VEN e nessuna seconda fonte che indichi il paese; la Lega indica ITA/VEN: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Gianluca Frattoni (Scandone Avellino, A778900) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Jose Alberto Benites Vicente (Piazza Armerina, A70051) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Juan Manuel Fernandez (Luiss Roma, A45854) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Lucas Maglietti (Herons Montecatini, A755100) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Denis Alibegovic (Piazza Armerina, A71154) – nel sito: italiano
+    rosa Lega (Naz. Sport): SLO/ITA; scheda Lega: SLO/ITA → doppia nazionalità SLO/ITA e nessuna seconda fonte che indichi il paese
+- Fabrizio Pugliatti (Luiss Roma, A94512) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/VEN; scheda Lega: ITA/VEN → doppia nazionalità ITA/VEN e nessuna seconda fonte che indichi il paese
+- Gianluca Frattoni (Scandone Avellino, A778900) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Jerome Ntsourou (Capo d'Orlando, A858482) – nel sito: italiano
+    rosa Lega (Naz. Sport): CGO; scheda Lega: CGO · probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
+- Jose Alberto Benites Vicente (Piazza Armerina, A70051) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese
+- Juan Manuel Fernandez (Luiss Roma, A45854) – nel sito: italiano
+    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese
+- Lamine Tandia (Roseto, A819214) – nel sito: italiano
+    rosa Lega (Naz. Sport): MLI; scheda Lega: MLI · probabile formato in Italia: nei campionati LNP dalla stagione 2024/25, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
+- Lucas Maglietti (Herons Montecatini, A755100) – nel sito: italiano
+    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese
 - Marko Brekic (San Vendemiano, A754855) – nel sito: straniero
     scheda Lega: SRB/CRO → doppia nazionalità SRB/CRO e nessuna seconda fonte che indichi il paese
-- Matias Bortolin (Virtus Roma, A47430) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Matteo Picarelli (Piacenza, A90344) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/SUI; scheda Lega: ITA/SUI → doppia nazionalità ITA/SUI e nessuna seconda fonte che indichi il paese; la Lega indica ITA/SUI: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Nicolas Morici (San Vendemiano, A82530) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese; la Lega indica ARG/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- NicolÒ Isotta (Ferrara, A92187) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): SUI/ITA; scheda Lega: SUI/ITA → doppia nazionalità SUI/ITA e nessuna seconda fonte che indichi il paese; la Lega indica SUI/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Richard Ygor Morina (Roseto, A778791) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): BRA/ITA; scheda Lega: BRA/ITA → doppia nazionalità BRA/ITA e nessuna seconda fonte che indichi il paese; la Lega indica BRA/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Santiago Bruno (Piazza Armerina, A21338) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Santiago Quarone (Fabriano, A858511) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Success Eruke (Ravenna, A850553) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/NIG; scheda Lega: ITA/NIG → doppia nazionalità ITA/NIG e nessuna seconda fonte che indichi il paese; la Lega indica ITA/NIG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
-- Yancarlos Rodriguez (Virtus Roma, A48401) – nel sito: escluso dal filtro Italiani/Stranieri
-    rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese; la Lega indica ITA/DOM: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato
+- Matias Bortolin (Virtus Roma, A47430) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Matteo Picarelli (Piacenza, A90344) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/SUI; scheda Lega: ITA/SUI → doppia nazionalità ITA/SUI e nessuna seconda fonte che indichi il paese
+- Nicolas Morici (San Vendemiano, A82530) – nel sito: italiano
+    rosa Lega (Naz. Sport): ARG/ITA; scheda Lega: ARG/ITA → doppia nazionalità ARG/ITA e nessuna seconda fonte che indichi il paese
+- NicolÒ Isotta (Ferrara, A92187) – nel sito: italiano
+    rosa Lega (Naz. Sport): SUI/ITA; scheda Lega: SUI/ITA → doppia nazionalità SUI/ITA e nessuna seconda fonte che indichi il paese
+- Richard Ygor Morina (Roseto, A778791) – nel sito: italiano
+    rosa Lega (Naz. Sport): BRA/ITA; scheda Lega: BRA/ITA → doppia nazionalità BRA/ITA e nessuna seconda fonte che indichi il paese
+- Sabino Malual (Roseto, A858501) – nel sito: italiano
+    rosa Lega (Naz. Sport): SUD; scheda Lega: SUD · probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)
+- Santiago Bruno (Piazza Armerina, A21338) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Santiago Quarone (Fabriano, A858511) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG → doppia nazionalità ITA/ARG e nessuna seconda fonte che indichi il paese
+- Success Eruke (Ravenna, A850553) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/NIG; scheda Lega: ITA/NIG → doppia nazionalità ITA/NIG e nessuna seconda fonte che indichi il paese
+- Yancarlos Rodriguez (Virtus Roma, A48401) – nel sito: italiano
+    rosa Lega (Naz. Sport): ITA/DOM; scheda Lega: ITA/DOM → doppia nazionalità ITA/DOM e nessuna seconda fonte che indichi il paese
+
+Contano come italiani perché formati in Italia (dedotto dalla carriera, 22 giocatori):
+- Balsa Jokic (Siena, A756678), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2021/22, a 18 anni
+- Bozo Misolic (Ferrara, A73893), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni
+- Celis Taflaj (Reggio Calabria, A77669), ALB: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2015/16, a 17 anni
+- Cheikh Mouhamadou Sy (Faenza, A858493), SEN: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 17 anni
+- Efe Odiphri (Treviglio, A854662), NGR: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 18 anni
+- Fatih Mehmedoviq (Piombino, A93106), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2018/19, a 18 anni
+- Georges Arthur Tamani Kemda (Vicenza, A778988), CMR: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2021/22, a 19 anni
+- Janko Cepic (Agrigento, A66829), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni
+- Joaquin Sarmiento (San Severo, A797012), ARG: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 18 anni
+- Kaspar Kuusmaa (Fabriano, A756864), EST: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 15 anni
+- Kiryl Tsetserukou (Herons Montecatini, A68236), BLR: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni
+- Krisjanis Mazburss (Fiorenzuola, A841036), LAT: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2024/25, a 16 anni
+- Lazar Kekovic (San Vendemiano, A95307), MNE: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 18 anni
+- Lazar Nikolic (Brescia, A64706), SRB: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2015/16, a 16 anni
+- Luka Virant (Piombino, A845085), SLO: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 17 anni
+- Magaye Seck (Lucca, A94369), SEN: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni
+- Olivers Krilkovs (Fiorenzuola, A856848), LAT: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 17 anni
+- Rei Pullazi (Virtus Roma, A71558), ALB: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2011/12, a 18 anni
+- Ricards Klanskis (Capo d'Orlando, A756820), LAT: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 16 anni
+- Santiago Cabodevilla (Brescia, A797006), ARG: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni
+- Simon Obinna Anaekwe (Imola, A48942), NGA: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 19 anni
+- Tomás Fernández Lang (Vicenza, A800948), ARG: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2023/24, a 17 anni

@@ -80,6 +80,10 @@ def is_italian(prof):
     return 1 if n == "ITA" else 0
 
 
+def naz_full_note(pr):
+    return " · ".join(x for x in (pr.get("naz_note"), pr.get("ita_note"), pr.get("naz_squadra")) if x)
+
+
 def naz_sources(pr):
     src = []
     if pr.get("naz_sport"): src.append(f"rosa Lega {pr['naz_sport']}")
@@ -101,14 +105,21 @@ def da_verificare(arch, name):
         pr = prof.get(pid, {})
         if pr.get("naz_verifica"):
             cls = {1: "italiano", 0: "straniero"}.get(is_italian(pr), "escluso dal filtro Italiani/Stranieri")
-            out.append(f"- {n} ({t}, {pid}) – nel sito: {cls}\n    {pr.get('naz_note')}")
+            out.append(f"- {n} ({t}, {pid}) – nel sito: {cls}\n    {naz_full_note(pr)}")
+    ded = []
+    for pid, (n, t) in sorted(seen.items(), key=lambda x: x[1]):
+        pr = prof.get(pid, {})
+        if pr.get("ita_dedotto") and not pr.get("naz_verifica"):
+            ded.append(f"- {n} ({t}, {pid}), {naz_shown(pr) or '–'}: {pr.get('ita_note')}")
     now = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
     return (f"{name} – nazionalità da verificare ({len(out)} giocatori con almeno 5'), {now}\n"
             "Fonti: rosa della squadra e scheda giocatore sul sito della Lega"
             + (", rosa e statistiche partita su diretta.it" if name == "Serie A2" else " (diretta.it non copre la Serie B)")
             + ".\nSe una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;"
             "\nse nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.\n\n"
-            + ("\n".join(out) or "- nessuno") + "\n")
+            + ("\n".join(out) or "- nessuno") + "\n"
+            + f"\nContano come italiani perché formati in Italia (dedotto dalla carriera, {len(ded)} giocatori):\n"
+            + ("\n".join(ded) or "- nessuno") + "\n")
 
 
 def naz_shown(prof):
@@ -237,7 +248,8 @@ def site_data(arch, key):
                                     naz_shown(pr), is_italian(pr),
                                     pr.get("ruolo_lega") or pr.get("ruolo_fonte"), p["pid"],
                                     pr.get("alt"), 1 if pr.get("naz_verifica") else 0,
-                                    pr.get("naz_note") if pr.get("naz_verifica") else naz_sources(pr)])
+                                    naz_full_note(pr) if pr.get("naz_verifica") else
+                                    " · ".join(x for x in (naz_sources(pr), pr.get("ita_note")) if x)])
                 players[pix[pkey]][1] = team  # squadra piu' recente
                 rows.append([pix[pkey], gi, team, p["min"], p["pts"], p["t2m"], p["t2a"], p["t3m"], p["t3a"],
                              p["ftm"], p["fta"], p["oreb"], p["dreb"], p["ast"], p["stl"], p["tov"], p["blk"],

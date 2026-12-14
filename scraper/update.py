@@ -606,6 +606,8 @@ def main():
             nat = nationality.update(arch, CFG, anomalies, use_diretta=bool(DIRETTA_RESULTS) and not args.no_diretta,
                                      full=args.naz_full)
             prof_stats = dict(prof_stats or {}, nazionalita=nat)
+            nat_rep = nationality.formati(arch, anomalies)
+            prof_stats["formati"] = [[t, n, esito, ids] for t, n, esito, ids in nat_rep]
         except Exception as e:
             anomalies.append(f"nazionalità non controllate: {type(e).__name__}: {str(e)[:150]}")
     arch["last_run"] = {"new_games": len(new), "diretta_tried": len(todo) if not args.no_diretta else 0,

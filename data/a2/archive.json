@@ -99325,7 +99325,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A59109": {
    "nascita": "1994-02-14",
@@ -99339,7 +99340,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG; diretta.it: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2020
   },
   "A61310": {
    "nascita": "1997-07-17",
@@ -99466,7 +99468,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CPV → diretta.it (CPV) non compare tra le nazionalità della Lega (USA)",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A42310": {
    "nascita": "1992-02-07",
@@ -99533,10 +99536,13 @@
    "naz_scheda": "MNE",
    "naz_diretta": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE; diretta.it: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2026/27, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A802073": {
    "nascita": "2006-05-10",
@@ -99606,7 +99612,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU; diretta.it: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2014
   },
   "A61288": {
    "nascita": "1997-04-01",
@@ -99617,10 +99624,13 @@
    "naz_scheda": "MNE",
    "naz_diretta": "MNE",
    "nazionalita": "MNE",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MNE; scheda Lega: MNE; diretta.it: MNE",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2014,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2014/15, a 17 anni"
   },
   "A61311": {
    "nascita": "1997-08-08",
@@ -99687,10 +99697,13 @@
    "naz_scheda": "BIH",
    "naz_diretta": "BIH",
    "nazionalita": "BIH",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BIH; scheda Lega: BIH; diretta.it: BIH",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2025/26, a 18 anni"
   },
   "A81030": {
    "nascita": "1993-11-24",
@@ -99746,7 +99759,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A408822": {
    "nascita": "1996-09-26",
@@ -99760,7 +99774,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2021
   },
   "A69194": {
    "nascita": "2000-12-01",
@@ -99827,9 +99842,9 @@
    "naz_scheda": "SEN/ITA",
    "naz_diretta": "SEN",
    "nazionalita": "SEN",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): SEN/ITA; scheda Lega: SEN/ITA; diretta.it: SEN → la Lega indica SEN/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): SEN/ITA; scheda Lega: SEN/ITA; diretta.it: SEN",
    "naz_v": 3
   },
   "A84190": {
@@ -99844,7 +99859,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023
   },
   "A858196": {
    "nascita": "2007-07-26",
@@ -99855,9 +99871,9 @@
    "naz_scheda": "COD/ITA",
    "naz_diretta": "CGO",
    "nazionalita": "COD",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): COD/ITA; scheda Lega: COD/ITA; diretta.it: COD → la Lega indica COD/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): COD/ITA; scheda Lega: COD/ITA; diretta.it: COD",
    "naz_v": 3
   },
   "A92344": {
@@ -99900,7 +99916,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A404119": {
    "nascita": "1998-01-03",
@@ -99914,7 +99931,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A46796": {
    "nascita": "1993-10-11",
@@ -99981,9 +99999,9 @@
    "naz_scheda": "ITA/ARG",
    "naz_diretta": "ARG",
    "nazionalita": "ARG",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG; diretta.it: ARG → la Lega indica ITA/ARG: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/ARG; scheda Lega: ITA/ARG; diretta.it: ARG",
    "naz_v": 3
   },
   "A82009": {
@@ -100078,7 +100096,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A828718": {
    "nascita": "2006-07-20",
@@ -100176,7 +100195,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A110338": {
    "nascita": "1993-12-15",
@@ -100190,7 +100210,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A67896": {
    "nascita": "2000-12-20",
@@ -100358,7 +100379,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): LTU; scheda Lega: LTU; diretta.it: LTU",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A82046": {
    "nascita": "1999-07-18",
@@ -100397,10 +100419,13 @@
    "naz_scheda": "MLI",
    "naz_diretta": "MLI",
    "nazionalita": "MLI",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): MLI; scheda Lega: MLI; diretta.it: MLI",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2024/25, a 17 anni"
   },
   "A831390": {
    "ruolo_lega": "Guardia",
@@ -100428,7 +100453,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A841228": {
    "nascita": "2009-02-04",
@@ -100453,10 +100479,13 @@
    "naz_scheda": "SSD",
    "naz_diretta": "SSD",
    "nazionalita": "SSD",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SSD; scheda Lega: SSD; diretta.it: SSD",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2019/20, a 18 anni"
   },
   "A108282": {
    "nascita": "1999-09-06",
@@ -100551,10 +100580,13 @@
    "naz_scheda": "BEN",
    "naz_diretta": "BEN",
    "nazionalita": "BEN",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BEN; scheda Lega: BEN; diretta.it: BEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2017/18, a 16 anni"
   },
   "A789965": {
    "nascita": "2004-03-23",
@@ -100582,7 +100614,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A101352": {
    "nascita": "1994-06-12",
@@ -100596,7 +100629,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A107334": {
    "nascita": "1994-01-26",
@@ -100610,7 +100644,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A29454": {
    "nascita": "1986-06-21",
@@ -100750,7 +100785,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A53578": {
    "nascita": "1995-03-04",
@@ -100890,7 +100926,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): NIG/USA; scheda Lega: NIG/USA; diretta.it: NGR",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A44978": {
    "nascita": "1992-08-30",
@@ -100946,7 +100983,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A73070": {
    "nascita": "2001-03-16",
@@ -100999,9 +101037,9 @@
    "naz_scheda": "CMR/ITA",
    "naz_diretta": "CMR",
    "nazionalita": "CMR",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): CMR/ITA; scheda Lega: CMR/ITA; diretta.it: CMR → la Lega indica CMR/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): CMR/ITA; scheda Lega: CMR/ITA; diretta.it: CMR",
    "naz_v": 3
   },
   "A18201": {
@@ -101058,7 +101096,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A69728": {
    "nascita": "1999-09-27",
@@ -101097,9 +101136,9 @@
    "naz_scheda": "ITA/USA",
    "naz_diretta": "USA",
    "nazionalita": "USA",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): ITA/USA; scheda Lega: ITA/USA; diretta.it: USA → la Lega indica ITA/USA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA/USA; scheda Lega: ITA/USA; diretta.it: USA",
    "naz_v": 3
   },
   "A788278": {
@@ -101142,7 +101181,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "scheda Lega: USA; diretta.it: BUL → diretta.it (BUL) non compare tra le nazionalità della Lega (USA)",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A403134": {
    "nascita": "1998-03-02",
@@ -101156,7 +101196,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A54298": {
    "nascita": "1994-11-08",
@@ -101237,10 +101278,13 @@
    "naz_scheda": "EST",
    "naz_diretta": "EST",
    "nazionalita": "EST",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): EST; scheda Lega: EST; diretta.it: EST",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2020,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 18 anni"
   },
   "A94152": {
    "nascita": "2002-05-07",
@@ -101265,9 +101309,9 @@
    "naz_scheda": "LAT/ITA",
    "naz_diretta": "LAT",
    "nazionalita": "LAT",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): LAT/ITA; scheda Lega: LAT/ITA; diretta.it: LAT → la Lega indica LAT/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): LAT/ITA; scheda Lega: LAT/ITA; diretta.it: LAT",
    "naz_v": 3
   },
   "A405996": {
@@ -101282,7 +101326,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A41062": {
    "nascita": "1991-08-06",
@@ -101366,7 +101411,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A82651": {
    "nascita": "1996-06-17",
@@ -101408,7 +101454,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2017
   },
   "A30854": {
    "nascita": "1988-05-31",
@@ -101534,7 +101581,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A400251": {
    "nascita": "1997-02-02",
@@ -101548,7 +101596,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A405085": {
    "ruolo_lega": "Centro",
@@ -101562,7 +101611,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A66065": {
    "nascita": "1994-02-12",
@@ -101629,10 +101679,13 @@
    "naz_scheda": "SEN",
    "naz_diretta": "SEN",
    "nazionalita": "SEN",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SEN; scheda Lega: SEN; diretta.it: SEN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni"
   },
   "A92347": {
    "nascita": "2002-06-11",
@@ -101674,7 +101727,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A400393": {
    "alt": 203,
@@ -101690,7 +101744,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A48948": {
    "nascita": "1995-11-02",
@@ -101715,10 +101770,13 @@
    "naz_scheda": "BIH",
    "naz_diretta": "BIH",
    "nazionalita": "BIH",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BIH; scheda Lega: BIH; diretta.it: BIH",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2013,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2013/14, a 16 anni"
   },
   "A66718": {
    "nascita": "2000-01-10",
@@ -101830,7 +101888,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A47996": {
    "nascita": "1993-03-29",
@@ -101942,7 +102001,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A94358": {
    "nascita": "2001-02-06",
@@ -101970,7 +102030,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A57480": {
    "nascita": "1995-06-15",
@@ -101998,7 +102059,8 @@
    "ita_camp": 0,
    "naz_verifica": true,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: CRO → diretta.it (CRO) non compare tra le nazionalità della Lega (USA)",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A774652": {
    "nascita": "2004-02-09",
@@ -102110,7 +102172,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CRO; scheda Lega: CRO; diretta.it: CRO",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A859844": {
    "nascita": "2008-01-01",
@@ -102138,7 +102201,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A850242": {
    "nascita": "2009-05-26",
@@ -102166,7 +102230,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2023
   },
   "A73554": {
    "nascita": "2001-11-10",
@@ -102177,10 +102242,13 @@
    "naz_scheda": "SRB",
    "naz_diretta": "SRB",
    "nazionalita": "SRB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): SRB; scheda Lega: SRB; diretta.it: SRB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2020,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 19 anni"
   },
   "A821336": {
    "nascita": "2005-02-28",
@@ -102236,7 +102304,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ARG; scheda Lega: ARG; diretta.it: ARG",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A854661": {
    "nascita": "2007-05-21",
@@ -102264,7 +102333,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): IRL; scheda Lega: IRL; diretta.it: IRL",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A76157": {
    "ruolo_lega": "Centro",
@@ -102404,7 +102474,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2025
   },
   "A831461": {
    "nascita": "2008-01-01",
@@ -102590,10 +102661,13 @@
    "naz_scheda": "SRB",
    "naz_diretta": "SRB",
    "nazionalita": "SRB",
-   "ita_camp": 0,
-   "naz_verifica": false,
+   "ita_camp": 1,
+   "naz_verifica": true,
    "naz_note": "scheda Lega: SRB; diretta.it: SRB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2019,
+   "ita_dedotto": true,
+   "ita_note": "probabile formato in Italia: nei campionati LNP dalla stagione 2019/20, a 20 anni, e altrimenti la squadra avrebbe 3 stranieri (limite 2)"
   },
   "A800856": {
    "nascita": "2007-10-26",
@@ -102603,10 +102677,13 @@
    "naz_scheda": "MLI",
    "naz_diretta": "MLI",
    "nazionalita": "MLI",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "scheda Lega: MLI; diretta.it: MLI",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni"
   },
   "A773867": {
    "nascita": "1992-10-30",
@@ -102673,10 +102750,13 @@
    "naz_scheda": "ALB",
    "naz_diretta": "ALB",
    "nazionalita": "ALB",
-   "ita_camp": 0,
+   "ita_camp": 1,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ALB; scheda Lega: ALB; diretta.it: ALB",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026,
+   "ita_dedotto": true,
+   "ita_note": "formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni"
   },
   "A69123": {
    "nascita": "1999-05-10",
@@ -102746,7 +102826,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA; scheda Lega: USA; diretta.it: USA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A830793": {
    "nascita": "2009-01-17",
@@ -102805,9 +102886,9 @@
    "naz_scheda": "EST/ITA",
    "naz_diretta": "EST",
    "nazionalita": "EST",
-   "ita_camp": null,
-   "naz_verifica": true,
-   "naz_note": "rosa Lega (Naz. Sport): EST/ITA; scheda Lega: EST/ITA; diretta.it: EST → la Lega indica EST/ITA: possibile passaporto italiano, nessuna fonte dice se conta come italiano per il campionato",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): EST/ITA; scheda Lega: EST/ITA; diretta.it: EST",
    "naz_v": 3
   },
   "A852995": {
@@ -102856,7 +102937,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): USA/BEL; scheda Lega: USA/BEL; diretta.it: BEL",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2024
   },
   "A840772": {
    "tries": 3,
@@ -102881,7 +102963,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): BRA; scheda Lega: BRA; diretta.it: BRA",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   },
   "A844676": {
    "nascita": "2008-11-15",
@@ -102923,7 +103006,8 @@
    "ita_camp": 0,
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): CAN; scheda Lega: CAN; diretta.it: CAN",
-   "naz_v": 3
+   "naz_v": 3,
+   "lnp_first": 2026
   }
  },
  "pm_available": true,
