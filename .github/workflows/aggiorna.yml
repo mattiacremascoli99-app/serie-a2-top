@@ -10,11 +10,13 @@ on:
     - cron: "15 20 * * 0,3,6"    # 21:15 (ora solare)
     - cron: "45 21 * * 0,3,6"    # 23:45 (ora legale)
     - cron: "45 22 * * 0,3,6"    # 23:45 (ora solare)
-  workflow_dispatch:             # avvio a mano, o dall'avviatore esterno con origine=esterno
+  workflow_dispatch:             # avvio a mano (pulsante "Run workflow", anche dall'app GitHub)
     inputs:
       origine:
-        description: "manuale (aggiorna sempre), esterno (avviatore: solo negli orari previsti, una volta per orario) o prova (verifica che l'avvio funzioni)"
+        description: "manuale (aggiorna sempre) o prova (verifica solo che l'avvio funzioni)"
         required: false
+        type: choice
+        options: [manuale, prova]
         default: manuale
   push:
     branches: [main]

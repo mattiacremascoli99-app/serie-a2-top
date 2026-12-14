@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
 """Decide se l'esecuzione del workflow deve aggiornare i dati.
 
-Gli aggiornamenti automatici possono partire da due fonti: il cron di GitHub
-(che usa l'ora UTC, quindi ha due orari per l'ora solare e legale e a volte
-parte in ritardo) e l'avviatore esterno (workflow_dispatch con origine=esterno).
-Ogni esecuzione viene ricondotta a uno "slot" in ora italiana; se lo slot è già
-stato fatto (data/last_run.json) l'esecuzione termina senza fare nulla.
+Il cron di GitHub usa l'ora UTC: ogni orario italiano ha due cron (ora legale e
+ora solare) e a volte parte in ritardo. Ogni esecuzione programmata viene ricondotta
+a uno "slot" in ora italiana; se non corrisponde a nessuno slot, o lo slot è già
+stato fatto (data/last_run.json), l'esecuzione termina senza fare nulla.
+Avvio a mano: origine=manuale aggiorna sempre, origine=prova verifica solo che parta.
 
 Uso:  python scraper/gate.py check   -> scrive run/mode/slot in $GITHUB_OUTPUT
       python scraper/gate.py done SLOT -> registra lo slot come fatto
@@ -59,12 +59,12 @@ def check():
     if ev == "push":
         return out(run="true", mode="build", slot="push", reason="modifica del sito: solo rigenerazione")
     if ev == "workflow_dispatch" and origin == "prova":
-        return out(run="false", mode="none", slot="", reason="prova dell'avviatore esterno: partito correttamente, nessun aggiornamento")
-    if ev == "workflow_dispatch" and origin != "esterno":
+        return out(run="false", mode="none", slot="", reason="prova: il workflow parte correttamente, nessun aggiornamento")
+    if ev == "workflow_dispatch":
         return out(run="true", mode="full", slot="manuale", reason="avvio manuale")
     slot = find_slot(now)
     if not slot:
-        return out(run="false", mode="none", slot="", reason="fuori orario (cron dell'altra ora legale/solare o avvio fuori fascia)")
+        return out(run="false", mode="none", slot="", reason="fuori orario (cron dell'altra ora legale/solare)")
     if slot in load().get("slots", []):
         return out(run="false", mode="none", slot=slot, reason=f"aggiornamento delle {slot} già eseguito")
     return out(run="true", mode="full", slot=slot, reason=f"aggiornamento programmato {slot}")
