@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 14/12/2026 08:36
+Serie A2 – controllo dati del 14/12/2026 08:38
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
@@ -47,10 +47,12 @@ Controlli sull'archivio:
 - G10 Pesaro-Vigevano (ita2_496): Isaiah Brickner senza +/- (vale 0)
 - G11 Avellino-Ruvo di Puglia (ita2_500): Andrea Zerini senza +/- (vale 0)
 - G14 Sassari-Rieti (ita2_538): Kaza Kajami-keane senza +/- (vale 0)
-- Giornata 14: 6 partite invece di 10 — mancano: Forlì-Pesaro (13/12/2026, live); Rimini-Livorno (13/12/2026, live); Ruvo di Puglia-Cento (13/12/2026, live); Torino-Vigevano (13/12/2026, live)
+- G14 Torino-Vigevano (ita2_539): Alfredo Boglio senza +/- (vale 0)
+- G14 Torino-Vigevano (ita2_539): Filippo Gallo senza +/- (vale 0)
 
 Profili giocatori incompleti (1 su 231 con almeno 5'; nel sito: "–"):
 - Emidio Zuccardi (Avellino, A859935): manca ruolo, data di nascita
 
 Ultimo scaricamento:
-- nessuna anomalia
+- ita2_539 (Reale Mutua Torino-Elachem Vigevano 1955): punti diversi per Filippo Gallo (Lega 21, diretta.it 19) - +/- non usato
+- ita2_539 (Reale Mutua Torino-Elachem Vigevano 1955): punti diversi per Alfredo Boglio (Lega 6, diretta.it 8) - +/- non usato

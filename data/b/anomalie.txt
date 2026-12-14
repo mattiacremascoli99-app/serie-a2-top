@@ -1,4 +1,4 @@
-Serie B Nazionale – controllo dati del 14/12/2026 08:36
+Serie B Nazionale – controllo dati del 14/12/2026 08:38
 
 Controlli sull'archivio:
 - G3 gir. A Agrigento-Omegna (ita3_a_418): somma punti giocatori Agrigento = 63, risultato = 65
@@ -6,11 +6,9 @@ Controlli sull'archivio:
 - G7 gir. B Pielle Livorno-Loreto Pesaro (ita3_b_456): somma punti giocatori Loreto Pesaro = 61, risultato = 60
 - G9 gir. B Napoli Est-Loreto Pesaro (ita3_b_476): somma punti giocatori Napoli Est = 100, risultato = 102
 - G10 gir. B Loreto Pesaro-Chiusi (ita3_b_485): somma punti giocatori Chiusi = 93, risultato = 96
-- Giornata 13 girone A: 1 partite invece di 9 — mancano: Agrigento-Fiorenzuola (13/12/2026, live); Piacenza-Capo d'Orlando (13/12/2026, live); Brescia-Omegna (13/12/2026, live); Ferrara-Reggio Calabria (13/12/2026, live); Orzinuovi-Legnano (13/12/2026, live); Piazza Armerina-San Vendemiano (13/12/2026, live); Sangiorgese-Lumezzane (13/12/2026, live); Vicenza-Desio (13/12/2026, live)
-- Giornata 13 girone B: 3 partite invece di 9 — mancano: Chiusi-San Severo (13/12/2026, live); Faenza-Roseto (13/12/2026, live); Pielle Livorno-Ravenna (13/12/2026, live); Napoli Est-Herons Montecatini (13/12/2026, live); Piombino-Latina (13/12/2026, live); Quarrata-Scandone Avellino (13/12/2026, live)
 - Giornata 14 girone B: 1 partite invece di 9 — mancano: Scandone Avellino-Siena (16/12/2026, ready); Latina-Loreto Pesaro (16/12/2026, ready); Lucca-Napoli Est (16/12/2026, ready); Roseto-Quarrata (16/12/2026, ready); Fabriano-Faenza (16/12/2026, ready); Ravenna-Luiss Roma (17/12/2026, ready); Herons Montecatini-Pielle Livorno (17/12/2026, ready); San Severo-Piombino (17/12/2026, ready)
 
-Profili giocatori incompleti (7 su 402 con almeno 5'; nel sito: "–"):
+Profili giocatori incompleti (7 su 403 con almeno 5'; nel sito: "–"):
 - Costantino Carullo (Scandone Avellino, A855388): manca ruolo, data di nascita
 - David Cornis (Loreto Pesaro, A830781): manca ruolo, nazionalità, data di nascita
 - Gianni Dubois (Lucca, A90928): manca data di nascita
