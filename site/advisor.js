@@ -3,10 +3,17 @@
 (function () {
 "use strict";
 const ROLE_KEYS = ["PM", "G", "AP", "AG", "C"];
-const SLOTS = {PM: 2, G: 2, AP: 2, AG: 2, C: 2};   // 10 posti, 2 per ruolo
+// 10 posti: 2 PM, 3 tra guardie e ali piccole, 3 ali grandi, 2 centri
+const RGROUPS = [{k: "PM", roles: ["PM"], n: 2, l: "Playmaker"}, {k: "G/AP", roles: ["G", "AP"], n: 3, l: "Guardie e ali piccole"},
+                 {k: "AG", roles: ["AG"], n: 3, l: "Ali grandi"}, {k: "C", roles: ["C"], n: 2, l: "Centri"}];
+const grpOf = role => RGROUPS.find(g => g.roles.includes(role)) || null;
+const SLOTS = {PM: 2, G: 3, AP: 3, AG: 3, C: 2};   // compatibilità (posti per ruolo singolo)
+const B_BUDGET = 0.45;   // in Serie B i valori sono più bassi: i budget di partenza si riducono in proporzione
+const presetVal = (k, target) => Math.round(S.presets[k] * (target === "b" ? B_BUDGET : 1) / 5) * 5;
+const BUDGETS = [{k: "salv", l: "Salvezza", v: 80}, {k: "meta", l: "Metà classifica", v: 110}, {k: "po", l: "Playoff", v: 140}, {k: "promo", l: "Promozione", v: 180}];
 const MAX_ROSTER = 10;
-const B_DISCOUNT = 0.85;   // profili di un giocatore di B valutati per la A2: -15% (avversari più deboli)
-const DEF_CONS = {maxStr: 2, minU21: 1, minMin: 10, minGp: 5, maxTop: "", v: 2};
+const B_DISCOUNT = 0.72;   // profili e rating di un giocatore di B valutati per la A2: -28% (avversari più deboli); è lo stesso sconto usato per il suo valore in crediti
+const DEF_CONS = {maxStr: 2, minU21: 1, minMin: 10, minGp: 5, maxTop: "", budget: 110, preset: "meta", v: 3};
 const LS = "a2-adv", LS_SAVED = "a2-adv-saved";
 
 let X = null;          // helper passati da app.js
@@ -19,6 +26,8 @@ function load() {
   if (!S || !S.cons) S = {target: "a2", roster: [], cons: Object.assign({}, DEF_CONS), filt: {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""}, name: ""};
   S.cons = Object.assign({}, DEF_CONS, S.cons);
   if (!S.cons.v) { S.cons.maxStr = DEF_CONS.maxStr; S.cons.v = 2; }   // regolamento: 2 stranieri (prima il valore di partenza era 3)
+  if (S.cons.v < 3) { S.cons.budget = DEF_CONS.budget; S.cons.preset = DEF_CONS.preset; S.cons.v = 3; }   // budget in crediti
+  S.presets = Object.assign(Object.fromEntries(BUDGETS.map(b => [b.k, b.v])), S.presets || {});
 }
 const save = () => localStorage.setItem(LS, JSON.stringify(S));
 const savedAll = () => { try { return JSON.parse(localStorage.getItem(LS_SAVED)) || {}; } catch (e) { return {}; } };
@@ -43,6 +52,8 @@ async function ensureData() {
 const get = id => POOL.get(id);
 const isStr = p => p.ita === 0;
 const isIta = p => p.ita === 1;
+const spent = pl => pl.reduce((s, p) => s + p.value, 0);
+const cr = v => X.fmt(v, v % 1 ? 1 : 0).replace(/,0$/, "");
 
 /* ---- punteggio dei profili di una squadra: media pesata come una rotazione.
    I giocatori si ordinano per rating: i primi 5 pesano 1 (quintetto), poi 0,7 0,5 0,4 0,25 0,15 (panchina).
@@ -101,11 +112,15 @@ function checkCons(players, cons) {
   if (nUnk) w.push(`${nUnk} ${nUnk == 1 ? "giocatore ha" : "giocatori hanno"} nazionalità da verificare: controlla se contano come stranieri.`);
   if (nU < cons.minU21) w.push(`Under 21: ${nU}, ne servono almeno ${cons.minU21}.`); else ok.push(`Under 21: ${nU} (minimo ${cons.minU21}).`);
   if (cons.maxTop !== "" && nTop > +cons.maxTop) w.push(`Fuoriclasse: ${nTop}, il limite impostato è ${cons.maxTop}.`);
-  for (const r of ROLE_KEYS) {
-    const n = players.filter(p => p.role === r).length;
-    if (!n) w.push(`Nessun ${X.ROLES[r].toLowerCase()} (${r}).`);
-    else if (n > SLOTS[r] + 1) w.push(`${n} giocatori nel ruolo ${r}: troppi per ${SLOTS[r]} posti.`);
+  const sp = spent(players);
+  if (sp > cons.budget) w.push(`Budget superato: ${cr(sp)} crediti spesi su ${cr(cons.budget)}.`); else ok.push(`Budget: ${cr(sp)} crediti spesi su ${cr(cons.budget)}, ne restano ${cr(cons.budget - sp)}.`);
+  for (const g of RGROUPS) {
+    const n = players.filter(p => g.roles.includes(p.role)).length;
+    if (!n) w.push(`Nessun giocatore nel ruolo ${g.k} (${g.l.toLowerCase()}).`);
+    else if (n > g.n) w.push(`${n} giocatori nel ruolo ${g.k}: i posti sono ${g.n}.`);
   }
+  const L5 = lineup(players, S.target);
+  if (players.length >= 5) for (const m of L5.miss) w.push(m);
   const noRole = players.filter(p => !p.role).length;
   if (noRole) w.push(`${noRole} giocatore senza ruolo noto.`);
   return {w, ok, nStr, nU, nTop};
@@ -114,6 +129,8 @@ function eligible(p, players, cons, filt, target) {
   if (players.some(q => q.id === p.id || (q.key === p.key))) return false;
   if (S.removed && S.removed.includes(p.id)) return false;   // tolto a mano: non riproporlo
   if (p.min < cons.minMin || p.gp < cons.minGp) return false;
+  if (p.value > cons.budget - spent(players) - Math.max(0, MAX_ROSTER - players.length - 1)) return false;   // budget: resta almeno 1 credito per ogni posto libero
+  const g = grpOf(p.role); if (g && players.filter(q => g.roles.includes(q.role)).length >= g.n) return false;
   if (isStr(p) && players.filter(isStr).length >= cons.maxStr) return false;
   if (p.ita == null) return false;   // nazionalità da verificare: non suggerito
   if (cons.maxTop !== "" && p.tier.key === "top" && players.filter(q => q.tier.key === "top").length >= +cons.maxTop) return false;
@@ -143,7 +160,7 @@ function impact(p, players, target, k, profs) {
   const before = teamProfile(players, target, profs), after = teamProfile(players.concat([p]), target, profs);
   const dk = after[k] - before[k];
   const dAll = profs.reduce((s, pf) => s + after[pf.k] - before[pf.k], 0);
-  const roleFull = p.role && players.filter(q => q.role === p.role).length >= SLOTS[p.role];
+  const roleFull = false;
   const rat = p.lk === "b" && target === "a2" ? p.rating * B_DISCOUNT : p.rating;
   return dk * 1.0 + dAll * 0.25 + rat * 0.12 - (roleFull ? 8 : 0) - (p.role ? 0 : 5);
 }
@@ -167,34 +184,126 @@ function why(p, k, players, target) {
   }[k];
   return `Porta il profilo "${pf.label.toLowerCase()}" da ${Math.round(before)} a ${Math.round(after)}: ${nums}.`;
 }
+/* ---- quintetto e squadra con budget ---- */
+const eff = (p, target) => effRating(p, target);
+const isCreator = p => (p.prof.creator || 0) >= 60;
+const isShooter = p => (p.prof.three || 0) >= 60;
+const isBig = p => (p.role === "AG" || p.role === "C") && (p.prof.rim || 0) >= 60;
+const onlyPts = p => p.labels.some(l => l.k === "pts") || ((p.prof.scorer || 0) >= 70 && (p.prof.creator || 0) < 40 && (p.prof.dirty || 0) < 40 && (p.prof.rim || 0) < 40);
+// miglior quintetto: 1 PM, 2 tra G e AP, 1 AG, 1 C, con profili complementari
+function lineup(pl, target) {
+  const by = r => pl.filter(p => r.includes(p.role)).sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 4);
+  const pm = by(["PM"]), wg = by(["G", "AP"]), ag = by(["AG"]), c = by(["C"]);
+  let best = null;
+  const score = five => {
+    let sc = five.reduce((s, p) => s + eff(p, target), 0);
+    const miss = [];
+    if (!five.some(isCreator)) { sc -= 12; miss.push("Nel quintetto manca un creatore di gioco."); }
+    if (!five.some(isShooter)) { sc -= 12; miss.push("Nel quintetto manca un tiratore da tre."); }
+    if (!five.some(isBig)) { sc -= 12; miss.push("Nel quintetto manca un lungo che prende rimbalzi o protegge il ferro."); }
+    const op = five.filter(onlyPts).length; if (op > 2) { sc -= 12 * (op - 2); miss.push(`Nel quintetto ci sono ${op} giocatori che vivono solo di punti.`); }
+    return {sc, miss};
+  };
+  const try5 = five => { const r = score(five); if (!best || r.sc > best.sc) best = {five, sc: r.sc, miss: r.miss}; };
+  for (const a of pm.length ? pm : [null]) for (let i = 0; i < Math.max(1, wg.length); i++) for (let j = i + 1; j < Math.max(2, wg.length); j++)
+    for (const d of ag.length ? ag : [null]) for (const e of c.length ? c : [null])
+      try5([a, wg[i], wg[j], d, e].filter(Boolean));
+  if (!best) best = {five: [], sc: 0, miss: []};
+  const bench = pl.filter(p => !best.five.includes(p)).sort((a, b) => eff(b, target) - eff(a, target));
+  return {five: best.five, bench, sc: best.sc, miss: best.miss};
+}
+const BENCH_W = [0.55, 0.5, 0.4, 0.3, 0.25];
+function teamScore(pl, target, cons) {
+  const L = lineup(pl, target);
+  let sc = L.sc - 15 * Math.max(0, 5 - L.five.length);
+  L.bench.forEach((p, i) => { sc += (BENCH_W[i] || 0.2) * eff(p, target); if (p.min < 14) sc -= 4; if (p.tier.key === "pan") sc -= 6; });
+  sc -= 40 * Math.max(0, cons.minU21 - pl.filter(p => p.u21).length);
+  return sc;
+}
+function feasible(pl, cons, locked) {
+  if (spent(pl) > Math.max(cons.budget, spent(locked))) return false;
+  if (pl.filter(isStr).length > Math.max(cons.maxStr, locked.filter(isStr).length)) return false;
+  if (cons.maxTop !== "" && pl.filter(p => p.tier.key === "top").length > Math.max(+cons.maxTop, locked.filter(p => p.tier.key === "top").length)) return false;
+  for (const g of RGROUPS) { const n = pl.filter(p => g.roles.includes(p.role)).length; if (n > Math.max(g.n, locked.filter(p => g.roles.includes(p.role)).length)) return false; }
+  return true;
+}
 function complete(players, target, cons) {
-  const profs = profsFor(target), chosen = [], cur = players.slice(), log = [];
-  const ok = p => eligible(p, cur, cons, {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""}, target);
-  while (cur.length < MAX_ROSTER) {
-    const left = MAX_ROSTER - cur.length;
-    const needU = Math.max(0, cons.minU21 - cur.filter(p => p.u21).length);
-    const need = ROLE_KEYS.map(r => [r, SLOTS[r] - cur.filter(p => p.role === r).length]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
-    const role = need.length ? need[0][0] : null;
-    let cand = [...POOL.values()].filter(p => ok(p) && (!role || p.role === role));
-    if (needU >= left) cand = cand.filter(p => p.u21);
-    if (!cand.length) cand = [...POOL.values()].filter(p => ok(p) && (needU < left || p.u21));
-    if (!cand.length) break;
-    const base = teamProfile(cur, target, profs), baseSum = profs.reduce((s, pf) => s + base[pf.k], 0);
-    let best = null;
-    for (const p of cand) {
-      const a = teamProfile(cur.concat([p]), target, profs);
-      const gain = profs.reduce((s, pf) => s + a[pf.k], 0) - baseSum;
-      const rat = p.lk === "b" && target === "a2" ? p.rating * B_DISCOUNT : p.rating;
-      const sc = gain + rat * 0.5;
-      if (!best || sc > best.sc) best = {p, sc, gain, a};
-    }
-    cur.push(best.p); chosen.push(best.p);
-    const up = profs.map(pf => [pf, best.a[pf.k] - base[pf.k]]).sort((x, y) => y[1] - x[1])[0];
-    log.push(`${best.p.name} (${best.p.role || "–"}, ${best.p.teamName}, ${LG[best.p.lk].short}, rating ${best.p.rating})`
-      + `${role ? ` per coprire il ruolo ${role}` : ""}${needU >= left ? ", Under 21 richiesto dai vincoli" : ""}`
-      + (up && up[1] > 0.5 ? `; migliora soprattutto "${up[0].label.toLowerCase()}" (+${Math.round(up[1])})` : "") + ".");
+  const locked = players.slice(), free = MAX_ROSTER - locked.length;
+  if (free <= 0) return {chosen: [], log: [], expl: null};
+  const nf = {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""};
+  const base = [...POOL.values()].filter(p => p.role && p.ita != null && p.min >= cons.minMin && p.gp >= cons.minGp && !(S.removed || []).includes(p.id)
+    && !locked.some(q => q.key === p.key || q.id === p.id));
+  // candidati: per gruppo di ruolo i più forti e quelli che rendono di più per quello che costano
+  const cand = new Set();
+  for (const g of RGROUPS) {
+    const gp = base.filter(p => g.roles.includes(p.role));
+    gp.slice().sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 45).forEach(p => cand.add(p));
+    gp.slice().sort((a, b) => eff(b, target) / b.value - eff(a, target) / a.value).slice(0, 45).forEach(p => cand.add(p));
+    gp.filter(p => p.u21).sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 10).forEach(p => cand.add(p));
   }
-  return {chosen, log};
+  const C = [...cand];
+  const grpCount = (pl, g) => pl.filter(p => g.roles.includes(p.role)).length;
+  // partenza: riempi i posti per gruppo con chi rende di più per credito, restando nel budget
+  function greedy(noise) {
+    const pl = locked.slice();
+    while (pl.length < MAX_ROSTER) {
+      const left = MAX_ROSTER - pl.length, rem = cons.budget - spent(pl), per = rem / left;
+      const need = RGROUPS.map(g => [g, g.n - grpCount(pl, g)]).filter(x => x[1] > 0).sort((a, b) => b[1] - a[1]);
+      const g = need.length ? need[0][0] : null;
+      const opts = C.filter(p => !pl.includes(p) && (!g || g.roles.includes(p.role)) && p.value <= rem - (left - 1) && feasible(pl.concat([p]), cons, locked));
+      if (!opts.length) break;
+      const sc = p => eff(p, target) - 3 * Math.max(0, p.value - per) + (noise ? Math.random() * noise : 0) + (p.u21 && pl.filter(q => q.u21).length < cons.minU21 ? 15 : 0);
+      pl.push(opts.sort((a, b) => sc(b) - sc(a))[0]);
+    }
+    return pl;
+  }
+  // miglioramento: scambia un giocatore non bloccato con un candidato se la squadra migliora
+  function improve(pl) {
+    let cur = teamScore(pl, target, cons);
+    for (let it = 0; it < 40; it++) {
+      let best = null;
+      for (let i = locked.length; i < pl.length; i++) for (const c of C) {
+        if (pl.includes(c)) continue;
+        const nx = pl.slice(); nx[i] = c;
+        if (!feasible(nx, cons, locked)) continue;
+        const v = teamScore(nx, target, cons);
+        if (v > cur + 0.01 && (!best || v > best.v)) best = {nx, v};
+      }
+      if (!best) break;
+      pl = best.nx; cur = best.v;
+    }
+    return {pl, v: cur};
+  }
+  let best = null;
+  for (const noise of [0, 6, 12, 20]) { const r = improve(greedy(noise)); if (!best || r.v > best.v) best = r; }
+  const chosen = best.pl.slice(locked.length);
+  return {chosen, log: [], expl: explain(best.pl, target, cons, chosen)};
+}
+// spiegazione in parole semplici
+function explain(pl, target, cons, chosen) {
+  if (!pl.length) return null;
+  const L = lineup(pl, target), A = analyse(pl, target), sp = spent(pl);
+  const nm = p => `${p.name} (${p.role}, ${cr(p.value)} crediti)`;
+  const star = pl.slice().sort((a, b) => b.value - a.value)[0];
+  const out = [];
+  out.push(`La spesa più grossa è ${nm(star)}: ${star.tier.label.toLowerCase()} con rating ${star.rating}, ${star.phrase.split(": ").slice(1).join(": ") || "il giocatore più forte che il budget permette"}.`);
+  const cheap = pl.filter(p => p !== star).sort((a, b) => a.value / Math.max(8, a.min) - b.value / Math.max(8, b.min)).slice(0, 3);
+  const cheapCost = cheap.reduce((s, p) => s + p.value, 0), cheapMin = cheap.reduce((s, p) => s + p.min, 0) / Math.max(1, cheap.length);
+  if (cheap.length) out.push(`Il risparmio è su ${cheap.map(p => `${p.name} (${p.role})`).join(", ")}: costano ${cr(cheapCost)} crediti in tutto ma giocano in media ${X.fmt(cheapMin)} minuti a partita: giocano davvero, a un prezzo basso.`);
+  const deals = pl.filter(p => p !== star && p.rating >= 50).sort((a, b) => b.deal - a.deal).slice(0, 2);
+  if (deals.length) out.push(`${deals.length > 1 ? "Gli affari sono" : "L'affare è"} ${deals.map(p => `${p.name} (rating ${p.rating} per ${cr(p.value)} crediti${p.u21 ? ", Under 21" : p.lk === "b" && target === "a2" ? ", dalla Serie B" : p.min < 20 ? ", gioca pochi minuti" : ""})`).join(" e ")}: rendono come giocatori che costerebbero di più.`);
+  const tight = cons.budget - sp < 3;
+  if (A.gaps.length) {
+    const wp = A.profs.find(x => x.k === A.gaps[0].k);
+    out.push(`Il punto debole è il profilo «${wp.label}»: la squadra è a ${Math.round(A.tp[wp.k])} contro ${Math.round(A.ref.avg[wp.k])} della media del campionato${tight ? ", e con questo budget non restano crediti per migliorarlo" : ""}.`);
+  } else {
+    const wp = A.profs.slice().sort((a, b) => (A.tp[a.k] - A.ref.top[a.k]) - (A.tp[b.k] - A.ref.top[b.k]))[0];
+    if (wp && A.tp[wp.k] < A.ref.top[wp.k]) out.push(`Nessun profilo è sotto la media del campionato; rispetto alle prime 4 il più debole è «${wp.label}» (${Math.round(A.tp[wp.k])} contro ${Math.round(A.ref.top[wp.k])})${tight ? ", e per salire servirebbero altri crediti" : ""}.`);
+    else out.push("Tutti i profili della squadra sono all'altezza delle prime 4 del campionato.");
+  }
+  if (L.miss.length) out.push(L.miss.join(" "));
+  out.push(`Spesi ${cr(sp)} crediti su ${cr(cons.budget)}; ${pl.filter(isStr).length} stranieri, ${pl.filter(p => p.u21).length} Under 21.`);
+  return out;
 }
 
 /* ---- grafico radar ---- */
@@ -224,7 +333,7 @@ function pRow(p, target, opts = {}) {
   return `<div class="ap">
     <div class="ap-main">${X.tierBadge(p.tier, p.rating)}<a class="pl" href="#${p.lk}/giocatore-${p.key}">${X.esc(p.name)}</a>
       <small>${X.roleTag(p.role)}${X.esc(p.teamName)} · ${X.esc(lg)} · ${p.age != null ? p.age + " anni" : "età –"} · ${X.esc(p.naz || "–")}${isStr(p) ? " (str.)" : p.ita == null ? " (da verificare)" : ""}${p.u21 ? " · <b>U21</b>" : ""}</small>
-      <small>rating <b>${p.rating}</b> · ${p.gp} pg · ${X.fmt(p.min)}' · voto ${X.fmt(p.voto)} · ${X.fmt(p.pts)} pt · ${X.fmt(p.reb)} rb · ${X.fmt(p.ast)} as · TS ${X.fmt(p.ts, 0)}%</small>
+      <small><b class="cost">${cr(p.value)} crediti</b> · rating <b>${p.rating}</b> · ${p.gp} partite · ${X.fmt(p.min)} minuti · voto ${X.fmt(p.voto)} · ${X.fmt(p.pts)} punti · ${X.fmt(p.reb)} rimbalzi · ${X.fmt(p.ast)} assist</small>
       ${opts.why ? `<small class="why">${X.esc(opts.why)}</small>` : ""}
       ${p.lk === "b" && target === "a2" ? `<small class="warnb">Numeri ottenuti in Serie B, contro avversari più deboli.</small>` : ""}
     </div>
@@ -264,21 +373,28 @@ function draw(app) {
   const saved = savedAll();
   const teamOpts = Object.entries(LG).map(([k, L]) => `<optgroup label="${X.esc(L.short)}">${L.data.teams.map((t, i) => [t[1], i]).sort((a, b) => a[0].localeCompare(b[0], "it"))
     .map(([n, i]) => `<option value="${k}|${i}">${X.esc(n)} (${X.esc(L.short)})</option>`).join("")}</optgroup>`).join("");
-  const byRole = ROLE_KEYS.map(r => [r, players.filter(p => p.role === r)]);
-  const noRole = players.filter(p => !ROLE_KEYS.includes(p.role));
+  const byRole = RGROUPS.map(g => [g, players.filter(p => g.roles.includes(p.role))]);
+  const sp = spent(players), L5 = lineup(players, target), left = cons.budget - sp;
+  const noRole = players.filter(p => !grpOf(p.role));
   const gapKeys = (A.gaps.length ? A.gaps.slice(0, 3).map(g => g.k)
     : profs.map(pf => pf.k).sort((a, b) => (A.tp[a] - A.ref.avg[a]) - (A.tp[b] - A.ref.avg[b])).slice(0, 2));
 
   app.innerHTML = `
   <div class="card warn">I suggerimenti si basano <b>solo sulle statistiche</b>: niente stipendi, contratti né disponibilità dei giocatori.</div>
-  <div class="card"><h2>Costruisci squadra</h2><p class="lead">Fai il direttore sportivo: scegli 10 giocatori di A2 e B e guarda punti di forza e lacune della tua squadra.</p>
+  <div class="card"><h2>Costruisci squadra</h2><p class="lead">Fai il direttore sportivo: scegli 10 giocatori di A2 e B con un budget in crediti e guarda punti di forza e lacune della tua squadra.</p>
     <div class="advgrid">
       <label class="ctl">Campionato <select id="a-target">${Object.entries(LG).map(([k, L]) => `<option value="${k}"${k === target ? " selected" : ""}>${X.esc(L.short)}</option>`).join("")}</select></label>
       <label class="ctl grow">Parti da <select id="a-start"><option value="">— scegli una squadra —</option><option value="zero">Da zero (roster vuoto)</option>${teamOpts}</select></label>
     </div>
+    <div class="advgrid" style="margin-top:8px">
+      <label class="ctl">Budget <select id="a-preset">${BUDGETS.map(b => `<option value="${b.k}"${cons.preset === b.k ? " selected" : ""}>${X.esc(b.l)} (${presetVal(b.k, target)})</option>`).join("")}<option value="custom"${cons.preset === "custom" ? " selected" : ""}>Personalizzato</option></select></label>
+      <label class="ctl">Crediti <input id="a-budget" type="number" min="10" max="400" step="5" value="${cons.budget}" style="width:80px"></label>
+    </div>
+    <div class="budgetbar${left < 0 ? " over" : ""}"><div style="width:${Math.min(100, sp / cons.budget * 100)}%"></div></div>
+    <p class="note" style="margin-top:4px"><b>${cr(sp)}</b> crediti spesi · <b>${cr(left)}</b> rimasti su ${cr(cons.budget)}. <a href="#${X.LKEY}/come-valore">Come si calcola il valore</a></p>
     <label class="ctl grow" style="margin-top:8px"><input id="a-search" type="search" placeholder="Cerca un giocatore di A2 o B da aggiungere" autocomplete="off"></label>
     <div id="a-res" class="ares"></div>
-    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
+    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cr(cons.budget)} crediti, ${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
       <div class="advgrid" style="margin-top:8px">
         <label class="ctl">Max stranieri <input type="number" min="0" max="10" data-c="maxStr" value="${cons.maxStr}"></label>
         <label class="ctl">Min Under 21 <input type="number" min="0" max="10" data-c="minU21" value="${cons.minU21}"></label>
@@ -286,15 +402,17 @@ function draw(app) {
         <label class="ctl">Partite min. <input type="number" min="1" max="40" data-c="minGp" value="${cons.minGp}"></label>
         <label class="ctl">Max fuoriclasse <input type="number" min="0" max="10" data-c="maxTop" value="${cons.maxTop}" placeholder="nessuno"></label>
       </div>
-      <p class="note">Valori di partenza: <b>2 stranieri</b> (la regola LNP), almeno 1 Under 21, 10 minuti e 5 partite. Puoi cambiarli. È straniero chi non è formato in Italia e non ha il passaporto italiano: i nati all'estero cresciuti nei vivai italiani contano come italiani. <a href="#${X.LKEY}/come-filtri">Come lo stabiliamo</a></p>
+      <p class="note">Valori di partenza: budget "Metà classifica" (110 crediti), <b>2 stranieri</b> (la regola LNP), almeno 1 Under 21, 10 minuti e 5 partite. Puoi cambiarli. È straniero chi non è formato in Italia e non ha il passaporto italiano: i nati all'estero cresciuti nei vivai italiani contano come italiani. <a href="#${X.LKEY}/come-filtri">Come lo stabiliamo</a></p>
     </details>
   </div>
 
   <div class="card"><div class="row between"><h2>Roster (${players.length}/${MAX_ROSTER})</h2>
       <div class="row"><button class="btn" id="a-complete"${players.length >= MAX_ROSTER ? " disabled" : ""}>Completa la squadra</button><button class="btn ghost" id="a-clear">Svuota</button></div></div>
-    <div id="a-log"></div>
-    ${byRole.map(([r, list]) => `<div class="slot"><div class="slot-h"><b>${r}</b> ${X.esc(X.ROLES[r])} <span class="note">${list.length}/${SLOTS[r]}</span></div>
-      ${list.map(p => pRow(p, target)).join("")}${Array.from({length: Math.max(0, SLOTS[r] - list.length)}, () => `<div class="ap empty">posto libero</div>`).join("")}</div>`).join("")}
+    <div id="a-log">${S.expl && S.expl.length ? `<div class="ex expl"><div class="t">Perché la squadra è fatta così</div>${S.expl.map(t => `<p>${X.esc(t)}</p>`).join("")}</div>` : ""}</div>
+    ${players.length >= 5 ? `<div class="five"><h3>Quintetto titolare</h3><div class="fivegrid">${L5.five.map(p => `<div><b class="role">${p.role}</b><a class="pl" href="#${p.lk}/giocatore-${p.key}">${X.esc(p.name)}</a><small>${X.tierBadge(p.tier, p.rating)} ${cr(p.value)} cr.</small><small class="tags">${[isCreator(p) ? "creatore" : "", isShooter(p) ? "tiratore" : "", isBig(p) ? "rimbalzi/ferro" : "", onlyPts(p) ? "solo punti" : ""].filter(Boolean).join(" · ")}</small></div>`).join("")}</div>
+      <p class="note">Panchina: ${L5.bench.map(p => `${X.esc(p.name)} (${p.role || "–"}, ${X.fmt(p.min)}')`).join(", ") || "–"}</p></div>` : ""}
+    ${byRole.map(([g, list]) => `<div class="slot"><div class="slot-h"><b>${g.k}</b> ${X.esc(g.l)} <span class="note">${list.length}/${g.n} · ${cr(spent(list))} crediti</span></div>
+      ${list.map(p => pRow(p, target)).join("")}${Array.from({length: Math.max(0, g.n - list.length)}, () => `<div class="ap empty">posto libero</div>`).join("")}</div>`).join("")}
     ${noRole.length ? `<div class="slot"><div class="slot-h"><b>?</b> Ruolo non noto</div>${noRole.map(p => pRow(p, target)).join("")}</div>` : ""}
   </div>
 
@@ -305,7 +423,7 @@ function draw(app) {
     <div class="radarwrap">${radar([{cls: "s0", v: A.ref.avg}, {cls: "s2", v: A.ref.top}, {cls: "s1", v: A.tp, dots: true}], profs)}</div>
     <div class="tblwrap inl"><table class="small"><thead><tr><th class="c0">Profilo</th><th>Tua</th><th>Media</th><th>Prime 4</th></tr></thead><tbody>
       ${profs.map(pf => `<tr><td class="c0">${X.esc(pf.label)}</td><td class="v">${Math.round(A.tp[pf.k])}</td><td>${Math.round(A.ref.avg[pf.k])}</td><td>${Math.round(A.ref.top[pf.k])}</td></tr>`).join("")}</tbody></table></div>
-    <p class="note">Punteggio di squadra = media dei profili dei giocatori pesata come una rotazione: ordinati per rating, i primi 5 contano 1, la panchina 0,7-0,15 (posto vuoto = 0). Prime 4: ${A.ref.top4.map(t => X.esc(t.name)).join(", ")}.${target === "a2" && players.some(p => p.lk === "b") ? " I profili dei giocatori di B contano l'85% (avversari più deboli)." : ""}</p>
+    <p class="note">Punteggio di squadra = media dei profili dei giocatori pesata come una rotazione: ordinati per rating, i primi 5 contano 1, la panchina 0,7-0,15 (posto vuoto = 0). Prime 4: ${A.ref.top4.map(t => X.esc(t.name)).join(", ")}.${target === "a2" && players.some(p => p.lk === "b") ? " I profili dei giocatori di B contano il 72% (avversari più deboli)." : ""}</p>
     <h3>Fasce</h3>
     <div class="tiers">${tierCount.map(([t, n]) => `<div>${X.tierBadge(t)} <b>${n}</b> <span class="note">${X.esc(t.label)}</span></div>`).join("")}</div>
     <h3>Punti di forza e lacune</h3>
@@ -355,15 +473,17 @@ function savedTable(saved) {
 function bind(app) {
   const $ = s => app.querySelector(s), $$ = s => [...app.querySelectorAll(s)];
   const redraw = () => { save(); const y = scrollY; draw(app); scrollTo(0, y); };
-  $("#a-target").onchange = e => { S.target = e.target.value; redraw(); };
+  $("#a-target").onchange = e => { S.target = e.target.value; if (S.cons.preset !== "custom") S.cons.budget = presetVal(S.cons.preset, S.target); S.expl = null; redraw(); };
   $("#a-start").onchange = e => {
     const v = e.target.value; if (!v) return;
     S.removed = [];
+    S.expl = null;
     if (v === "zero") { S.roster = []; S.name = ""; }
     else {
       const [k, i] = v.split("|");
       const list = currentRoster(k, +i);
       S.roster = list.slice(0, MAX_ROSTER).map(p => p.id); S.target = k; S.name = LG[k].data.teams[+i][1];
+      if (S.cons.preset !== "custom") S.cons.budget = presetVal(S.cons.preset, k);
       S._dropped = list.slice(MAX_ROSTER).map(p => p.name);
     }
     redraw();
@@ -381,19 +501,23 @@ function bind(app) {
     if (S.roster.length >= MAX_ROSTER) { alert(`Il roster ha già ${MAX_ROSTER} giocatori.`); return; }
     const p = get(id);
     if (S.roster.some(x => get(x) && get(x).key === p.key)) return;
-    S.roster.push(id); S.removed = (S.removed || []).filter(x => x !== id); redraw();
+    S.roster.push(id); S.removed = (S.removed || []).filter(x => x !== id); S.expl = null; redraw();
   };
   $$("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
-  $$("[data-del]").forEach(b => b.onclick = () => { S.roster = S.roster.filter(x => x !== b.dataset.del); (S.removed = S.removed || []).push(b.dataset.del); redraw(); });
+  $$("[data-del]").forEach(b => b.onclick = () => { S.roster = S.roster.filter(x => x !== b.dataset.del); (S.removed = S.removed || []).push(b.dataset.del); S.expl = null; redraw(); });
   $$("[data-c]").forEach(inp => inp.onchange = () => { const k = inp.dataset.c; S.cons[k] = k === "maxTop" ? (inp.value === "" ? "" : +inp.value) : +inp.value; redraw(); });
   $$("[data-f2]").forEach(inp => inp.onchange = () => { const k = inp.dataset.f2; S.filt[k] = inp.type === "checkbox" ? inp.checked : inp.value; redraw(); });
-  $("#a-clear").onclick = () => { if (confirm("Svuotare il roster?")) { S.roster = []; redraw(); } };
+  $("#a-clear").onclick = () => { if (confirm("Svuotare il roster?")) { S.roster = []; S.removed = []; S.expl = null; redraw(); } };
   $("#a-complete").onclick = () => {
-    const r = complete(rosterPlayers(), S.target, S.cons);
-    S.roster = S.roster.concat(r.chosen.map(p => p.id)); redraw();
-    $("#a-log").innerHTML = r.chosen.length ? `<div class="ex"><div class="t">Ho aggiunto ${r.chosen.length} ${r.chosen.length == 1 ? "giocatore" : "giocatori"}</div><ul>${r.log.map(l => `<li>${X.esc(l)}</li>`).join("")}</ul>
-      <p class="note">Per ogni posto libero scelgo, tra chi rispetta i vincoli, il giocatore del ruolo più scoperto che alza di più la somma dei profili della squadra, con un piccolo peso al rating.</p></div>` : `<p class="note">Nessun giocatore disponibile che rispetti i vincoli.</p>`;
+    const btn = $("#a-complete"); btn.disabled = true; btn.textContent = "Cerco la squadra…";
+    setTimeout(() => {
+      const r = complete(rosterPlayers(), S.target, S.cons);
+      S.roster = S.roster.concat(r.chosen.map(p => p.id)); S.expl = r.expl; redraw();
+      if (!r.chosen.length) $("#a-log").innerHTML = `<p class="note">Nessun giocatore disponibile che rispetti budget e vincoli.</p>`;
+    }, 30);
   };
+  $("#a-preset").onchange = e => { const k = e.target.value; S.cons.preset = k; if (k !== "custom") S.cons.budget = presetVal(k, S.target); S.expl = null; redraw(); };
+  $("#a-budget").onchange = e => { const v = Math.max(10, +e.target.value || 0); S.cons.budget = v; if (S.cons.preset !== "custom") S.presets[S.cons.preset] = Math.round(v / (S.target === "b" ? B_BUDGET : 1)); S.expl = null; redraw(); };
   $("#a-name").onchange = e => { S.name = e.target.value.trim(); save(); };
   $("#a-save").onclick = () => {
     const n = ($("#a-name").value || "").trim() || `Squadra ${Object.keys(savedAll()).length + 1}`;
@@ -417,14 +541,13 @@ async function teamImage() {
   if (!pl.length) { alert("Il roster è vuoto."); return; }
   const A = analyse(pl, target);
   const starters = [], bench = [];
-  for (const r of ROLE_KEYS) { const b = pl.filter(p => p.role === r).sort((a, b) => b.rating - a.rating)[0]; if (b) starters.push(b); }
-  pl.slice().sort((a, b) => b.rating - a.rating).forEach(p => { if (!starters.includes(p)) (starters.length < 5 ? starters : bench).push(p); });
+  const L5 = lineup(pl, target); L5.five.forEach(p => starters.push(p)); L5.bench.forEach(p => (starters.length < 5 ? starters : bench).push(p));
   const c = document.createElement("canvas"); c.width = c.height = 1080; const x = c.getContext("2d");
   const g = x.createLinearGradient(0, 0, 1080, 1080); g.addColorStop(0, "#0f2f57"); g.addColorStop(1, "#1a5fae"); x.fillStyle = g; x.fillRect(0, 0, 1080, 1080);
   const font = (w, s) => `${w} ${s}px -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif`;
   const TC = {top: "#f2c94c", alto: "#c9a7ff", tit: "#6fd08a", rot: "#6fb0ff", pan: "#9a9a9a"};
   x.fillStyle = "#fff"; x.font = font(800, 64); x.fillText(clip(x, S.name || "La mia squadra", 940), 60, 110);
-  x.font = font(500, 30); x.fillStyle = "rgba(255,255,255,.8)"; x.fillText(`Costruita per la ${LG[target].name} 2026/27 · rating medio ${Math.round(pl.reduce((s, p) => s + p.rating, 0) / pl.length)}`, 62, 160);
+  x.font = font(500, 30); x.fillStyle = "rgba(255,255,255,.8)"; x.fillText(`Costruita per la ${LG[target].name} 2026/27 · ${cr(spent(pl))} crediti su ${cr(S.cons.budget)}`, 62, 160);
   // campo con il quintetto
   x.strokeStyle = "rgba(255,255,255,.25)"; x.lineWidth = 4; rr(x, 60, 200, 600, 520, 24); x.stroke();
   x.beginPath(); x.arc(360, 720, 220, Math.PI, 2 * Math.PI); x.stroke(); x.strokeRect(290, 560, 140, 160);

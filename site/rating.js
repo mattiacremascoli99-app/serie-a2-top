@@ -165,9 +165,39 @@ function compute(data) {
       r.labels.push({k: "pts", t: "Solo punti", d: `tanti punti ma TS% ${r.ts.toFixed(1)} e poco lavoro sporco`});
     r.phrase = phrase(r, profs);
   });
+  const rounds = Math.max(1, ...data.games.map(g => g[0]));
+  L.forEach(r => { r.value = valueOf(r, data.league, rounds, data.updated && data.updated.slice(0, 10)); r.fair = fairOf(r, data.league); r.deal = r.fair / r.value; });
   const byKey = new Map(L.map(r => [r.key, r]));
   return {list: L, byKey, profs, prior: PRI, base: base.length, Z};
 }
+
+/* Valore di mercato in crediti: stima dalle statistiche, NON lo stipendio reale.
+   Scala: il miglior giocatore di A2 vale circa 30 crediti, uno di fine panchina 1-2. */
+const VAL = {max: 25, exp: 3, minFull: 28, minFloor: 0.35, gpShare: 0.7, str: 1.15, unk: 1.05, b: 0.72,
+  age: [[19, 0.8], [22, 0.9], [32, 1], [34, 0.9], [99, 0.8]]};
+function ageAt(birth, ref) {
+  if (!birth) return null;
+  const b = new Date(birth), d = ref ? new Date(ref) : new Date();
+  let a = d.getFullYear() - b.getFullYear();
+  if (d.getMonth() < b.getMonth() || (d.getMonth() === b.getMonth() && d.getDate() < b.getDate())) a--;
+  return a;
+}
+function valueOf(r, lk, rounds, ref) {
+  // Serie B: il rating vale il 72% di quello di A2 (avversari più deboli), quindi costa come un giocatore di A2 con quel rating
+  const q = (r.rating || 0) / 100 * (lk === "b" ? VAL.b : 1);
+  const base = 1 + VAL.max * Math.pow(q, VAL.exp);
+  const fMin = Math.min(1.05, Math.max(VAL.minFloor, VAL.minFloor + (1 - VAL.minFloor) * r.min / VAL.minFull));
+  const fGp = 0.55 + 0.45 * Math.min(1, r.gp / Math.max(1, VAL.gpShare * rounds));
+  const age = ageAt(r.birth, ref);
+  const fAge = age == null ? 1 : VAL.age.find(([lim]) => age <= lim)[1];
+  const fStr = r.ita === 0 ? VAL.str : r.ita == null ? VAL.unk : 1;
+  const fLg = 1;
+  const v = base * fMin * fGp * fAge * fStr * fLg;
+  r.vf = {base, fMin, fGp, fAge, fStr, fLg, age};
+  return Math.max(1, Math.round(v * 2) / 2);
+}
+// "affare": quanto vale il suo rendimento (solo rating, minutaggio pieno, nel suo campionato) rispetto a quanto costa
+const fairOf = (r, lk) => 1 + VAL.max * Math.pow((r.rating || 0) / 100 * (lk === "b" ? VAL.b : 1), VAL.exp);
 
 function phrase(r, profs) {
   const sorted = profs.map(p => [p, r.prof[p.k]]).sort((a, b) => b[1] - a[1]);
@@ -184,5 +214,5 @@ function phrase(r, profs) {
   return s;
 }
 
-window.LNPR = {TIERS, tierOf, RW, PRIOR_GAMES, PRIOR_SHOTS, PRIOR_3PA, PRIOR_Q, PROFILES, compute, percentiles, quantile, votoDef};
+window.LNPR = {VAL, valueOf, ageAt, TIERS, tierOf, RW, PRIOR_GAMES, PRIOR_SHOTS, PRIOR_3PA, PRIOR_Q, PROFILES, compute, percentiles, quantile, votoDef};
 })();

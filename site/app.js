@@ -313,7 +313,7 @@ function renderSeason(onlyTable) {
   $("#s-count").textContent = `${list.length} giocatori con almeno ${min} ${min == 1 ? "partita" : "partite"}${mode === "p30" ? " e almeno 10 minuti di media" : ""}${fl ? " · " + fl : ""} · ${mode === "p30" ? "valori per 30 minuti" : "valori medi a partita"} · tocca un titolo di colonna per ordinare`;
   if (!onlyTable) {
     const base = seasonData().filter(r => r.gp >= min && passes(r.p));
-    quintet($("#s-q5"), base, `Quintetto ideale della stagione`, `miglior voto medio per ruolo, almeno ${min} partite${fl ? " · " + fl : ""}`);
+    quintet($("#s-q5"), base, `Migliori per ruolo della stagione`, `miglior voto medio per ruolo, almeno ${min} partite${fl ? " · " + fl : ""}`);
     if ($("#s-sc")) scatter($("#s-sc"), "s", base, "Lavoro sporco medio e % reale al tiro (stagione)");
   }
 }
@@ -388,7 +388,7 @@ function renderRound(onlyTable) {
     const top = byV.slice(0, 15), mx = top.length ? Math.max(1, top[0].voto) : 1;
     $("#g-top").innerHTML = top.length ? top.map((r, i) => `<li><span class="k">${i + 1}</span><div><div class="nm">${plink(r.p, r.name)} ${badge(r.p)} <span class="ln">· ${r.role ? r.role + " · " : ""}${esc(r.team)} ${esc(r.opp)}</span></div>
       <div class="ln">${line(r)} · ${r.min}'</div><div class="bar" style="width:${Math.max(4, r.voto / mx * 100)}%"></div></div><span class="vt">${fmt(r.voto)}</span></li>`).join("") : `<li class="empty">Nessun giocatore con questi filtri</li>`;
-    quintet($("#g-q5"), data, `Quintetto ideale della ${gRound}ª giornata`, `miglior voto per ruolo${fl ? " · " + fl : ""}`);
+    quintet($("#g-q5"), data, `Migliori per ruolo della ${gRound}ª giornata`, `miglior voto per ruolo${fl ? " · " + fl : ""}`);
     if ($("#g-sc")) scatter($("#g-sc"), "g", data, `Lavoro sporco e % reale al tiro (${gRound}ª giornata)`);
   }
   makeTable($("#g-tbl"), G_COLS(), gState, data, {rerender:() => renderRound(true), hl:r => r.sporco >= t.sp && r.ts != null && r.ts >= t.ts});
@@ -413,7 +413,7 @@ function quintet(card, list, title, sub) {
       <text class="sb" y="55" text-anchor="middle">${r ? esc(r.team) + " · " + fmt(r.voto) : "nessuno"}</text>${r ? "</a>" : ""}</g>`;
   }
   s += `</svg>`;
-  card.innerHTML = `<h2>${esc(title)}</h2>${lead("Il migliore di ogni ruolo, schierato in campo.")}<p class="note">${esc(sub)}</p><div class="courtwrap">${s}</div>
+  card.innerHTML = `<h2>${esc(title)}</h2>${lead("Il migliore di ogni ruolo, schierato in campo. Non è una squadra costruita con un budget: quella si fa in «Costruisci squadra».")}<p class="note">${esc(sub)}</p><div class="courtwrap">${s}</div>
     <ul class="q5list">${ROLE_KEYS.map(k => best[k] ? `<li><b class="role">${k}</b> ${plink(best[k].p, best[k].name)} ${badge(best[k].p)} <span class="note">${esc(best[k].team)}</span> <span class="vt">${fmt(best[k].voto)}</span></li>` : `<li><b class="role">${k}</b> <span class="note">nessun giocatore con ruolo noto</span></li>`).join("")}</ul>`;
 }
 
@@ -618,6 +618,7 @@ function ratingBlock(p) {
   return `<div class="rblock">
     <div class="rhead"><div class="rnum t-${r.tier.key}"><b>${r.rating}</b><span>rating</span></div>
       <div><div class="rtier">${tierBadge(r.tier, r.rating)} <b>${esc(r.tier.label)}</b>: <span class="note" style="margin:0">${esc(r.tier.desc)}</span> ${info("rating")}</div>
+        <div class="note" style="margin:2px 0 4px">Valore stimato: <b>${crd(r.value)} crediti</b> ${info("valore")}</div>
       <div class="rphrase">${esc(r.phrase)}</div>
       ${r.labels.length ? `<div class="labels">${r.labels.map(l => `<span class="lab l-${l.k}" title="${esc(l.d)}">${esc(l.t)}</span>`).join("")}</div>` : ""}</div></div>
     <h3 style="margin:12px 0 4px">Profilo di gioco ${info("profili")}</h3>
@@ -627,24 +628,44 @@ function ratingBlock(p) {
 }
 
 /* ---------- TOP PLAYER ---------- */
+let topMode = "fasce";
+const crd = v => fmt(v, v % 1 ? 1 : 0);
 function viewTop() {
   const list = RT.list.filter(r => passes(r.p)).sort((a, b) => b.rating - a.rating || b.comp - a.comp);
   const fl = filterLabel();
-  app.innerHTML = `<div class="card"><h2>Giocatori per fascia</h2>
-    ${lead(`Ogni giocatore ha una fascia, da Fuoriclasse a Fine panchina, in base al rating da 0 a 100 rispetto agli altri giocatori di ${esc(D.name)}.`)}
+  const deals = topMode === "affari";
+  app.innerHTML = `<div class="card"><h2>${deals ? "Affari" : "Giocatori per fascia"}</h2>
+    ${lead(deals ? `I giocatori che rendono di più per quello che costano, ruolo per ruolo: il rating è alto rispetto al loro valore in crediti.` : `Ogni giocatore ha una fascia, da Fuoriclasse a Fine panchina, in base al rating da 0 a 100 rispetto agli altri giocatori di ${esc(D.name)}.`)}
+    <div class="seg mini" role="group" aria-label="Vista"><button data-tm="fasce" aria-pressed="${!deals}">Per fascia</button><button data-tm="affari" aria-pressed="${deals}">Affari</button></div>
     <div id="tp-filters">${filtersCard()}</div>
-    <p class="note">${list.length} giocatori${fl ? " · " + esc(fl) : ""} · <a href="${H("come-rating")}">Come si calcola il rating</a></p></div>
-    ${LNPR.TIERS.map(t => {
+    <p class="note">${list.length} giocatori${fl ? " · " + esc(fl) : ""} · <a href="${H(deals ? "come-valore" : "come-rating")}">${deals ? "Come si calcola il valore" : "Come si calcola il rating"}</a></p></div>
+    ${deals ? ROLE_KEYS.map(role => {
+      const sub = list.filter(r => r.role === role && r.rating >= 50 && r.min >= 10 && r.gp >= 5).sort((a, b) => b.deal - a.deal).slice(0, 8);
+      return `<div class="card tiercard"><h2><b class="role">${role}</b> ${esc(ROLES[role])}</h2>
+        ${sub.length ? `<ol class="tplist">${sub.map(r => `<li><span class="rn">${crd(r.value)}<small>crediti</small></span><div>${plink(r.p, r.name)}
+          <small>${tierBadge(r.tier, r.rating)}${esc(teamShort(r.team))} · rating ${r.rating} · ${fmt(r.min)} minuti${r.vf && r.vf.age != null ? ` · ${r.vf.age} anni` : ""}</small>
+          <small class="ph">Rende come un giocatore da ${crd(Math.round(r.fair * 2) / 2)} crediti${dealWhy(r)}.</small></div></li>`).join("")}</ol>` : `<p class="note">Nessun giocatore con questi filtri.</p>`}</div>`;
+    }).join("") : LNPR.TIERS.map(t => {
       const sub = list.filter(r => r.tier.key === t.key), lim = t.key === "top" || t.key === "alto" ? 40 : 15;
       return `<div class="card tiercard"><h2>${tierBadge(t)} ${esc(t.label)} <span class="note">rating ${t.min}${t === LNPR.TIERS[0] ? "–100" : "–" + (LNPR.TIERS[LNPR.TIERS.indexOf(t) - 1].min - 1)} · ${sub.length} giocatori</span></h2>
         <p class="lead">${esc(t.desc[0].toUpperCase() + t.desc.slice(1))}.</p>
         ${sub.length ? `<ol class="tplist">${sub.slice(0, lim).map(r => `<li><span class="rn">${r.rating}</span><div>${plink(r.p, r.name)}
-          <small>${roleTag(r.role)}${esc(teamShort(r.team))}${r.gp ? ` · ${r.gp} partite · ${fmt(r.min)} minuti · voto ${fmt(r.voto)}` : ""}</small>
+          <small>${roleTag(r.role)}${esc(teamShort(r.team))}${r.gp ? ` · ${r.gp} partite · ${fmt(r.min)} minuti · voto ${fmt(r.voto)}` : ""} · ${crd(r.value)} crediti</small>
           <small class="ph">${esc(r.phrase.split(": ").slice(1).join(": "))}${r.labels.map(l => ` <span class="lab l-${l.k}">${esc(l.t)}</span>`).join("")}</small></div></li>`).join("")}</ol>
           ${sub.length > lim ? `<p class="note">… e altri ${sub.length - lim}: usa i filtri o la classifica della stagione.</p>` : ""}` : `<p class="note">Nessun giocatore con questi filtri.</p>`}</div>`;
     }).join("")}`;
   const onF = () => { const y = scrollY; viewTop(); scrollTo(0, y); };
+  $$("[data-tm]", app).forEach(b => b.onclick = () => { topMode = b.dataset.tm; onF(); });
   bindFilters($("#tp-filters"), k => { if (k !== "q") onF(); else { clearTimeout(viewTop.t); viewTop.t = setTimeout(() => { onF(); const q = $("[data-f=q]"); q.focus(); q.setSelectionRange(q.value.length, q.value.length); }, 250); } });
+}
+
+function dealWhy(r) {
+  const f = r.vf || {}, why = [];
+  if (f.fMin < 0.85) why.push("gioca pochi minuti");
+  if (f.fAge < 1) why.push(f.age < 23 ? "è giovane" : "ha più di 32 anni");
+  if (r.ita === 1) why.push("è italiano");
+  if (f.fGp < 0.9) why.push("ha saltato delle partite");
+  return why.length ? ": costa meno perché " + why.join(", ") : "";
 }
 
 /* ---------- CONFRONTA ---------- */
@@ -842,7 +863,7 @@ function viewCome() {
     <h2>Come funziona</h2>
     ${lead("Come nascono i numeri del sito. Per ogni cosa c'è prima una spiegazione breve; tocca «Approfondisci» per formule ed esempi veri.")}
     ${others.length ? `<p class="note">Le regole sono le stesse per ${esc(L)} e ${others.map(([, v]) => esc(v.name)).join(" e ")}.</p>` : ""}
-    <div class="toc">${[["voto","Il voto"],["rating","Rating e fasce"],["sigle","Parole e sigle"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","% reale al tiro"],["medie","Medie e forma"],["val","Valutazione Lega"],["grafico","Grafico"],["profili","Profili di gioco"],["scout","Commento tecnico"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["live","Live"],["ruoli","Ruoli"],["filtri","Italiani, stranieri, Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
+    <div class="toc">${[["voto","Il voto"],["rating","Rating e fasce"],["sigle","Parole e sigle"],["pm","+/−"],["sporco","Lavoro sporco"],["ts","% reale al tiro"],["medie","Medie e forma"],["val","Valutazione Lega"],["grafico","Grafico"],["profili","Profili di gioco"],["scout","Commento tecnico"],["valore","Valore in crediti"],["advisor","Costruisci squadra"],["campionato","Classifica e risultati"],["live","Live"],["ruoli","Ruoli"],["filtri","Italiani, stranieri, Under 21"],["fonti","Fonti e aggiornamento"]].map(x => `<a href="${H("come-" + x[0])}">${x[1]}</a>`).join("")}</div>
     <div class="row" style="margin-top:10px"><button class="btn" id="c-guide">Rivedi la mini-guida</button></div>
   </div>
   <div class="card doc" id="come-sigle">
@@ -958,9 +979,9 @@ function viewCome() {
         ${tsP ? `<div class="ex"><div class="t">Esempio: ${esc(tsP.name)}</div>${tot.pts} punti in ${tot.min} minuti → ${tot.pts} ÷ ${tot.min} × 30 = <b>${fmt(tot.pts / tot.min * 30)} punti per 30 minuti</b> (la sua media a partita è ${fmt(tot.pts / tot.gp)} in ${fmt(tot.min / tot.gp)} minuti).</div>` : ""}</li>
       <li><b>Forma recente</b> (colonna "Forma"): voto medio delle ultime 5 partite giocate. La freccia ↑ indica almeno 2 punti sopra la sua media stagionale, ↓ almeno 2 sotto, = in linea.
         ${last5.length ? `<div class="ex"><div class="t">Esempio: ${esc(tsP.name)}</div>Ultime 5: ${last5.map(r => fmt(votoDef(r))).join(" · ")} → media <b>${fmt(formV)}</b>; media stagionale ${fmt(seasonAvg)}; differenza ${sgn(formV - seasonAvg)} → <b>${arrow}</b></div>` : ""}</li>
-      <li><b>Filtro partite minime</b>: in classifica stagione puoi nascondere chi ha giocato poche partite, così una sola grande serata non basta per finire in cima. Di partenza è metà delle giornate giocate. Lo stesso filtro vale per il quintetto ideale della stagione, le schede giocatore e la vista squadre.</li>
+      <li><b>Filtro partite minime</b>: in classifica stagione puoi nascondere chi ha giocato poche partite, così una sola grande serata non basta per finire in cima. Di partenza è metà delle giornate giocate. Lo stesso filtro vale per i migliori per ruolo della stagione, le schede giocatore e la vista squadre.</li>
       <li><b>Meno di 5 minuti</b>: le partite in cui un giocatore è rimasto in campo meno di 5 minuti non contano, né in giornata né in stagione (non contano nemmeno come partita giocata).</li>
-      <li><b>Quintetto ideale</b>: il miglior voto per ognuno dei 5 ruoli (in stagione il miglior voto medio). Rispetta i filtri attivi.</li>
+      <li><b>Migliori per ruolo</b>: il miglior voto per ognuno dei 5 ruoli (in stagione il miglior voto medio). Rispetta i filtri attivi.</li>
     </ul>
   </div>
 
@@ -980,7 +1001,7 @@ function viewCome() {
       <p class="note">Val pubblicata dalla Lega: <b>${vEx.val}</b>. Il nostro voto per la stessa partita: ${fmt(votoDef(vEx))}, quindi Voto − Val = ${sgn(votoDef(vEx) - vEx.val)}.</p></div>` : ""}
   </div>
 
-${comeRating()}${comeScout()}${comeAdvisor()}${comeCampionato()}${comeLive()}
+${comeRating()}${comeScout()}${comeValore()}${comeAdvisor()}${comeCampionato()}${comeLive()}
   <div class="card doc" id="come-ruoli">
     <h2>Ruoli e sigle</h2>
     <div class="roles"><b>PM</b><span>Playmaker</span><b>G</b><span>Guardia</span><b>AP</b><span>Ala piccola</span><b>AG</b><span>Ala grande</span><b>C</b><span>Centro</span></div>
@@ -1027,7 +1048,8 @@ ${comeRating()}${comeScout()}${comeAdvisor()}${comeCampionato()}${comeLive()}
     grafico: "Il grafico mette insieme lavoro sporco (in alto) e % reale al tiro (a destra): i giocatori nella zona azzurra fanno bene tutte e due le cose. Lo vedi con «Mostra tutte le statistiche».",
     profili: "I profili dicono in cosa è forte un giocatore (segnare, far giocare i compagni, rimbalzi, rubare palloni, tiro da tre…), con un punteggio da 0 a 100 rispetto agli altri giocatori.",
     scout: "Il commento tecnico descrive a parole che tipo di giocatore è, partendo dai suoi numeri confrontati con chi gioca nel suo stesso ruolo. Non sostituisce la visione delle partite.",
-    advisor: "«Costruisci squadra» ti fa fare il direttore sportivo: scegli 10 giocatori (al massimo 2 stranieri) e il sito ti dice punti di forza, lacune e chi potresti prendere. Usa solo le statistiche.",
+    advisor: "«Costruisci squadra» ti fa fare il direttore sportivo: scegli 10 giocatori con un budget in crediti (al massimo 2 stranieri) e il sito ti dice punti di forza, lacune e chi potresti prendere. «Completa la squadra» cerca una squadra equilibrata, non solo i più forti. Usa solo le statistiche.",
+    valore: "Ogni giocatore ha un valore in crediti, stimato da rating, minuti, partite, età e nazionalità. Non è lo stipendio vero (non è pubblico): serve per costruire una squadra con un budget. Il migliore di A2 vale circa 30 crediti, chi gioca poco 1-2.",
     campionato: "La classifica è quella ufficiale della Lega; il colore a sinistra indica promozione, playoff, play-in, playout e retrocessione. Toccando una partita vedi il tabellino con il voto di ogni giocatore.",
     live: "Nella scheda Live vedi il punteggio delle partite di oggi, aggiornato ogni 30 secondi. Le statistiche dei giocatori in diretta non ci sono: la Lega le pubblica a fine partita.",
     ruoli: "Ogni giocatore ha un ruolo, scritto sotto il nome: PM playmaker, G guardia, AP ala piccola, AG ala grande, C centro.",
@@ -1103,17 +1125,51 @@ function comeScout() {
     </ul>
     <p class="note">Archetipi (${names.length}): ${names.map(esc).join(", ")}.</p></div>`;
 }
+function comeValore() {
+  const V = LNPR.VAL, list = RT.list.filter(r => r.gp >= 5);
+  const top = list.slice().sort((a, b) => b.value - a.value)[0];
+  const deal = list.filter(r => r.rating >= 60 && r.min >= 10).sort((a, b) => b.deal - a.deal)[0];
+  const steps = r => { const f = r.vf; return exTable([
+    [`Rating ${r.rating}${LKEY === "b" ? " × 0,72 (Serie B)" : ""} → 1 + ${V.max} × (${fmt(r.rating / 100 * (LKEY === "b" ? V.b : 1), 2)})³`, fmt(f.base, 2)],
+    [`Minuti: ${fmt(r.min)} a partita`, "× " + fmt(f.fMin, 2)],
+    [`Partite: ${r.gp}`, "× " + fmt(f.fGp, 2)],
+    [`Età: ${f.age != null ? f.age + " anni" : "non nota"}`, "× " + fmt(f.fAge, 2)],
+    [r.ita === 0 ? "Straniero" : r.ita === 1 ? "Italiano" : "Nazionalità da verificare", "× " + fmt(f.fStr, 2)]], crd(r.value) + " crediti", "Valore (arrotondato a mezzo credito)"); };
+  return `<div class="card doc" id="come-valore">
+    <h2>Valore in crediti</h2>
+    <p><b>È una stima basata sulle statistiche, non lo stipendio reale</b>: gli stipendi veri non sono pubblici. Serve per costruire una squadra con un budget in «Costruisci squadra» e per trovare gli affari.</p>
+    <div class="formula-box"><b>Valore = (1 + ${V.max} × (rating/100)³) × minuti × partite × età × straniero</b></div>
+    <ul>
+      <li><b>Rating</b> (il peso principale): cresce molto in alto, come il mercato. Il miglior giocatore di A2 vale circa 30 crediti, uno di fine panchina 1-2.</li>
+      <li><b>Minuti</b>: da × ${fmt(V.minFloor, 2)} per chi non gioca quasi mai a × 1 sui ${V.minFull} minuti di media (fino a × 1,05 oltre). Chi gioca poco costa meno, anche con un buon rating.</li>
+      <li><b>Partite</b>: da × 0,55 a × 1 quando ha giocato almeno il 70% delle giornate.</li>
+      <li><b>Età</b>: fino a 19 anni × 0,8, da 20 a 22 × 0,9, da 33 a 34 × 0,9, da 35 in su × 0,8.</li>
+      <li><b>Stranieri</b>: × ${fmt(V.str, 2)}, perché i posti sono solo 2 (nazionalità da verificare: × ${fmt(V.unk, 2)}).</li>
+      <li><b>Serie B</b>: il rating conta il 72%, perché i numeri arrivano contro avversari più deboli. Così un giocatore di B costa meno di uno di A2 con lo stesso rating.</li>
+      <li><b>Affare</b>: confronta quanto rende (il valore che avrebbe con quel rating, giocando titolare, a metà carriera e italiano) con quanto costa. Gli affari sono i giocatori bravi che costano poco perché giocano pochi minuti, sono giovani o sono italiani.</li>
+    </ul>
+    ${top ? `<div class="ex"><div class="t">Esempio: ${esc(top.name)} (${esc(teamShort(top.team))}), il giocatore che vale di più in ${esc(D.name)}</div>${steps(top)}</div>` : ""}
+    ${deal ? `<div class="ex"><div class="t">Esempio di affare: ${esc(deal.name)} (${esc(teamShort(deal.team))})</div>${steps(deal)}<p class="note">Con lo stesso rating, da titolare, varrebbe circa ${crd(Math.round(deal.fair * 2) / 2)} crediti${dealWhy(deal)}.</p></div>` : ""}
+  </div>`;
+}
 function comeAdvisor() {
   return `<div class="card doc" id="come-advisor">
     <h2>Costruisci squadra (advisor)</h2>
     <p>Un aiuto "da direttore sportivo" basato <b>solo sulle statistiche</b>: non conosce stipendi, contratti né disponibilità.</p>
     <ul>
-      <li><b>Roster</b>: 10 giocatori, 2 per ruolo (PM, G, AP, AG, C). Puoi partire da una squadra di A2 o B (i 10 con più minuti tra chi ha giocato nelle sue ultime 5 partite) o da zero.</li>
+      <li><b>Roster</b>: 10 giocatori: 2 playmaker (PM), 3 tra guardie e ali piccole (G/AP), 3 ali grandi (AG) e 2 centri (C). Puoi partire da una squadra di A2 o B (i 10 con più minuti tra chi ha giocato nelle sue ultime 5 partite) o da zero.</li>
+      <li><b>Budget</b>: ogni giocatore ha un <a href="${H("come-valore")}">valore in crediti</a> e la squadra non può superare il budget scelto. Profili di partenza, modificabili: Salvezza 80, Metà classifica 110, Playoff 140, Promozione 180 crediti. Per una squadra di Serie B i budget si riducono al 45% (80 → 35), perché in B i valori sono più bassi. Il budget è un vincolo rigido come stranieri e Under: "Completa la squadra" e i suggerimenti non lo superano mai.</li>
       <li><b>Punteggio di squadra per profilo</b>: la media dei profili dei giocatori pesata come una rotazione: ordinati per rating, i primi 5 contano 1, gli altri 0,7, 0,5, 0,4, 0,25 e 0,15 (un posto vuoto vale 0). Si confronta con la media delle squadre del campionato e con le prime 4 per percentuale di vittorie, calcolate allo stesso modo sui loro roster attuali (chi ha giocato nelle ultime 5 partite, con almeno 3 presenze).</li>
       <li><b>Lacune e punti di forza</b>: un profilo è una lacuna se la squadra è almeno 3 punti sotto la media del campionato, un punto di forza se è almeno 3 punti sopra le prime 4.</li>
       <li><b>Suggerimenti</b>: per ogni lacuna, i 5 giocatori di A2 e B che rispettano vincoli e filtri e che alzano di più quel profilo (conta anche quanto migliorano gli altri profili, un po' il rating, e c'è una penalità se il loro ruolo è già pieno). Non sono suggeriti i giocatori con nazionalità "da verificare".</li>
-      <li><b>Giocatori di Serie B per la A2</b>: i loro profili e il rating contano l'85%, perché i numeri sono ottenuti contro avversari più deboli. È una stima prudente, non una misura.</li>
-      <li><b>Completa la squadra</b>: riempie i posti liberi uno alla volta, scegliendo per il ruolo più scoperto il giocatore che alza di più la somma dei profili della squadra (con un piccolo peso al rating), rispettando stranieri, Under 21 e limite di top player.</li>
+      <li><b>Giocatori di Serie B per la A2</b>: i loro profili e il rating contano il 72%, perché i numeri sono ottenuti contro avversari più deboli. È una stima prudente, non una misura; il loro valore in crediti usa lo stesso sconto.</li>
+      <li><b>Completa la squadra</b>: non mette semplicemente i più forti, ma cerca la combinazione migliore che rispetta budget e vincoli. Prova molte squadre (parte da chi rende di più per credito, poi scambia un giocatore alla volta finché la squadra migliora) e sceglie quella con il punteggio più alto, che premia:
+        <ul>
+          <li>un <b>quintetto titolare</b> forte (1 PM, 2 tra G e AP, 1 AG, 1 C) e <b>complementare</b>: almeno un creatore di gioco, almeno un tiratore da tre, almeno un lungo forte a rimbalzo o in protezione del ferro, e non più di 2 giocatori che vivono solo di punti (ogni regola mancata costa molto al punteggio);</li>
+          <li>una <b>panchina vera</b>: i giocatori dal 6° al 10° contano anche loro (meno dei titolari) e un cambio che gioca meno di 14 minuti o è "Fine panchina" penalizza;</li>
+          <li><b>spendere bene</b>: con il budget fisso vince chi dà più rendimento per credito, non chi è più forte in assoluto.</li>
+        </ul>
+        Alla fine il sito spiega in poche frasi la squadra: su chi ha investito, dove ha risparmiato, gli affari e il punto debole che il budget non permette di coprire.</li>
       <li><b>Vincoli</b>: al massimo <b>2 stranieri</b>, come prevede il regolamento LNP, e "Completa la squadra" e i suggerimenti non lo superano mai. Gli altri valori di partenza (almeno 1 Under 21, 10 minuti e 5 partite) sono una nostra scelta: il regolamento 2026/27 sugli Under non è pubblicato online. Puoi cambiarli tutti. "Straniero" segue la regola della scheda <a href="${H("come-filtri")}">Italiani, stranieri e Under 21</a>.</li>
       <li><b>Salvataggio</b>: le squadre si salvano solo nel tuo telefono (memoria del browser); il link condivisibile contiene l'elenco dei giocatori.</li>
     </ul></div>`;

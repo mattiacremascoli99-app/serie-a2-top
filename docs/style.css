@@ -478,3 +478,17 @@ table.simple td:not(.c0):not(.pos),table.simple th:not(.c0):not(.pos){padding-le
 table.simple th .i{margin-left:1px}
 table.simple td.c0{max-width:128px}
 @media(max-width:380px){table.simple{font-size:13px}table.simple td.c0{max-width:112px}}
+/* budget e quintetto dell'advisor */
+.budgetbar{height:8px;border-radius:4px;background:var(--line2);overflow:hidden;margin-top:10px}
+.budgetbar>div{height:100%;background:var(--accent);border-radius:4px}
+.budgetbar.over>div{background:var(--neg)}
+b.cost{color:var(--accent-ink)}
+.five{border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0}
+.five h3{margin:0 0 8px}
+.fivegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.fivegrid>div{background:var(--line2);border-radius:10px;padding:8px}
+.fivegrid .role{display:inline-block;margin-right:6px;color:var(--accent-ink)}
+.fivegrid a.pl{font-weight:700}
+.fivegrid small{display:block;font-size:12px;color:var(--text2);margin-top:3px}
+.fivegrid small.tags{color:var(--accent-ink)}
+.ex.expl p{margin:6px 0;font-size:15px;line-height:1.5}
