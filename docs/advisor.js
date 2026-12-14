@@ -13,6 +13,7 @@ const presetVal = (k, target) => Math.round(S.presets[k] * (target === "b" ? B_B
 const BUDGETS = [{k: "salv", l: "Salvezza", v: 80}, {k: "meta", l: "Metà classifica", v: 110}, {k: "po", l: "Playoff", v: 140}, {k: "promo", l: "Promozione", v: 180}];
 const MAX_ROSTER = 10;
 const B_DISCOUNT = 0.72;   // profili e rating di un giocatore di B valutati per la A2: -28% (avversari più deboli); è lo stesso sconto usato per il suo valore in crediti
+const MAX_STR = 2;   // regolamento LNP: al massimo 2 stranieri
 const DEF_CONS = {maxStr: 2, minU21: 1, minMin: 10, minGp: 5, maxTop: "", budget: 110, preset: "meta", v: 3};
 const LS = "a2-adv", LS_SAVED = "a2-adv-saved";
 
@@ -25,8 +26,10 @@ function load() {
   try { S = JSON.parse(localStorage.getItem(LS)); } catch (e) { S = null; }
   if (!S || !S.cons) S = {target: "a2", roster: [], cons: Object.assign({}, DEF_CONS), filt: {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""}, name: ""};
   S.cons = Object.assign({}, DEF_CONS, S.cons);
+  S.filt = Object.assign({u21: false, ita: false, onlyB: false, maxAge: "", tier: ""}, S.filt || {});
   if (!S.cons.v) { S.cons.maxStr = DEF_CONS.maxStr; S.cons.v = 2; }   // regolamento: 2 stranieri (prima il valore di partenza era 3)
   if (S.cons.v < 3) { S.cons.budget = DEF_CONS.budget; S.cons.preset = DEF_CONS.preset; S.cons.v = 3; }   // budget in crediti
+  S.cons.maxStr = Math.min(MAX_STR, S.cons.maxStr == null ? MAX_STR : +S.cons.maxStr);   // regolamento LNP: non più di 2
   S.presets = Object.assign(Object.fromEntries(BUDGETS.map(b => [b.k, b.v])), S.presets || {});
 }
 const save = () => localStorage.setItem(LS, JSON.stringify(S));
@@ -129,7 +132,8 @@ function eligible(p, players, cons, filt, target) {
   if (players.some(q => q.id === p.id || (q.key === p.key))) return false;
   if (S.removed && S.removed.includes(p.id)) return false;   // tolto a mano: non riproporlo
   if (p.min < cons.minMin || p.gp < cons.minGp) return false;
-  if (p.value > cons.budget - spent(players) - Math.max(0, MAX_ROSTER - players.length - 1)) return false;   // budget: resta almeno 1 credito per ogni posto libero
+  if (p.value > cons.budget - spent(players) - Math.max(0, MAX_ROSTER - players.length - 1)) return false;
+  if (p.value > starCap(cons)) return false;   // troppo caro per questo budget   // budget: resta almeno 1 credito per ogni posto libero
   const g = grpOf(p.role); if (g && players.filter(q => g.roles.includes(q.role)).length >= g.n) return false;
   if (isStr(p) && players.filter(isStr).length >= cons.maxStr) return false;
   if (p.ita == null) return false;   // nazionalità da verificare: non suggerito
@@ -220,6 +224,9 @@ function teamScore(pl, target, cons) {
   sc -= 40 * Math.max(0, cons.minU21 - pl.filter(p => p.u21).length);
   return sc;
 }
+// tetto per singolo giocatore: una squadra da salvezza non spende un terzo del budget su una stella
+const STAR_SHARE = 0.2;
+const starCap = cons => cons.budget * STAR_SHARE;
 function feasible(pl, cons, locked) {
   if (spent(pl) > Math.max(cons.budget, spent(locked))) return false;
   if (pl.filter(isStr).length > Math.max(cons.maxStr, locked.filter(isStr).length)) return false;
@@ -231,17 +238,18 @@ function complete(players, target, cons) {
   const locked = players.slice(), free = MAX_ROSTER - locked.length;
   if (free <= 0) return {chosen: [], log: [], expl: null};
   const nf = {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""};
-  const base = [...POOL.values()].filter(p => p.role && p.ita != null && p.min >= cons.minMin && p.gp >= cons.minGp && !(S.removed || []).includes(p.id)
+  const cap = starCap(cons);
+  const base = [...POOL.values()].filter(p => p.role && p.ita != null && p.min >= cons.minMin && p.gp >= cons.minGp && p.value <= cap && !(S.removed || []).includes(p.id)
     && !locked.some(q => q.key === p.key || q.id === p.id));
   // candidati: per gruppo di ruolo i più forti e quelli che rendono di più per quello che costano
-  const cand = new Set();
+  const candAll = new Set();
   for (const g of RGROUPS) {
     const gp = base.filter(p => g.roles.includes(p.role));
-    gp.slice().sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 45).forEach(p => cand.add(p));
-    gp.slice().sort((a, b) => eff(b, target) / b.value - eff(a, target) / a.value).slice(0, 45).forEach(p => cand.add(p));
-    gp.filter(p => p.u21).sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 10).forEach(p => cand.add(p));
+    gp.slice().sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 35).forEach(p => candAll.add(p));
+    gp.slice().sort((a, b) => eff(b, target) / b.value - eff(a, target) / a.value).slice(0, 35).forEach(p => candAll.add(p));
+    gp.filter(p => p.u21).sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 8).forEach(p => candAll.add(p));
   }
-  const C = [...cand];
+  let C = [...candAll];
   const grpCount = (pl, g) => pl.filter(p => g.roles.includes(p.role)).length;
   // partenza: riempi i posti per gruppo con chi rende di più per credito, restando nel budget
   function greedy(noise) {
@@ -274,8 +282,22 @@ function complete(players, target, cons) {
     }
     return {pl, v: cur};
   }
-  let best = null;
-  for (const noise of [0, 6, 12, 20]) { const r = improve(greedy(noise)); if (!best || r.v > best.v) best = r; }
+  // più tentativi, ognuno con una parte dei candidati e un po' di casualità: poi si sceglie a caso
+  // tra le squadre quasi equivalenti (entro il 3% della migliore), così ogni volta la proposta cambia
+  const all = C, sols = [], t0 = Date.now();
+  for (let k = 0; k < 8 && (k < 3 || Date.now() - t0 < 2500); k++) {
+    C = all.filter(() => Math.random() < 0.75);
+    const r = improve(greedy(4 + Math.random() * 16));
+    if (r.pl.length === MAX_ROSTER || !sols.length) sols.push(r);
+  }
+  C = all;
+  sols.sort((a, b) => b.v - a.v);
+  const sig = r => r.pl.slice(locked.length).map(p => p.id).sort().join(",");
+  const good = sols.filter(r => r.v >= sols[0].v - Math.abs(sols[0].v) * 0.03);
+  const fresh = good.filter(r => sig(r) !== S.lastSig);
+  const pick = (fresh.length ? fresh : good)[Math.floor(Math.random() * (fresh.length || good.length))];
+  S.lastSig = sig(pick);
+  const best = pick;
   const chosen = best.pl.slice(locked.length);
   return {chosen, log: [], expl: explain(best.pl, target, cons, chosen)};
 }
@@ -396,7 +418,7 @@ function draw(app) {
     <div id="a-res" class="ares"></div>
     <details style="margin-top:10px"><summary><b>Vincoli</b> (${cr(cons.budget)} crediti, ${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
       <div class="advgrid" style="margin-top:8px">
-        <label class="ctl">Max stranieri <input type="number" min="0" max="10" data-c="maxStr" value="${cons.maxStr}"></label>
+        <label class="ctl">Max stranieri <input type="number" min="0" max="2" data-c="maxStr" value="${cons.maxStr}"></label>
         <label class="ctl">Min Under 21 <input type="number" min="0" max="10" data-c="minU21" value="${cons.minU21}"></label>
         <label class="ctl">Minuti min. di media <input type="number" min="0" max="40" data-c="minMin" value="${cons.minMin}"></label>
         <label class="ctl">Partite min. <input type="number" min="1" max="40" data-c="minGp" value="${cons.minGp}"></label>
@@ -505,7 +527,7 @@ function bind(app) {
   };
   $$("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
   $$("[data-del]").forEach(b => b.onclick = () => { S.roster = S.roster.filter(x => x !== b.dataset.del); (S.removed = S.removed || []).push(b.dataset.del); S.expl = null; redraw(); });
-  $$("[data-c]").forEach(inp => inp.onchange = () => { const k = inp.dataset.c; S.cons[k] = k === "maxTop" ? (inp.value === "" ? "" : +inp.value) : +inp.value; redraw(); });
+  $$("[data-c]").forEach(inp => inp.onchange = () => { const k = inp.dataset.c; S.cons[k] = k === "maxTop" ? (inp.value === "" ? "" : +inp.value) : k === "maxStr" ? Math.max(0, Math.min(MAX_STR, +inp.value)) : +inp.value; redraw(); });
   $$("[data-f2]").forEach(inp => inp.onchange = () => { const k = inp.dataset.f2; S.filt[k] = inp.type === "checkbox" ? inp.checked : inp.value; redraw(); });
   $("#a-clear").onclick = () => { if (confirm("Svuotare il roster?")) { S.roster = []; S.removed = []; S.expl = null; redraw(); } };
   $("#a-complete").onclick = () => {
@@ -524,7 +546,7 @@ function bind(app) {
     S.name = n; const all = savedAll(); all[n] = {target: S.target, roster: S.roster.slice(), cons: Object.assign({}, S.cons)};
     localStorage.setItem(LS_SAVED, JSON.stringify(all)); redraw(); $("#a-msg").textContent = `Salvata come "${n}".`;
   };
-  $$("[data-open]").forEach(b => b.onclick = () => { const st = savedAll()[b.dataset.open]; if (!st) return; S.target = st.target; S.roster = st.roster.slice(); S.cons = Object.assign({}, DEF_CONS, st.cons); S.name = b.dataset.open; redraw(); });
+  $$("[data-open]").forEach(b => b.onclick = () => { const st = savedAll()[b.dataset.open]; if (!st) return; S.target = st.target; S.roster = st.roster.slice(); S.cons = Object.assign({}, DEF_CONS, st.cons); S.cons.maxStr = Math.min(MAX_STR, +S.cons.maxStr); S.name = b.dataset.open; redraw(); });
   $$("[data-rm]").forEach(b => b.onclick = () => { if (!confirm(`Eliminare "${b.dataset.rm}"?`)) return; const all = savedAll(); delete all[b.dataset.rm]; localStorage.setItem(LS_SAVED, JSON.stringify(all)); redraw(); });
   $("#a-link").onclick = async () => {
     const url = shareLink();

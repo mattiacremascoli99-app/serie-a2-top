@@ -1168,8 +1168,9 @@ function comeAdvisor() {
           <li>un <b>quintetto titolare</b> forte (1 PM, 2 tra G e AP, 1 AG, 1 C) e <b>complementare</b>: almeno un creatore di gioco, almeno un tiratore da tre, almeno un lungo forte a rimbalzo o in protezione del ferro, e non più di 2 giocatori che vivono solo di punti (ogni regola mancata costa molto al punteggio);</li>
           <li>una <b>panchina vera</b>: i giocatori dal 6° al 10° contano anche loro (meno dei titolari) e un cambio che gioca meno di 14 minuti o è "Fine panchina" penalizza;</li>
           <li><b>spendere bene</b>: con il budget fisso vince chi dà più rendimento per credito, non chi è più forte in assoluto.</li>
+          <li><b>niente stelle fuori scala</b>: nessun giocatore può costare più del 20% del budget (16 crediti su 80 per una salvezza, 36 su 180 per una promozione), così una squadra da salvezza non punta tutto su un fuoriclasse da playoff.</li>
         </ul>
-        Alla fine il sito spiega in poche frasi la squadra: su chi ha investito, dove ha risparmiato, gli affari e il punto debole che il budget non permette di coprire.</li>
+        Ci sono tante squadre quasi equivalenti: ogni volta che premi il pulsante ne propone una diversa tra quelle entro il 3% della migliore trovata. Alla fine il sito spiega in poche frasi la squadra: su chi ha investito, dove ha risparmiato, gli affari e il punto debole che il budget non permette di coprire.</li>
       <li><b>Vincoli</b>: al massimo <b>2 stranieri</b>, come prevede il regolamento LNP, e "Completa la squadra" e i suggerimenti non lo superano mai. Gli altri valori di partenza (almeno 1 Under 21, 10 minuti e 5 partite) sono una nostra scelta: il regolamento 2026/27 sugli Under non è pubblicato online. Puoi cambiarli tutti. "Straniero" segue la regola della scheda <a href="${H("come-filtri")}">Italiani, stranieri e Under 21</a>.</li>
       <li><b>Salvataggio</b>: le squadre si salvano solo nel tuo telefono (memoria del browser); il link condivisibile contiene l'elenco dei giocatori.</li>
     </ul></div>`;
