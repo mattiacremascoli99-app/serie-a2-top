@@ -8,13 +8,13 @@ const RGROUPS = [{k: "PM", roles: ["PM"], n: 2, l: "Playmaker"}, {k: "G/AP", rol
                  {k: "AG", roles: ["AG"], n: 3, l: "Ali grandi"}, {k: "C", roles: ["C"], n: 2, l: "Centri"}];
 const grpOf = role => RGROUPS.find(g => g.roles.includes(role)) || null;
 const SLOTS = {PM: 2, G: 3, AP: 3, AG: 3, C: 2};   // compatibilità (posti per ruolo singolo)
-const B_BUDGET = 0.45;   // in Serie B i valori sono più bassi: i budget di partenza si riducono in proporzione
+const B_BUDGET = 0.36;   // in Serie B i valori sono più bassi: i budget di partenza si riducono in proporzione
 const presetVal = (k, target) => Math.round(S.presets[k] * (target === "b" ? B_BUDGET : 1) / 5) * 5;
 const BUDGETS = [{k: "salv", l: "Salvezza", v: 80}, {k: "meta", l: "Metà classifica", v: 110}, {k: "po", l: "Playoff", v: 140}, {k: "promo", l: "Promozione", v: 180}];
 const MAX_ROSTER = 10;
 const B_DISCOUNT = 0.72;   // profili e rating di un giocatore di B valutati per la A2: -28% (avversari più deboli); è lo stesso sconto usato per il suo valore in crediti
 const MAX_STR = 2;   // regolamento LNP: al massimo 2 stranieri
-const DEF_CONS = {maxStr: 2, minU21: 1, minMin: 10, minGp: 5, maxTop: "", budget: 110, preset: "meta", v: 3};
+const DEF_CONS = {maxStr: 2, fewerStr: false, minU21: 1, minMin: 10, minGp: 5, maxTop: "", budget: 110, preset: "meta", v: 3};
 const LS = "a2-adv", LS_SAVED = "a2-adv-saved";
 
 let X = null;          // helper passati da app.js
@@ -54,6 +54,13 @@ async function ensureData() {
 }
 const get = id => POOL.get(id);
 const isStr = p => p.ita === 0;
+/* Stranieri per campionato (vale il campionato della squadra che costruisci, anche per i giocatori presi dall'altro):
+   Serie A2 esattamente 2 (o meno, se lo permetti); Serie B nessuno: solo italiani e formati in Italia. */
+const strRule = (target, cons) => target === "b" ? {min: 0, max: 0} : {min: cons.fewerStr ? 0 : MAX_STR, max: MAX_STR};
+// "Salvezza" in A2: stranieri da titolare o stella bassa, non fuoriclasse
+const SALV_STR_MAX = 82;
+const strCap = (target, cons) => target === "a2" && cons.budget <= 90 ? SALV_STR_MAX : 100;
+const itaNote = p => p.ita !== 1 ? "" : /formato/.test(p.nsrc || "") ? "formato in Italia, conta come italiano" : (p.naz && !/ITA/.test(p.naz)) || /ITA\//.test(p.nsrc || "") || /\/ITA/.test(p.nsrc || "") ? "passaporto italiano, conta come italiano" : "";
 const isIta = p => p.ita === 1;
 const spent = pl => pl.reduce((s, p) => s + p.value, 0);
 const cr = v => X.fmt(v, v % 1 ? 1 : 0).replace(/,0$/, "");
@@ -111,7 +118,11 @@ function checkCons(players, cons) {
   const nStr = players.filter(isStr).length, nUnk = players.filter(p => p.ita == null).length;
   const nU = players.filter(p => p.u21).length, nTop = players.filter(p => p.tier.key === "top").length;
   if (players.length > MAX_ROSTER) w.push(`Roster di ${players.length}: il massimo è ${MAX_ROSTER}.`);
-  if (nStr > cons.maxStr) w.push(`Troppi stranieri: ${nStr} su un massimo di ${cons.maxStr}. Il regolamento ne permette 2: chi è formato in Italia o ha il passaporto italiano conta come italiano.`); else ok.push(`Stranieri: ${nStr} su ${cons.maxStr}.`);
+  const SR = strRule(S.target, cons);
+  if (S.target === "b") { if (nStr) w.push(`In Serie B possono giocare solo italiani e formati in Italia: ${nStr} ${nStr == 1 ? "giocatore è straniero" : "giocatori sono stranieri"}.`); else ok.push("Solo italiani e formati in Italia (regola della Serie B)."); }
+  else if (nStr > SR.max) w.push(`Troppi stranieri: ${nStr}. In Serie A2 sono 2: chi è formato in Italia o ha il passaporto italiano conta come italiano.`);
+  else if (nStr < SR.min && players.length >= MAX_ROSTER) w.push(`Stranieri: ${nStr}. In Serie A2 le squadre ne schierano 2 (puoi permettere meno stranieri nei vincoli).`);
+  else ok.push(`Stranieri: ${nStr} su ${SR.max}.`);
   if (nUnk) w.push(`${nUnk} ${nUnk == 1 ? "giocatore ha" : "giocatori hanno"} nazionalità da verificare: controlla se contano come stranieri.`);
   if (nU < cons.minU21) w.push(`Under 21: ${nU}, ne servono almeno ${cons.minU21}.`); else ok.push(`Under 21: ${nU} (minimo ${cons.minU21}).`);
   if (cons.maxTop !== "" && nTop > +cons.maxTop) w.push(`Fuoriclasse: ${nTop}, il limite impostato è ${cons.maxTop}.`);
@@ -135,7 +146,8 @@ function eligible(p, players, cons, filt, target) {
   if (p.value > cons.budget - spent(players) - Math.max(0, MAX_ROSTER - players.length - 1)) return false;
   if (p.value > starCap(cons)) return false;   // troppo caro per questo budget   // budget: resta almeno 1 credito per ogni posto libero
   const g = grpOf(p.role); if (g && players.filter(q => g.roles.includes(q.role)).length >= g.n) return false;
-  if (isStr(p) && players.filter(isStr).length >= cons.maxStr) return false;
+  const SR = strRule(target, cons);
+  if (isStr(p) && (players.filter(isStr).length >= SR.max || p.rating > strCap(target, cons))) return false;
   if (p.ita == null) return false;   // nazionalità da verificare: non suggerito
   if (cons.maxTop !== "" && p.tier.key === "top" && players.filter(q => q.tier.key === "top").length >= +cons.maxTop) return false;
   if (filt.u21 && !p.u21) return false;
@@ -222,14 +234,31 @@ function teamScore(pl, target, cons) {
   let sc = L.sc - 15 * Math.max(0, 5 - L.five.length);
   L.bench.forEach((p, i) => { sc += (BENCH_W[i] || 0.2) * eff(p, target); if (p.min < 14) sc -= 4; if (p.tier.key === "pan") sc -= 6; });
   sc -= 40 * Math.max(0, cons.minU21 - pl.filter(p => p.u21).length);
+  sc -= 60 * Math.max(0, strRule(target, cons).min - pl.filter(isStr).length);
+  // distribuzione realistica del budget: stranieri + stella ~45-55%, titolari 30-35%, panchina il resto
+  if (pl.length >= MAX_ROSTER) {
+    const D = budgetSplit(pl, target, cons);
+    const out = (x, lo, hi) => x < lo ? lo - x : x > hi ? x - hi : 0;
+    sc -= 700 * (out(D.core / cons.budget, 0.45, 0.55) + out(D.start / cons.budget, 0.30, 0.35) + out(D.bench / cons.budget, 0.10, 0.25));
+  }
   return sc;
+}
+// "nucleo": i 2 stranieri e il giocatore più caro (in B, senza stranieri: i 3 più cari); poi gli altri titolari e la panchina
+function budgetSplit(pl, target, cons) {
+  const strs = pl.filter(isStr).sort((a, b) => b.value - a.value).slice(0, 2);
+  const rest = pl.filter(p => !strs.includes(p)).sort((a, b) => b.value - a.value);
+  const core = strs.concat(rest.slice(0, target === "b" ? 3 : Math.max(1, 3 - strs.length)));
+  const L = lineup(pl, target), starters = L.five.filter(p => !core.includes(p));
+  const bench = pl.filter(p => !core.includes(p) && !starters.includes(p));
+  const sum = a => a.reduce((s, p) => s + p.value, 0);
+  return {coreP: core, startP: starters, benchP: bench, core: sum(core), start: sum(starters), bench: sum(bench)};
 }
 // tetto per singolo giocatore: una squadra da salvezza non spende un terzo del budget su una stella
 const STAR_SHARE = 0.2;
 const starCap = cons => cons.budget * STAR_SHARE;
 function feasible(pl, cons, locked) {
   if (spent(pl) > Math.max(cons.budget, spent(locked))) return false;
-  if (pl.filter(isStr).length > Math.max(cons.maxStr, locked.filter(isStr).length)) return false;
+  if (pl.filter(isStr).length > Math.max(strRule(S.target, cons).max, locked.filter(isStr).length)) return false;
   if (cons.maxTop !== "" && pl.filter(p => p.tier.key === "top").length > Math.max(+cons.maxTop, locked.filter(p => p.tier.key === "top").length)) return false;
   for (const g of RGROUPS) { const n = pl.filter(p => g.roles.includes(p.role)).length; if (n > Math.max(g.n, locked.filter(p => g.roles.includes(p.role)).length)) return false; }
   return true;
@@ -239,7 +268,9 @@ function complete(players, target, cons) {
   if (free <= 0) return {chosen: [], log: [], expl: null};
   const nf = {u21: false, ita: false, onlyB: false, maxAge: "", tier: ""};
   const cap = starCap(cons);
+  const SR = strRule(target, cons), sCap = strCap(target, cons);
   const base = [...POOL.values()].filter(p => p.role && p.ita != null && p.min >= cons.minMin && p.gp >= cons.minGp && p.value <= cap && !(S.removed || []).includes(p.id)
+    && (!isStr(p) || (SR.max > 0 && p.rating <= sCap))
     && !locked.some(q => q.key === p.key || q.id === p.id));
   // candidati: per gruppo di ruolo i più forti e quelli che rendono di più per quello che costano
   const candAll = new Set();
@@ -248,6 +279,7 @@ function complete(players, target, cons) {
     gp.slice().sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 35).forEach(p => candAll.add(p));
     gp.slice().sort((a, b) => eff(b, target) / b.value - eff(a, target) / a.value).slice(0, 35).forEach(p => candAll.add(p));
     gp.filter(p => p.u21).sort((a, b) => eff(b, target) - eff(a, target)).slice(0, 8).forEach(p => candAll.add(p));
+    gp.filter(isStr).sort((a, b) => eff(b, target) / b.value - eff(a, target) / a.value).slice(0, 12).forEach(p => candAll.add(p));
   }
   let C = [...candAll];
   const grpCount = (pl, g) => pl.filter(p => g.roles.includes(p.role)).length;
@@ -260,7 +292,7 @@ function complete(players, target, cons) {
       const g = need.length ? need[0][0] : null;
       const opts = C.filter(p => !pl.includes(p) && (!g || g.roles.includes(p.role)) && p.value <= rem - (left - 1) && feasible(pl.concat([p]), cons, locked));
       if (!opts.length) break;
-      const sc = p => eff(p, target) - 3 * Math.max(0, p.value - per) + (noise ? Math.random() * noise : 0) + (p.u21 && pl.filter(q => q.u21).length < cons.minU21 ? 15 : 0);
+      const sc = p => eff(p, target) - 3 * Math.max(0, p.value - per) + (noise ? Math.random() * noise : 0) + (p.u21 && pl.filter(q => q.u21).length < cons.minU21 ? 15 : 0) + (isStr(p) && pl.filter(isStr).length < SR.min ? 25 : 0);
       pl.push(opts.sort((a, b) => sc(b) - sc(a))[0]);
     }
     return pl;
@@ -324,7 +356,10 @@ function explain(pl, target, cons, chosen) {
     else out.push("Tutti i profili della squadra sono all'altezza delle prime 4 del campionato.");
   }
   if (L.miss.length) out.push(L.miss.join(" "));
-  out.push(`Spesi ${cr(sp)} crediti su ${cr(cons.budget)}; ${pl.filter(isStr).length} stranieri, ${pl.filter(p => p.u21).length} Under 21.`);
+  const D = budgetSplit(pl, target, cons), pc = x => Math.round(x / Math.max(1, sp) * 100) + "%";
+  const strs = pl.filter(isStr);
+  out.push(`Come è diviso il budget: ${target === "b" ? "i 3 giocatori più pagati" : strs.length ? `${strs.length == 1 ? "lo straniero" : "i 2 stranieri"} (${strs.map(p => p.name).join(" e ")}) e il giocatore più pagato` : "i 3 giocatori più pagati"} ${cr(D.core)} crediti (${pc(D.core)}), gli altri titolari ${cr(D.start)} (${pc(D.start)}), la panchina ${cr(D.bench)} (${pc(D.bench)}).`);
+  out.push(`Spesi ${cr(sp)} crediti su ${cr(cons.budget)}; ${target === "b" ? "nessuno straniero (in Serie B solo italiani e formati)" : `${strs.length} stranieri`}, ${pl.filter(p => p.u21).length} Under 21.`);
   return out;
 }
 
@@ -354,7 +389,7 @@ function pRow(p, target, opts = {}) {
   const lg = LG[p.lk].short;
   return `<div class="ap">
     <div class="ap-main">${X.tierBadge(p.tier, p.rating)}<a class="pl" href="#${p.lk}/giocatore-${p.key}">${X.esc(p.name)}</a>
-      <small>${X.roleTag(p.role)}${X.esc(p.teamName)} · ${X.esc(lg)} · ${p.age != null ? p.age + " anni" : "età –"} · ${X.esc(p.naz || "–")}${isStr(p) ? " (str.)" : p.ita == null ? " (da verificare)" : ""}${p.u21 ? " · <b>U21</b>" : ""}</small>
+      <small>${X.roleTag(p.role)}${X.esc(p.teamName)} · ${X.esc(lg)} · ${p.age != null ? p.age + " anni" : "età –"} · ${X.esc(p.naz || "–")}${isStr(p) ? " (straniero)" : p.ita == null ? " (da verificare)" : ""}${itaNote(p) ? ` <span class="itan">${itaNote(p)}</span>` : ""}${p.u21 ? " · <b>U21</b>" : ""}</small>
       <small><b class="cost">${cr(p.value)} crediti</b> · rating <b>${p.rating}</b> · ${p.gp} partite · ${X.fmt(p.min)} minuti · voto ${X.fmt(p.voto)} · ${X.fmt(p.pts)} punti · ${X.fmt(p.reb)} rimbalzi · ${X.fmt(p.ast)} assist</small>
       ${opts.why ? `<small class="why">${X.esc(opts.why)}</small>` : ""}
       ${p.lk === "b" && target === "a2" ? `<small class="warnb">Numeri ottenuti in Serie B, contro avversari più deboli.</small>` : ""}
@@ -416,15 +451,15 @@ function draw(app) {
     <p class="note" style="margin-top:4px"><b>${cr(sp)}</b> crediti spesi · <b>${cr(left)}</b> rimasti su ${cr(cons.budget)}. <a href="#${X.LKEY}/come-valore">Come si calcola il valore</a></p>
     <label class="ctl grow" style="margin-top:8px"><input id="a-search" type="search" placeholder="Cerca un giocatore di A2 o B da aggiungere" autocomplete="off"></label>
     <div id="a-res" class="ares"></div>
-    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cr(cons.budget)} crediti, ${cons.maxStr} stranieri, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
+    <details style="margin-top:10px"><summary><b>Vincoli</b> (${cr(cons.budget)} crediti, ${target === "b" ? "solo italiani e formati" : cons.fewerStr ? "fino a 2 stranieri" : "2 stranieri"}, almeno ${cons.minU21} Under 21, ${cons.minMin}' e ${cons.minGp} partite${cons.maxTop !== "" ? ", max " + cons.maxTop + " fuoriclasse" : ""})</summary>
       <div class="advgrid" style="margin-top:8px">
-        <label class="ctl">Max stranieri <input type="number" min="0" max="2" data-c="maxStr" value="${cons.maxStr}"></label>
+        ${target === "b" ? "" : `<label class="chk"><input type="checkbox" id="a-fewer"${cons.fewerStr ? " checked" : ""}> Accetta meno di 2 stranieri</label>`}
         <label class="ctl">Min Under 21 <input type="number" min="0" max="10" data-c="minU21" value="${cons.minU21}"></label>
         <label class="ctl">Minuti min. di media <input type="number" min="0" max="40" data-c="minMin" value="${cons.minMin}"></label>
         <label class="ctl">Partite min. <input type="number" min="1" max="40" data-c="minGp" value="${cons.minGp}"></label>
         <label class="ctl">Max fuoriclasse <input type="number" min="0" max="10" data-c="maxTop" value="${cons.maxTop}" placeholder="nessuno"></label>
       </div>
-      <p class="note">Valori di partenza: budget "Metà classifica" (110 crediti), <b>2 stranieri</b> (la regola LNP), almeno 1 Under 21, 10 minuti e 5 partite. Puoi cambiarli. È straniero chi non è formato in Italia e non ha il passaporto italiano: i nati all'estero cresciuti nei vivai italiani contano come italiani. <a href="#${X.LKEY}/come-filtri">Come lo stabiliamo</a></p>
+      <p class="note">${target === "b" ? "<b>In Serie B solo italiani e formati in Italia</b>: niente stranieri, il vincolo non si cambia. " : "<b>In Serie A2 2 stranieri</b>, come le squadre vere (in Salvezza da titolare o stella bassa, non fuoriclasse). "}Valori di partenza: budget "Metà classifica", almeno 1 Under 21, 10 minuti e 5 partite. Puoi cambiarli. È straniero chi non è formato in Italia e non ha il passaporto italiano: i nati all'estero cresciuti nei vivai italiani contano come italiani. <a href="#${X.LKEY}/come-filtri">Come lo stabiliamo</a></p>
     </details>
   </div>
 
@@ -527,6 +562,7 @@ function bind(app) {
   };
   $$("[data-add]").forEach(b => b.onclick = () => add(b.dataset.add));
   $$("[data-del]").forEach(b => b.onclick = () => { S.roster = S.roster.filter(x => x !== b.dataset.del); (S.removed = S.removed || []).push(b.dataset.del); S.expl = null; redraw(); });
+  const fw = $("#a-fewer"); if (fw) fw.onchange = () => { S.cons.fewerStr = fw.checked; S.expl = null; redraw(); };
   $$("[data-c]").forEach(inp => inp.onchange = () => { const k = inp.dataset.c; S.cons[k] = k === "maxTop" ? (inp.value === "" ? "" : +inp.value) : k === "maxStr" ? Math.max(0, Math.min(MAX_STR, +inp.value)) : +inp.value; redraw(); });
   $$("[data-f2]").forEach(inp => inp.onchange = () => { const k = inp.dataset.f2; S.filt[k] = inp.type === "checkbox" ? inp.checked : inp.value; redraw(); });
   $("#a-clear").onclick = () => { if (confirm("Svuotare il roster?")) { S.roster = []; S.removed = []; S.expl = null; redraw(); } };

@@ -1011,7 +1011,7 @@ ${comeRating()}${comeScout()}${comeValore()}${comeAdvisor()}${comeCampionato()}$
 
   <div class="card doc" id="come-filtri">
     <h2>Italiani, stranieri e Under 21</h2>
-    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è <b>formato in Italia</b> (cresciuto nei settori giovanili italiani) o ha il <b>passaporto italiano</b>; ogni squadra può avere <b>al massimo 2 stranieri</b>. Per ogni giocatore teniamo due dati distinti:</p>
+    <p><b>Italiani / Stranieri</b> segue la regola della Lega: è italiano chi è <b>formato in Italia</b> (cresciuto nei settori giovanili italiani) o ha il <b>passaporto italiano</b>. In <b>Serie A2</b> ogni squadra ha <b>2 stranieri</b>; in <b>Serie B</b> giocano solo italiani e formati in Italia (chi risulta straniero è segnato "da verificare"). Per ogni giocatore teniamo due dati distinti:</p>
     <ul>
       <li><b>Nazionalità</b>: il paese del giocatore (di nascita o della nazionale), confrontando la scheda giocatore e la rosa della squadra sul sito della Lega${LKEY === "a2" ? " con la bandiera di diretta.it" : " (diretta.it non copre la Serie B)"}.</li>
       <li><b>Italiano ai fini del campionato</b> (sì/no). La Lega non pubblica chi è "formato": lo ricaviamo così, in quest'ordine:
@@ -1048,12 +1048,12 @@ ${comeRating()}${comeScout()}${comeValore()}${comeAdvisor()}${comeCampionato()}$
     grafico: "Il grafico mette insieme lavoro sporco (in alto) e % reale al tiro (a destra): i giocatori nella zona azzurra fanno bene tutte e due le cose. Lo vedi con «Mostra tutte le statistiche».",
     profili: "I profili dicono in cosa è forte un giocatore (segnare, far giocare i compagni, rimbalzi, rubare palloni, tiro da tre…), con un punteggio da 0 a 100 rispetto agli altri giocatori.",
     scout: "Il commento tecnico descrive a parole che tipo di giocatore è, partendo dai suoi numeri confrontati con chi gioca nel suo stesso ruolo. Non sostituisce la visione delle partite.",
-    advisor: "«Costruisci squadra» ti fa fare il direttore sportivo: scegli 10 giocatori con un budget in crediti (al massimo 2 stranieri) e il sito ti dice punti di forza, lacune e chi potresti prendere. «Completa la squadra» cerca una squadra equilibrata, non solo i più forti. Usa solo le statistiche.",
+    advisor: "«Costruisci squadra» ti fa fare il direttore sportivo: scegli 10 giocatori con un budget in crediti (2 stranieri in A2, nessuno in B) e il sito ti dice punti di forza, lacune e chi potresti prendere. «Completa la squadra» cerca una squadra equilibrata, non solo i più forti. Usa solo le statistiche.",
     valore: "Ogni giocatore ha un valore in crediti, stimato da rating, minuti, partite, età e nazionalità. Non è lo stipendio vero (non è pubblico): serve per costruire una squadra con un budget. Il migliore di A2 vale circa 30 crediti, chi gioca poco 1-2.",
     campionato: "La classifica è quella ufficiale della Lega; il colore a sinistra indica promozione, playoff, play-in, playout e retrocessione. Toccando una partita vedi il tabellino con il voto di ogni giocatore.",
     live: "Nella scheda Live vedi il punteggio delle partite di oggi, aggiornato ogni 30 secondi. Le statistiche dei giocatori in diretta non ci sono: la Lega le pubblica a fine partita.",
     ruoli: "Ogni giocatore ha un ruolo, scritto sotto il nome: PM playmaker, G guardia, AP ala piccola, AG ala grande, C centro.",
-    filtri: "Conta come italiano chi ha il passaporto italiano o è cresciuto nei vivai italiani: ogni squadra può avere al massimo 2 stranieri. Gli Under 21 sono i nati dal 1° gennaio 2006 in poi.",
+    filtri: "Conta come italiano chi ha il passaporto italiano o è cresciuto nei vivai italiani. In Serie A2 ogni squadra ha 2 stranieri; in Serie B giocano solo italiani e formati in Italia. Gli Under 21 sono i nati dal 1° gennaio 2006 in poi.",
     fonti: `I dati arrivano dal sito ufficiale della Lega${D.pm_available ? " e da diretta.it (per il +/−)" : ""}. Il sito si aggiorna da solo; ultimo aggiornamento di ${esc(L)}: <b>${esc(upd)}</b>.`,
   };
   $$(".card.doc[id^='come-']", app).forEach(card => {
@@ -1144,7 +1144,7 @@ function comeValore() {
       <li><b>Minuti</b>: da × ${fmt(V.minFloor, 2)} per chi non gioca quasi mai a × 1 sui ${V.minFull} minuti di media (fino a × 1,05 oltre). Chi gioca poco costa meno, anche con un buon rating.</li>
       <li><b>Partite</b>: da × 0,55 a × 1 quando ha giocato almeno il 70% delle giornate.</li>
       <li><b>Età</b>: fino a 19 anni × 0,8, da 20 a 22 × 0,9, da 33 a 34 × 0,9, da 35 in su × 0,8.</li>
-      <li><b>Stranieri</b>: × ${fmt(V.str, 2)}, perché i posti sono solo 2 (nazionalità da verificare: × ${fmt(V.unk, 2)}).</li>
+      <li><b>Stranieri</b>: in Serie A2 × ${fmt(V.str, 2)}, perché i posti sono solo 2 (nazionalità da verificare: × ${fmt(V.unk, 2)}). In Serie B nessun aumento: lì non giocano stranieri.</li>
       <li><b>Serie B</b>: il rating conta il 72%, perché i numeri arrivano contro avversari più deboli. Così un giocatore di B costa meno di uno di A2 con lo stesso rating.</li>
       <li><b>Affare</b>: confronta quanto rende (il valore che avrebbe con quel rating, giocando titolare, a metà carriera e italiano) con quanto costa. Gli affari sono i giocatori bravi che costano poco perché giocano pochi minuti, sono giovani o sono italiani.</li>
     </ul>
@@ -1158,7 +1158,7 @@ function comeAdvisor() {
     <p>Un aiuto "da direttore sportivo" basato <b>solo sulle statistiche</b>: non conosce stipendi, contratti né disponibilità.</p>
     <ul>
       <li><b>Roster</b>: 10 giocatori: 2 playmaker (PM), 3 tra guardie e ali piccole (G/AP), 3 ali grandi (AG) e 2 centri (C). Puoi partire da una squadra di A2 o B (i 10 con più minuti tra chi ha giocato nelle sue ultime 5 partite) o da zero.</li>
-      <li><b>Budget</b>: ogni giocatore ha un <a href="${H("come-valore")}">valore in crediti</a> e la squadra non può superare il budget scelto. Profili di partenza, modificabili: Salvezza 80, Metà classifica 110, Playoff 140, Promozione 180 crediti. Per una squadra di Serie B i budget si riducono al 45% (80 → 35), perché in B i valori sono più bassi. Il budget è un vincolo rigido come stranieri e Under: "Completa la squadra" e i suggerimenti non lo superano mai.</li>
+      <li><b>Budget</b>: ogni giocatore ha un <a href="${H("come-valore")}">valore in crediti</a> e la squadra non può superare il budget scelto. Profili di partenza, modificabili: Salvezza 80, Metà classifica 110, Playoff 140, Promozione 180 crediti. Per una squadra di Serie B i budget si riducono al 36% (Salvezza 30, Metà classifica 40, Playoff 50, Promozione 65), perché in B i valori sono più bassi. Il budget è un vincolo rigido come stranieri e Under: "Completa la squadra" e i suggerimenti non lo superano mai.</li>
       <li><b>Punteggio di squadra per profilo</b>: la media dei profili dei giocatori pesata come una rotazione: ordinati per rating, i primi 5 contano 1, gli altri 0,7, 0,5, 0,4, 0,25 e 0,15 (un posto vuoto vale 0). Si confronta con la media delle squadre del campionato e con le prime 4 per percentuale di vittorie, calcolate allo stesso modo sui loro roster attuali (chi ha giocato nelle ultime 5 partite, con almeno 3 presenze).</li>
       <li><b>Lacune e punti di forza</b>: un profilo è una lacuna se la squadra è almeno 3 punti sotto la media del campionato, un punto di forza se è almeno 3 punti sopra le prime 4.</li>
       <li><b>Suggerimenti</b>: per ogni lacuna, i 5 giocatori di A2 e B che rispettano vincoli e filtri e che alzano di più quel profilo (conta anche quanto migliorano gli altri profili, un po' il rating, e c'è una penalità se il loro ruolo è già pieno). Non sono suggeriti i giocatori con nazionalità "da verificare".</li>
@@ -1171,7 +1171,14 @@ function comeAdvisor() {
           <li><b>niente stelle fuori scala</b>: nessun giocatore può costare più del 20% del budget (16 crediti su 80 per una salvezza, 36 su 180 per una promozione), così una squadra da salvezza non punta tutto su un fuoriclasse da playoff.</li>
         </ul>
         Ci sono tante squadre quasi equivalenti: ogni volta che premi il pulsante ne propone una diversa tra quelle entro il 3% della migliore trovata. Alla fine il sito spiega in poche frasi la squadra: su chi ha investito, dove ha risparmiato, gli affari e il punto debole che il budget non permette di coprire.</li>
-      <li><b>Vincoli</b>: al massimo <b>2 stranieri</b>, come prevede il regolamento LNP, e "Completa la squadra" e i suggerimenti non lo superano mai. Gli altri valori di partenza (almeno 1 Under 21, 10 minuti e 5 partite) sono una nostra scelta: il regolamento 2026/27 sugli Under non è pubblicato online. Puoi cambiarli tutti. "Straniero" segue la regola della scheda <a href="${H("come-filtri")}">Italiani, stranieri e Under 21</a>.</li>
+      <li><b>Stranieri, regole per campionato</b> (vale il campionato della squadra che costruisci, anche per i giocatori presi dall'altro):
+        <ul>
+          <li><b>Serie A2</b>: <b>esattamente 2 stranieri</b>, come le squadre vere. Nei vincoli puoi accendere "Accetta meno di 2 stranieri" (spento di partenza). Con un budget da salvezza gli stranieri sono di fascia Titolare o Stella bassa (rating fino a 82), non Fuoriclasse.</li>
+          <li><b>Serie B</b>: <b>nessuno straniero</b>, solo italiani e formati in Italia; il vincolo non si cambia. I giocatori di B che risultano stranieri non vengono proposti e sono elencati come "da verificare" nel file <a href="https://github.com/mattiacremascoli99-app/serie-a2-top/blob/main/data/b/nazionalita_da_verificare.txt" rel="noopener">nazionalita_da_verificare.txt</a>.</li>
+          <li>Chi è <b>formato in Italia</b> o ha il <b>passaporto italiano</b> conta come italiano: nell'elenco dei giocatori lo dice una piccola nota accanto alla nazionalità.</li>
+        </ul></li>
+      <li><b>Come si divide il budget</b>: "Completa la squadra" cerca una divisione realistica: circa il 45-55% ai 2 stranieri e al giocatore più pagato (in Serie B, senza stranieri, ai 3 più pagati), il 30-35% agli altri titolari, il resto (10-25%) alla panchina. Nella spiegazione trovi la divisione della squadra proposta.</li>
+      <li><b>Altri vincoli</b>: almeno 1 Under 21, 10 minuti e 5 partite di media sono una nostra scelta (il regolamento 2026/27 sugli Under non è pubblicato online): puoi cambiarli. "Straniero" segue la regola della scheda <a href="${H("come-filtri")}">Italiani, stranieri e Under 21</a>.</li>
       <li><b>Salvataggio</b>: le squadre si salvano solo nel tuo telefono (memoria del browser); il link condivisibile contiene l'elenco dei giocatori.</li>
     </ul></div>`;
 }

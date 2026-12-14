@@ -1,4 +1,4 @@
-Serie B Nazionale – nazionalità da verificare (28 giocatori con almeno 5'), 14/12/2026 13:53
+Serie B Nazionale – nazionalità da verificare (28 giocatori con almeno 5'), 14/12/2026 15:03
 Fonti: rosa della squadra e scheda giocatore sul sito della Lega (diretta.it non copre la Serie B).
 Se una fonte dice che è italiano/straniero per il campionato si usa quella; altrimenti la nazionalità;
 se nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.
@@ -83,3 +83,48 @@ Contano come italiani perché formati in Italia (dedotto dalla carriera, 22 gioc
 - Santiago Cabodevilla (Brescia, A797006), ARG: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2026/27, a 19 anni
 - Simon Obinna Anaekwe (Imola, A48942), NGA: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2020/21, a 19 anni
 - Tomás Fernández Lang (Vicenza, A800948), ARG: formato in Italia (dedotto): gioca nei campionati LNP dalla stagione 2023/24, a 17 anni
+
+Stranieri non formati in Italia (41 giocatori): in Serie B dovrebbero giocare solo italiani e formati,
+quindi va verificato se sono formati in Italia, hanno il passaporto italiano o contano come comunitari.
+Nel sito restano stranieri e non sono proposti in «Costruisci squadra» per una squadra di Serie B.
+- Andris Misters (Omegna, A42268), LAT: rosa Lega (Naz. Sport): LAT; scheda Lega: LAT
+- Ayomide Samuel Ojo (Vicenza, A858476), NGA: rosa Lega (Naz. Sport): NGA; scheda Lega: NGA
+- Barou Yarbanga (Siena, A858505), MLI: rosa Lega (Naz. Sport): MLI; scheda Lega: MLI
+- Bruno Farias (Scandone Avellino, A824204), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Carlos Manuel Buendia (Herons Montecatini, A106165), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Daniel Love (Reggio Calabria, A439984), USA: scheda Lega: USA
+- David Gabrovsek (Pielle Livorno, A80453), SLO: rosa Lega (Naz. Sport): SLO; scheda Lega: SLO
+- David Jelinek (Virtus Roma, A35832), CZE: rosa Lega (Naz. Sport): CZE; scheda Lega: CZE
+- Dmytro Klyuchnyk (Capo d'Orlando, A773901), UKR: rosa Lega (Naz. Sport): UKR; scheda Lega: UKR
+- Dominik Samija (Lumezzane, A55647), CRO: rosa Lega (Naz. Sport): CRO; scheda Lega: CRO
+- Eimantas Stankevicius (Faenza, A64637), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Elias Weibert (Loreto Pesaro, A774448), SWE: rosa Lega (Naz. Sport): SWE; scheda Lega: SWE
+- Emils Ivanovskis (Fiorenzuola, A779002), SLO: rosa Lega (Naz. Sport): SLO; scheda Lega: SLO
+- Ernestas Sederevicius (Piazza Armerina, A757224), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Filip Krajina (Luiss Roma, A77780), CRO: rosa Lega (Naz. Sport): CRO; scheda Lega: CRO
+- Francisco Fernandez (Sangiorgese, A829004), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Gianni Dubois (Lucca, A90928), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Giannis Odzebe (Virtus Roma, A854628), CGO: rosa Lega (Naz. Sport): CGO; scheda Lega: CGO
+- Gustavs Kampuss (Reggio Calabria, A108310), LAT: rosa Lega (Naz. Sport): LAT; scheda Lega: LAT
+- Kai Edwards (Sangiorgese, A801500), NED: rosa Lega (Naz. Sport): NED; scheda Lega: NED
+- Karolis Babusis (Fabriano, A757218), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Kissima Diambo (Desio, A855858), CIV: rosa Lega (Naz. Sport): CIV; scheda Lega: CIV
+- Leonardo Demetrio (Latina, A65767), BRA: rosa Lega (Naz. Sport): BRA; scheda Lega: BRA
+- Lisandro Rasio (Chiusi, A45861), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Lucas Chaves (Scandone Avellino, A48758), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Lucio Gabriel Delfino (Ferrara, A63631), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG
+- Luka Tekavcic (Napoli Est, A108784), SLO: scheda Lega: SLO
+- Lukas Aukstikalnis (Roseto, A76235), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Maks Klanjscek (Brescia, A66935), SLO: rosa Lega (Naz. Sport): SLO; scheda Lega: SLO
+- Marek Dolezaj (Legnano, A61654), SVK: rosa Lega (Naz. Sport): SVK; scheda Lega: SVK
+- Miha MuratoviĆ (Treviglio, A758048), SLO: rosa Lega (Naz. Sport): SLO; scheda Lega: SLO
+- Mouhamadou Yadde (Omegna, A858128), SEN: rosa Lega (Naz. Sport): SEN; scheda Lega: SEN
+- Nik Raivio (Piombino, A427105), USA: rosa Lega (Naz. Sport): USA; scheda Lega: USA
+- Nikola Markovic (Reggio Calabria, A773606), SRB: rosa Lega (Naz. Sport): SRB; scheda Lega: SRB
+- Okko Jarvi (Siena, A78409), FIN: rosa Lega (Naz. Sport): FIN; scheda Lega: FIN
+- Paolo Marinelli (Fiorenzuola, A53582), CRO: rosa Lega (Naz. Sport): CRO; scheda Lega: CRO
+- Quentin Diboundje (Loreto Pesaro, A74628), FRA: rosa Lega (Naz. Sport): FRA; scheda Lega: FRA
+- Roko Rogic (Orzinuovi, A42333), CRO: rosa Lega (Naz. Sport): CRO; scheda Lega: CRO
+- Rolandas Jakstas (Ravenna, A42242), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Simas Jasaitis (Capo d'Orlando, A14300), LTU: rosa Lega (Naz. Sport): LTU; scheda Lega: LTU
+- Stefano Pierotti Alles (Quarrata, A67559), ARG: rosa Lega (Naz. Sport): ARG; scheda Lega: ARG

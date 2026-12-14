@@ -83,7 +83,7 @@ function compute(data) {
     const last = a.seq.slice(-5).map(x => x[1]);
     return {
       p: a.p, key: pl.pid || ("i" + a.p), name: pl.name, team: pl.team, role: pl.role, birth: pl.birth,
-      ita: pl.ita, naz: pl.naz, nv: pl.nv, gp: n, totMin: a.min,
+      ita: pl.ita, naz: pl.naz, nv: pl.nv, nsrc: pl.nsrc, gp: n, totMin: a.min,
       min: a.min / n, voto: a.voto / n, sporco: a.sporco / n, val: a.val / n,
       pts: a.pts / n, reb: a.reb / n, oreb: a.oreb / n, dreb: a.dreb / n, ast: a.ast / n, stl: a.stl / n,
       blk: a.blk / n, tov: a.tov / n, pm: a.pm / n, t3m: a.t3m, t3a: a.t3a, t3pg: a.t3a / n,
@@ -190,7 +190,8 @@ function valueOf(r, lk, rounds, ref) {
   const fGp = 0.55 + 0.45 * Math.min(1, r.gp / Math.max(1, VAL.gpShare * rounds));
   const age = ageAt(r.birth, ref);
   const fAge = age == null ? 1 : VAL.age.find(([lim]) => age <= lim)[1];
-  const fStr = r.ita === 0 ? VAL.str : r.ita == null ? VAL.unk : 1;
+  // stranieri più cari solo in A2 (2 posti); in Serie B non ce ne sono
+  const fStr = lk === "b" ? 1 : r.ita === 0 ? VAL.str : r.ita == null ? VAL.unk : 1;
   const fLg = 1;
   const v = base * fMin * fGp * fAge * fStr * fLg;
   r.vf = {base, fMin, fGp, fAge, fStr, fLg, age};

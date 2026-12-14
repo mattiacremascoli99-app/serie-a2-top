@@ -492,3 +492,4 @@ b.cost{color:var(--accent-ink)}
 .fivegrid small{display:block;font-size:12px;color:var(--text2);margin-top:3px}
 .fivegrid small.tags{color:var(--accent-ink)}
 .ex.expl p{margin:6px 0;font-size:15px;line-height:1.5}
+.itan{display:inline-block;font-size:11px;font-weight:600;color:var(--accent-ink);background:var(--accent-soft);border-radius:6px;padding:0 5px;margin-left:2px}

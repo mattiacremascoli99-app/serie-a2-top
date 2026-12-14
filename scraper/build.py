@@ -111,6 +111,13 @@ def da_verificare(arch, name):
         pr = prof.get(pid, {})
         if pr.get("ita_dedotto") and not pr.get("naz_verifica"):
             ded.append(f"- {n} ({t}, {pid}), {naz_shown(pr) or '–'}: {pr.get('ita_note')}")
+    # Serie B: possono giocare solo italiani e formati in Italia, quindi uno "straniero" è da verificare
+    strb = []
+    if name != "Serie A2":
+        for pid, (n, t) in sorted(seen.items(), key=lambda x: x[1]):
+            pr = prof.get(pid, {})
+            if is_italian(pr) == 0 and not pr.get("naz_verifica"):
+                strb.append(f"- {n} ({t}, {pid}), {naz_shown(pr) or '–'}: {naz_full_note(pr)}")
     now = dt.datetime.now().strftime("%d/%m/%Y %H:%M")
     return (f"{name} – nazionalità da verificare ({len(out)} giocatori con almeno 5'), {now}\n"
             "Fonti: rosa della squadra e scheda giocatore sul sito della Lega"
@@ -119,7 +126,11 @@ def da_verificare(arch, name):
             "\nse nemmeno la nazionalità è certa il giocatore non compare né tra gli italiani né tra gli stranieri.\n\n"
             + ("\n".join(out) or "- nessuno") + "\n"
             + f"\nContano come italiani perché formati in Italia (dedotto dalla carriera, {len(ded)} giocatori):\n"
-            + ("\n".join(ded) or "- nessuno") + "\n")
+            + ("\n".join(ded) or "- nessuno") + "\n"
+            + (f"\nStranieri non formati in Italia ({len(strb)} giocatori): in Serie B dovrebbero giocare solo italiani e formati,\n"
+               "quindi va verificato se sono formati in Italia, hanno il passaporto italiano o contano come comunitari.\n"
+               "Nel sito restano stranieri e non sono proposti in «Costruisci squadra» per una squadra di Serie B.\n"
+               + ("\n".join(strb) or "- nessuno") + "\n" if name != "Serie A2" else ""))
 
 
 def naz_shown(prof):
