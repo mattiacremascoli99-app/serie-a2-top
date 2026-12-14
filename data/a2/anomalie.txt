@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 13/12/2026 18:21
+Serie A2 – controllo dati del 14/12/2026 09:35
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)

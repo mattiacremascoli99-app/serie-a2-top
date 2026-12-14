@@ -2,14 +2,20 @@ name: Aggiornamento dati
 
 on:
   schedule:
-    # GitHub usa l'ora UTC: due orari per coprire ora solare e ora legale.
-    # Il primo passo lascia proseguire solo quello che corrisponde alle 9:30 italiane.
-    - cron: "30 7 * * 1"   # 9:30 con ora legale (CEST, UTC+2)
-    - cron: "30 8 * * 1"   # 9:30 con ora solare (CET, UTC+1)
-    # aggiornamenti extra di risultati e calendario (sera, dopo le partite):
-    # sabato e domenica alle 22:45 UTC (23:45 d'inverno, 00:45 d'estate) e mercoledì (turni infrasettimanali)
-    - cron: "45 22 * * 6,0,3"
-  workflow_dispatch:        # pulsante "Run workflow" per lanciarlo a mano
+    # GitHub usa l'ora UTC: ogni orario italiano ha due cron (ora legale e ora solare);
+    # scraper/gate.py lascia passare solo quello giusto e non rifà uno slot già eseguito.
+    - cron: "30 7 * * 1"         # lunedì 9:30 (ora legale)
+    - cron: "30 8 * * 1"         # lunedì 9:30 (ora solare)
+    - cron: "15 19 * * 0,3,6"    # 21:15 (ora legale)
+    - cron: "15 20 * * 0,3,6"    # 21:15 (ora solare)
+    - cron: "45 21 * * 0,3,6"    # 23:45 (ora legale)
+    - cron: "45 22 * * 0,3,6"    # 23:45 (ora solare)
+  workflow_dispatch:             # avvio a mano, o dall'avviatore esterno con origine=esterno
+    inputs:
+      origine:
+        description: "manuale (aggiorna sempre) o esterno (avviatore: solo negli orari previsti, una volta per orario)"
+        required: false
+        default: manuale
   push:
     branches: [main]
     paths: ["site/**", "scraper/build.py", "scraper/short_names.json"]
@@ -31,20 +37,14 @@ jobs:
       name: github-pages
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
-      - name: Controllo orario (9:30 ora italiana)
-        id: gate
-        run: |
-          OFF=$(TZ=Europe/Rome date +%z)
-          RUN=true
-          if [ "${{ github.event_name }}" = "schedule" ]; then
-            if [ "${{ github.event.schedule }}" = "30 7 * * 1" ] && [ "$OFF" != "+0200" ]; then RUN=false; fi
-            if [ "${{ github.event.schedule }}" = "30 8 * * 1" ] && [ "$OFF" != "+0100" ]; then RUN=false; fi
-          fi
-          echo "Ora italiana: $(TZ=Europe/Rome date) -> esegui=$RUN"
-          echo "run=$RUN" >> "$GITHUB_OUTPUT"
-
       - uses: actions/checkout@v4
-        if: steps.gate.outputs.run == 'true'
+
+      - name: Controllo orario e doppioni
+        id: gate
+        env:
+          EVENT: ${{ github.event_name }}
+          ORIGINE: ${{ github.event.inputs.origine }}
+        run: python3 scraper/gate.py check
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'true'
@@ -61,13 +61,13 @@ jobs:
       # Ogni campionato e' indipendente: se uno fallisce l'altro va avanti e il sito si pubblica lo stesso.
       - name: Scarica Serie A2
         id: a2
-        if: steps.gate.outputs.run == 'true' && github.event_name != 'push'
+        if: steps.gate.outputs.mode == 'full'
         continue-on-error: true
         run: python scraper/update.py --league a2
 
       - name: Scarica Serie B Nazionale
         id: b
-        if: steps.gate.outputs.run == 'true' && github.event_name != 'push'
+        if: steps.gate.outputs.mode == 'full'
         continue-on-error: true
         timeout-minutes: 25
         run: python scraper/update.py --league b
@@ -82,7 +82,7 @@ jobs:
         if: steps.gate.outputs.run == 'true'
         run: |
           {
-            echo "### Esito aggiornamento"
+            echo "### Esito aggiornamento (${{ steps.gate.outputs.reason }})"
             echo "- Serie A2 (scaricamento): ${{ steps.a2.outcome }}"
             echo "- Serie B (scaricamento): ${{ steps.b.outcome }}"
             echo "- Generazione sito: ${{ steps.build.outcome }}"
@@ -94,7 +94,11 @@ jobs:
 
       - name: Salva l'archivio nel repository
         if: steps.gate.outputs.run == 'true'
+        env:
+          EVENT: ${{ github.event_name }}
+          ORIGINE: ${{ github.event.inputs.origine }}
         run: |
+          if [ "${{ steps.gate.outputs.mode }}" = "full" ]; then python3 scraper/gate.py done "${{ steps.gate.outputs.slot }}"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data docs classifica_*.csv

@@ -1421,12 +1421,18 @@ async function loadLeague(key) {
   $("#title").textContent = `${IDX[key].short || D.name} · Top giocatori`;
   document.title = `${D.name} · Top giocatori`;
   const d = D.updated ? new Date(D.updated) : null;
-  $("#upd").textContent = `Stagione 2026/27 · ${rounds.length} giornate${d ? " · agg. " + d.toLocaleDateString("it-IT", {day:"numeric", month:"short", timeZone:"Europe/Rome"}) : ""}`;
+  $("#upd").textContent = `Stagione 2026/27 · ${rounds.length} giornate · ${d ? "Aggiornato " + updLabel(d) : "aggiornamento non disponibile"}`;
+  const staleDays = d ? (Date.now() - d) / 864e5 : Infinity;
   $("#foot").textContent = `${G.length} partite · ${P.length} giocatori`;
   const ls = $("#league");
   if (ls) $$("button", ls).forEach(b => b.setAttribute("aria-pressed", b.dataset.l === key));
   const note = $("#lnote");
-  if (note) note.innerHTML = D.pm_available ? "" : `<div class="card warn">In ${esc(D.name)} il <b>+/− non è disponibile</b> (diretta.it non lo pubblica): vale 0, e voto e lavoro sporco sono calcolati senza. <a href="${H("come-pm")}">Dettagli</a></div>`;
+  if (note) note.innerHTML = (staleDays > 3 ? `<div class="card warn stale"><b>Dati non aggiornati</b>: l'ultimo aggiornamento riuscito di ${esc(D.name)} è di ${d ? Math.floor(staleDays) + " giorni fa (" + updLabel(d) + ")" : "data sconosciuta"}. Risultati e classifiche potrebbero non includere le ultime partite.</div>` : "") + (D.pm_available ? "" : `<div class="card warn">In ${esc(D.name)} il <b>+/− non è disponibile</b> (diretta.it non lo pubblica): vale 0, e voto e lavoro sporco sono calcolati senza. <a href="${H("come-pm")}">Dettagli</a></div>`);
+}
+function updLabel(d) {   // "lun 14 dic, 9:32" (ora italiana)
+  const o = {}; new Intl.DateTimeFormat("it-IT", {timeZone:"Europe/Rome", weekday:"short", day:"numeric", month:"short", hour:"numeric", minute:"2-digit", hourCycle:"h23"})
+    .formatToParts(d).forEach(x => o[x.type] = x.value);
+  return `${o.weekday} ${o.day} ${o.month}, ${+o.hour}:${o.minute}`;
 }
 function drawLeagueSwitch() {
   const keys = Object.keys(IDX);
