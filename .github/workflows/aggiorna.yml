@@ -13,7 +13,7 @@ on:
   workflow_dispatch:             # avvio a mano, o dall'avviatore esterno con origine=esterno
     inputs:
       origine:
-        description: "manuale (aggiorna sempre) o esterno (avviatore: solo negli orari previsti, una volta per orario)"
+        description: "manuale (aggiorna sempre), esterno (avviatore: solo negli orari previsti, una volta per orario) o prova (verifica che l'avvio funzioni)"
         required: false
         default: manuale
   push:
@@ -44,7 +44,10 @@ jobs:
         env:
           EVENT: ${{ github.event_name }}
           ORIGINE: ${{ github.event.inputs.origine }}
-        run: python3 scraper/gate.py check
+        run: |
+          python3 scraper/gate.py check
+          echo "### Avvio: ${{ github.event_name }} ${{ github.event.inputs.origine }}" >> "$GITHUB_STEP_SUMMARY"
+          grep '^reason=' "$GITHUB_OUTPUT" | sed 's/^reason=/- /' >> "$GITHUB_STEP_SUMMARY"
 
       - uses: actions/setup-python@v5
         if: steps.gate.outputs.run == 'true'

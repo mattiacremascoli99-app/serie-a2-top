@@ -58,6 +58,8 @@ def check():
     print(f"Evento: {ev} (origine: {origin}) · ora italiana: {now:%a %d/%m %H:%M}")
     if ev == "push":
         return out(run="true", mode="build", slot="push", reason="modifica del sito: solo rigenerazione")
+    if ev == "workflow_dispatch" and origin == "prova":
+        return out(run="false", mode="none", slot="", reason="prova dell'avviatore esterno: partito correttamente, nessun aggiornamento")
     if ev == "workflow_dispatch" and origin != "esterno":
         return out(run="true", mode="full", slot="manuale", reason="avvio manuale")
     slot = find_slot(now)
