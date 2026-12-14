@@ -21,14 +21,17 @@ $("#theme").onclick = () => {
 };
 
 /* ---------- costanti e formule ---------- */
-const WDEF = {pts:1, ast:1.5, reb:1, pm:0.5, stl:1, blk:1, tov:1.5};
-const WLBL = {pts:"Punti", ast:"Assist", reb:"Rimbalzi", pm:"+/−", stl:"Recuperi", blk:"Stoppate", tov:"Palle perse (−)"};
+const WDEF = {pts:1, ast:1.5, reb:1, pm:0.5, stl:1, blk:1, tov:1.5, fgx:0.75, ftx:0.5};
+const WLBL = {pts:"Punti", ast:"Assist", reb:"Rimbalzi", pm:"+/−", stl:"Recuperi", blk:"Stoppate", tov:"Palle perse (−)", fgx:"Tiri sbagliati da 2 e da 3 (−)", ftx:"Liberi sbagliati (−)"};
+const fgMiss = r => (r.t2a - r.t2m) + (r.t3a - r.t3m), ftMiss = r => r.fta - r.ftm;
 const ROLES = {PM:"Playmaker", G:"Guardia", AP:"Ala piccola", AG:"Ala grande", C:"Centro"};
 const ROLE_KEYS = ["PM", "G", "AP", "AG", "C"];
 const ROLES_PL = {PM:"playmaker", G:"guardie", AP:"ali piccole", AG:"ali grandi", C:"centri"};
 let W = Object.assign({}, WDEF, JSON.parse(localStorage.getItem("a2-w") || "{}"));
-const voto = r => W.pts*r.pts + W.ast*r.ast + W.reb*r.reb + W.pm*r.pm + W.stl*r.stl + W.blk*r.blk - W.tov*r.tov;
-const votoDef = r => WDEF.pts*r.pts + WDEF.ast*r.ast + WDEF.reb*r.reb + WDEF.pm*r.pm + WDEF.stl*r.stl + WDEF.blk*r.blk - WDEF.tov*r.tov;
+const votoW = (w, r) => w.pts*r.pts + w.ast*r.ast + w.reb*r.reb + w.pm*r.pm + w.stl*r.stl + w.blk*r.blk - w.tov*r.tov - w.fgx*fgMiss(r) - w.ftx*ftMiss(r);
+const voto = r => votoW(W, r);
+const votoDef = r => votoW(WDEF, r);
+const votoOld = r => votoW(Object.assign({}, WDEF, {fgx:0, ftx:0}), r);   // formula fino a dicembre 2026, solo per l'esempio
 const sporco = r => 1.5*r.oreb + r.dreb + 1.5*r.stl + 1.5*r.blk + 0.5*r.pm - r.tov;
 const tsOf = (pts, fga, fta) => { const d = 2*(fga + 0.44*fta); return d > 0 ? pts/d*100 : null; };
 const SUMK = ["min","pts","reb","oreb","dreb","ast","stl","blk","tov","pm","val","fga","fgm","fta","ftm","t3m","t3a"];
@@ -177,16 +180,17 @@ const nameCell = r => `${plink(r.p, r.name)}<small>${badge(r.p)}${roleTag(r.role
 const formCell = r => r.forma == null ? "–" : `${fmt(r.forma)} <span class="arr ${r.trend === "↑" ? "p" : r.trend === "↓" ? "n" : ""}" title="${r.trend === "↑" ? "Sopra la media stagionale di almeno 2" : r.trend === "↓" ? "Sotto la media stagionale di almeno 2" : "In linea con la media"}">${r.trend}</span>`;
 
 /* ---------- pesi ---------- */
+const fw = x => (Math.round(x * 100) / 100).toString().replace(".", ",");
 function weightsCard() {
   return `<details class="card" id="pesi"><summary>Pesi del voto</summary>
     <div class="formula" id="formula"></div><div class="sliders" id="sliders">${Object.keys(WDEF).map(k =>
-      `<label class="sl"><span>${WLBL[k]}</span><input type="range" min="0" max="3" step="0.1" value="${W[k]}" data-k="${k}" aria-label="Peso ${WLBL[k]}"><output>${fmt(W[k])}</output></label>`).join("")}</div>
+      `<label class="sl"><span>${WLBL[k]}</span><input type="range" min="0" max="3" step="0.05" value="${W[k]}" data-k="${k}" aria-label="Peso ${WLBL[k]}"><output>${fw(W[k])}</output></label>`).join("")}</div>
     <div class="row" style="margin-top:8px"><button class="btn" id="reset">Ripristina valori di partenza</button>
     <a href="${H("come-voto")}" class="note" style="margin:0">Come funziona il voto?</a></div></details>`;
 }
 function showFormula() {
-  const f = (k, s) => `${W[k] === 1 ? "" : fmt(W[k]) + "×"}${s}`;
-  const el = $("#formula"); if (el) el.innerHTML = `Voto = ${f("pts","punti")} + ${f("ast","assist")} + ${f("reb","rimbalzi")} + ${f("pm","(+/−)")} + ${f("stl","recuperi")} + ${f("blk","stoppate")} − ${f("tov","palle perse")}`;
+  const f = (k, s) => `${W[k] === 1 ? "" : fw(W[k]) + "×"}${s}`;
+  const el = $("#formula"); if (el) el.innerHTML = `Voto = ${f("pts","punti")} + ${f("ast","assist")} + ${f("reb","rimbalzi")} + ${f("pm","(+/−)")} + ${f("stl","recuperi")} + ${f("blk","stoppate")} − ${f("tov","palle perse")} − ${f("fgx","tiri sbagliati")} − ${f("ftx","liberi sbagliati")}`;
 }
 let tW;
 function bindWeights() {
@@ -194,13 +198,13 @@ function bindWeights() {
   showFormula();
   $("#sliders").addEventListener("input", e => {
     const k = e.target.dataset.k; if (!k) return;
-    W[k] = +e.target.value; e.target.nextElementSibling.textContent = fmt(W[k]);
+    W[k] = +e.target.value; e.target.nextElementSibling.textContent = fw(W[k]);
     localStorage.setItem("a2-w", JSON.stringify(W)); showFormula();
     clearTimeout(tW); tW = setTimeout(() => { seasonCache = null; refresh(); }, 60);
   });
   $("#reset").onclick = () => {
     W = Object.assign({}, WDEF); localStorage.removeItem("a2-w");
-    $$("#sliders input").forEach(i => { i.value = W[i.dataset.k]; i.nextElementSibling.textContent = fmt(W[i.dataset.k]); });
+    $$("#sliders input").forEach(i => { i.value = W[i.dataset.k]; i.nextElementSibling.textContent = fw(W[i.dataset.k]); });
     showFormula(); seasonCache = null; refresh();
   };
 }
@@ -790,7 +794,7 @@ async function shareTop5(kind) {
   x.fillStyle = "rgba(255,255,255,.75)"; x.font = font(500, 26);
   const custom = Object.keys(WDEF).some(k => W[k] !== WDEF[k]);
   x.font = font(500, 22);
-  x.fillText(custom ? "Voto calcolato con pesi personalizzati" : "Voto = punti + 1,5×assist + rimbalzi + 0,5×(+/−) + recuperi + stoppate − 1,5×perse", 70, 1012);
+  x.fillText(custom ? "Voto calcolato con pesi personalizzati" : "Voto = punti + 1,5×ass. + rimb. + 0,5×(+/−) + rec. + stopp. − 1,5×perse − 0,75×tiri sbagliati − 0,5×liberi sbagliati", 70, 1012);
   x.fillStyle = "#fff"; x.font = font(700, 30); x.fillText(SITE_URL, 70, 1052);
   const blob = await new Promise(res => c.toBlob(res, "image/png"));
   const name = `top5-${LKEY}-${kind === "g" ? "giornata-" + gRound : "stagione"}${fl ? "-" + slug(fl) : ""}.png`;
@@ -865,7 +869,7 @@ function viewCome() {
   <div class="card doc" id="come-voto">
     <h2>Il voto</h2>
     <p>È un punteggio unico che mette insieme quello che un giocatore fa in campo. Più è alto, meglio ha giocato.</p>
-    <div class="formula-box"><b>Voto = punti + 1,5 × assist + rimbalzi + 0,5 × (+/−) + recuperi + stoppate − 1,5 × palle perse</b></div>
+    <div class="formula-box"><b>Voto = punti + 1,5 × assist + rimbalzi + 0,5 × (+/−) + recuperi + stoppate − 1,5 × palle perse − 0,75 × tiri dal campo sbagliati − 0,5 × tiri liberi sbagliati</b></div>
     <ul>
       <li><b>Punti</b>: i punti segnati.</li>
       <li><b>Assist</b>: passaggi che portano direttamente a un canestro di un compagno. Valgono 1,5 perché creano punti per la squadra.</li>
@@ -874,6 +878,7 @@ function viewCome() {
       <li><b>Recuperi</b>: palloni rubati agli avversari.</li>
       <li><b>Stoppate</b>: tiri avversari bloccati.</li>
       <li><b>Palle perse</b>: palloni regalati agli avversari. <b>Tolgono</b> punti al voto perché ogni palla persa è un'azione in cui la squadra non tira e spesso concede un contropiede. Pesano 1,5.</li>
+      <li><b>Tiri sbagliati</b>: ogni tiro da 2 o da 3 sbagliato toglie <b>0,75</b>, ogni tiro libero sbagliato <b>0,5</b>. Un tiro sbagliato è un possesso finito senza punti (a parte un eventuale rimbalzo offensivo): senza questa voce chi tira tanto e male avrebbe lo stesso voto di chi segna gli stessi punti con pochi tiri. Il libero pesa meno perché vale un solo punto e non fa perdere un'intera azione.</li>
     </ul>
     <p>I pesi (1, 1,5, 0,5…) sono quelli di partenza: puoi cambiarli con i cursori in <b>Pesi del voto</b>, nelle schede Stagione, Giornata e Squadre. Il pulsante "Ripristina" li riporta come prima. In stagione si mostra il <b>voto medio</b> a partita.</p>
     ${pmNote}
@@ -885,7 +890,10 @@ function viewCome() {
         [`+/−: ${sgn(vEx.pm, 0)} × 0,5`, sgn(vEx.pm * 0.5)],
         [`Recuperi: ${vEx.stl} × 1`, fmt(vEx.stl)],
         [`Stoppate: ${vEx.blk} × 1`, fmt(vEx.blk)],
-        [`Palle perse: ${vEx.tov} × 1,5 (si tolgono)`, "−" + fmt(vEx.tov * 1.5)]], fmt(votoDef(vEx)), "Voto")}</div>` : ""}
+        [`Palle perse: ${vEx.tov} × 1,5 (si tolgono)`, "−" + fmt(vEx.tov * 1.5)],
+        [`Tiri da 2 e da 3 sbagliati: ${fgMiss(vEx)} × 0,75 (si tolgono)`, fgMiss(vEx) ? "−" + fmt(fgMiss(vEx) * 0.75, 2) : "0"],
+        [`Liberi sbagliati: ${ftMiss(vEx)} × 0,5 (si tolgono)`, ftMiss(vEx) ? "−" + fmt(ftMiss(vEx) * 0.5) : "0"]], fmt(votoDef(vEx), 2), "Voto")}</div>` : ""}
+    ${missEx(gameTxt)}
   </div>
 
   <div class="card doc" id="come-pm">
@@ -960,7 +968,7 @@ function viewCome() {
     <h2>Valutazione ufficiale della Lega (Val)</h2>
     <p>È il numero che la Lega pubblica in ogni boxscore: <b>è quella ufficiale</b>, non ricalcolata da noi (abbiamo controllato che torni con la formula in tutte le partite). Si calcola così:</p>
     <div class="formula-box"><b>Val = punti + rimbalzi + assist + recuperi + stoppate + falli subiti − tiri sbagliati (da 2, da 3, liberi) − palle perse − falli commessi − stoppate subite</b></div>
-    <p><b>Differenze con il nostro voto</b>: la Val toglie un punto per ogni tiro sbagliato, quindi punisce chi tira tanto e male; conta i falli; non usa il +/−; dà a tutte le voci lo stesso peso. Il nostro voto invece premia di più gli assist, penalizza di più le palle perse, usa il +/− e non guarda i tiri sbagliati (l'efficienza al tiro la misura la TS%).</p>
+    <p><b>Differenze con il nostro voto</b>: la Val toglie un punto per ogni tiro sbagliato, quindi punisce chi tira tanto e male; conta i falli; non usa il +/−; dà a tutte le voci lo stesso peso. Il nostro voto invece premia di più gli assist, penalizza di più le palle perse, usa il +/− e toglie meno per i tiri sbagliati (0,75 per quelli dal campo, 0,5 per i liberi, contro 1 della Val).</p>
     <p>La colonna <b>Voto − Val</b> fa vedere chi il nostro sistema premia di più (valori positivi) o di meno (negativi) rispetto alla valutazione classica.${dvTop ? ` Per esempio ${esc(dvTop.name)} ha voto medio ${fmt(dvTop.voto)} e Val media ${fmt(dvTop.val)}: Voto − Val = ${sgn(dvTop.dv)}.` : ""}</p>
     ${vEx ? `<div class="ex"><div class="t">Esempio: ${esc(vEx.name)} in ${esc(gameTxt(vEx))}</div>
       ${exTable([
@@ -1009,7 +1017,7 @@ ${comeRating()}${comeScout()}${comeAdvisor()}${comeCampionato()}${comeLive()}
   </div>`;
   const T0 = LNPR.TIERS;
   const EASY = {
-    voto: "Il voto riassume in un numero la partita di un giocatore: si sommano punti, assist (che valgono di più), rimbalzi, palloni rubati e stoppate, e si tolgono le palle perse. Più è alto, meglio ha giocato. In stagione è la media delle sue partite.",
+    voto: "Il voto riassume in un numero la partita di un giocatore: si sommano punti, assist (che valgono di più), rimbalzi, palloni rubati e stoppate, e si tolgono le palle perse e i tiri sbagliati. Così 20 punti segnati con tanti tiri valgono meno di 20 punti segnati con pochi. Più è alto, meglio ha giocato. In stagione è la media delle sue partite.",
     rating: `Il rating va da 0 a 100 e dice quanto vale un giocatore rispetto agli altri di ${esc(L)}: 80 vuol dire meglio dell'80% dei giocatori. Chi ha giocato poco viene valutato con prudenza. Dal rating nasce la fascia:<span class="easy-tiers">${T0.map(t => `<span>${tierBadge(Object.assign({}, t, {short: t.label}))} ${esc(t.desc)}</span>`).join("")}</span>`,
     pm: "Il +/− dice come è andata la squadra mentre il giocatore era in campo: +6 vuol dire che in quei minuti la sua squadra ha segnato 6 punti più degli avversari." + (D.pm_available ? "" : ` <b>In ${esc(L)} non è disponibile e vale 0.</b>`),
     sporco: "Il lavoro sporco conta quello che non finisce negli highlights: rimbalzi (soprattutto in attacco), palloni rubati, stoppate e poche palle perse. Punti e assist qui non contano.",
@@ -1446,6 +1454,34 @@ function comeLive() {
 }
 
 
+
+function missEx(gameTxt) {
+  const ex = rows.map(r => Object.assign({}, r, {name:P[r.p].name, team:teamShort(r.t)}));
+  const byG = new Map(); ex.forEach(r => { if (!byG.has(r.g)) byG.set(r.g, []); byG.get(r.g).push(r); });
+  let best = null;
+  const want = LKEY === "a2" ? ex.find(r => r.name === "Alessandro Gentile" && G[r.g].round === 14) : null;
+  if (want) { const t = byG.get(want.g).find(r => r.name === "Marcus Tyus"); if (t) best = [want, t]; }
+  if (!best) {
+    let gap = 0;
+    for (const list of byG.values()) for (const a of list) for (const b of list)
+      if (votoOld(a) > votoOld(b) && votoDef(b) > votoDef(a) && b.pts > a.pts && b.min >= 15) {
+        const d = (votoDef(b) - votoDef(a)) + (votoOld(a) - votoOld(b));
+        if (d > gap) { gap = d; best = [a, b]; }
+      }
+  }
+  if (!best) return "";
+  const [a, b] = best;
+  const line = r => `<b>${esc(r.name)}</b> (${esc(r.team)}): ${r.pts} punti con ${r.t2m + r.t3m}/${r.t2a + r.t3a} al tiro dal campo (${r.t3m}/${r.t3a} da tre) e ${r.ftm}/${r.fta} ai liberi, ${r.reb} rimbalzi, ${r.ast} assist`;
+  return `<div class="ex"><div class="t">Perché i tiri sbagliati tolgono: ${esc(a.name)} e ${esc(b.name)} in ${esc(gameTxt(a))}</div>
+    <p>${line(a)}.<br>${line(b)}.</p>
+    ${exTable([
+      [`${esc(a.name)}: voto senza i tiri sbagliati`, fmt(votoOld(a), 2)],
+      [`− ${fgMiss(a)} tiri sbagliati × 0,75 − ${ftMiss(a)} liberi sbagliati × 0,5`, "−" + fmt(fgMiss(a) * 0.75 + ftMiss(a) * 0.5, 2)],
+      [`${esc(b.name)}: voto senza i tiri sbagliati`, fmt(votoOld(b), 2)],
+      [`− ${fgMiss(b)} tiri sbagliati × 0,75 − ${ftMiss(b)} liberi sbagliati × 0,5`, "−" + fmt(fgMiss(b) * 0.75 + ftMiss(b) * 0.5, 2)]],
+      `${esc(a.name.split(" ").slice(-1)[0])} ${fmt(votoDef(a), 2)} · ${esc(b.name.split(" ").slice(-1)[0])} ${fmt(votoDef(b), 2)}`, "Voto")}
+    <p class="note">Senza questa voce ${esc(a.name)} risultava davanti, anche se ${esc(b.name)} aveva segnato di più con molti meno tiri. Ora i rimbalzi e gli assist di ${esc(a.name.split(" ").slice(-1)[0])} contano ancora, ma i tiri sbagliati costano.</p></div>`;
+}
 /* ---------- IN BREVE (pagina iniziale) ---------- */
 function viewHome() {
   const rd = defaultRound(), min = getMin(), sd = seasonData();
@@ -1491,7 +1527,7 @@ function showGuide() {
   if ($(".guide")) return;
   const T0 = LNPR.TIERS;
   const pages = [
-    {ic:"⭐", t:"Il voto", h:`<p>Dopo ogni partita ogni giocatore riceve un <b>voto</b>.</p><p>Punti, assist, rimbalzi, palloni rubati e stoppate lo fanno salire; le palle perse lo fanno scendere. <b>Più è alto, meglio ha giocato.</b></p><p class="note">Un buon titolare sta intorno a 15-20, una grande partita supera i 30.</p>`},
+    {ic:"⭐", t:"Il voto", h:`<p>Dopo ogni partita ogni giocatore riceve un <b>voto</b>.</p><p>Punti, assist, rimbalzi, palloni rubati e stoppate lo fanno salire; palle perse e tiri sbagliati lo fanno scendere. <b>Più è alto, meglio ha giocato.</b></p><p class="note">Un buon titolare sta intorno a 10-15, una grande partita supera i 25.</p>`},
     {ic:"🏅", t:"Le fasce", h:`<p>Ogni giocatore ha una <b>fascia</b>, decisa dal suo rendimento rispetto agli altri giocatori del campionato:</p><div class="gtiers">${T0.map(t => `<div>${tierBadge(Object.assign({}, t, {short: t.label}))}<span>${esc(t.desc)}</span></div>`).join("")}</div>`},
     {ic:"🧭", t:"Dove trovare le cose", h:`<div class="gnav">${GROUPS.map(g => `<div><span class="ic">${g.ic}</span><b>${esc(g.l)}</b><span>${esc({home:"il riassunto: migliori, risultati, classifica", cls:"i migliori della stagione e della giornata, per fascia, confronti", sr:"classifica, risultati con i tabellini, schede delle squadre", adv:"fai il direttore sportivo e prova a costruire una squadra", live:"il punteggio delle partite di oggi", c:"come nascono i numeri, spiegati semplici"}[g.k])}</span></div>`).join("")}</div><p class="note">In alto puoi passare da Serie A2 a Serie B. Tocca un nome per la scheda del giocatore.</p>`},
   ];

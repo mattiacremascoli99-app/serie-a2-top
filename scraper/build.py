@@ -42,7 +42,7 @@ if SHORT_FILE.exists():
     SHORT.update(json.loads(SHORT_FILE.read_text(encoding="utf-8")))
 
 # pesi di partenza (uguali a quelli della pagina)
-W = {"pts": 1, "ast": 1.5, "reb": 1, "pm": 0.5, "stl": 1, "blk": 1, "tov": 1.5}
+W = {"pts": 1, "ast": 1.5, "reb": 1, "pm": 0.5, "stl": 1, "blk": 1, "tov": 1.5, "fgx": 0.75, "ftx": 0.5}
 ROLE_ORDER = ["PM", "G", "AP", "AG", "C"]
 U21_FROM = "2006-01-01"
 
@@ -285,7 +285,8 @@ def site_data(arch, key):
 # ----------------------------------------------------------------- classifica stagione
 def voto(r):
     return (r["pts"] + W["ast"] * r["ast"] + W["reb"] * (r["oreb"] + r["dreb"]) + W["pm"] * r["pm"]
-            + W["stl"] * r["stl"] + W["blk"] * r["blk"] - W["tov"] * r["tov"])
+            + W["stl"] * r["stl"] + W["blk"] * r["blk"] - W["tov"] * r["tov"]
+            - W["fgx"] * ((r["t2a"] - r["t2m"]) + (r["t3a"] - r["t3m"])) - W["ftx"] * (r["fta"] - r["ftm"]))
 
 
 def sporco(r):

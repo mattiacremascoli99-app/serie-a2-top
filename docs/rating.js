@@ -32,7 +32,8 @@ const PROFILES = [
   {k: "team",    label: "Uomo squadra (+/−)",                noun: "uomo squadra",                 also: "nel +/−", pmOnly: true},
 ];
 
-const votoDef = r => r.pts + 1.5 * r.ast + (r.oreb + r.dreb) + 0.5 * r.pm + r.stl + r.blk - 1.5 * r.tov;
+const votoDef = r => r.pts + 1.5 * r.ast + (r.oreb + r.dreb) + 0.5 * r.pm + r.stl + r.blk - 1.5 * r.tov
+  - 0.75 * ((r.t2a - r.t2m) + (r.t3a - r.t3m)) - 0.5 * (r.fta - r.ftm);
 const sporcoOf = r => 1.5 * r.oreb + r.dreb + 1.5 * r.stl + 1.5 * r.blk + 0.5 * r.pm - r.tov;
 
 function quantile(arr, q) {
