@@ -453,7 +453,7 @@ ol.top4 .note{margin:0}
 .gtx{font-size:15.5px;line-height:1.5}
 .gtx p{margin:6px 0}
 .gtiers{display:grid;gap:8px;margin-top:8px}
-.gtiers div{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;font-size:14.5px}
+.gtiers div{display:grid;grid-template-columns:132px 1fr;gap:8px;align-items:center;font-size:14.5px}
 .gtiers .tier{justify-self:start;font-size:12px;padding:4px 7px}
 .gnav{display:grid;gap:8px}
 .gnav div{display:grid;grid-template-columns:30px 1fr;column-gap:8px;font-size:14px;align-items:start}

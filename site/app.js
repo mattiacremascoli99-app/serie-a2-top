@@ -1010,7 +1010,7 @@ ${comeRating()}${comeScout()}${comeAdvisor()}${comeCampionato()}${comeLive()}
   const T0 = LNPR.TIERS;
   const EASY = {
     voto: "Il voto riassume in un numero la partita di un giocatore: si sommano punti, assist (che valgono di più), rimbalzi, palloni rubati e stoppate, e si tolgono le palle perse. Più è alto, meglio ha giocato. In stagione è la media delle sue partite.",
-    rating: `Il rating va da 0 a 100 e dice quanto vale un giocatore rispetto agli altri di ${esc(L)}: 80 vuol dire meglio dell'80% dei giocatori. Chi ha giocato poco viene valutato con prudenza. Dal rating nasce la fascia:<span class="easy-tiers">${T0.map(t => `<span>${tierBadge(t)} ${esc(t.desc)}</span>`).join("")}</span>`,
+    rating: `Il rating va da 0 a 100 e dice quanto vale un giocatore rispetto agli altri di ${esc(L)}: 80 vuol dire meglio dell'80% dei giocatori. Chi ha giocato poco viene valutato con prudenza. Dal rating nasce la fascia:<span class="easy-tiers">${T0.map(t => `<span>${tierBadge(Object.assign({}, t, {short: t.label}))} ${esc(t.desc)}</span>`).join("")}</span>`,
     pm: "Il +/− dice come è andata la squadra mentre il giocatore era in campo: +6 vuol dire che in quei minuti la sua squadra ha segnato 6 punti più degli avversari." + (D.pm_available ? "" : ` <b>In ${esc(L)} non è disponibile e vale 0.</b>`),
     sporco: "Il lavoro sporco conta quello che non finisce negli highlights: rimbalzi (soprattutto in attacco), palloni rubati, stoppate e poche palle perse. Punti e assist qui non contano.",
     ts: "La % reale al tiro (in inglese TS%) dice quanto segna un giocatore per ogni tiro che prende, contando anche i tiri da 3 e i liberi. Sotto il 50% è bassa, sopra il 55% buona, sopra il 60% ottima.",
@@ -1492,7 +1492,7 @@ function showGuide() {
   const T0 = LNPR.TIERS;
   const pages = [
     {ic:"⭐", t:"Il voto", h:`<p>Dopo ogni partita ogni giocatore riceve un <b>voto</b>.</p><p>Punti, assist, rimbalzi, palloni rubati e stoppate lo fanno salire; le palle perse lo fanno scendere. <b>Più è alto, meglio ha giocato.</b></p><p class="note">Un buon titolare sta intorno a 15-20, una grande partita supera i 30.</p>`},
-    {ic:"🏅", t:"Le fasce", h:`<p>Ogni giocatore ha una <b>fascia</b>, decisa dal suo rendimento rispetto agli altri giocatori del campionato:</p><div class="gtiers">${T0.map(t => `<div>${tierBadge(t)}<span>${esc(t.desc)}</span></div>`).join("")}</div>`},
+    {ic:"🏅", t:"Le fasce", h:`<p>Ogni giocatore ha una <b>fascia</b>, decisa dal suo rendimento rispetto agli altri giocatori del campionato:</p><div class="gtiers">${T0.map(t => `<div>${tierBadge(Object.assign({}, t, {short: t.label}))}<span>${esc(t.desc)}</span></div>`).join("")}</div>`},
     {ic:"🧭", t:"Dove trovare le cose", h:`<div class="gnav">${GROUPS.map(g => `<div><span class="ic">${g.ic}</span><b>${esc(g.l)}</b><span>${esc({home:"il riassunto: migliori, risultati, classifica", cls:"i migliori della stagione e della giornata, per fascia, confronti", sr:"classifica, risultati con i tabellini, schede delle squadre", adv:"fai il direttore sportivo e prova a costruire una squadra", live:"il punteggio delle partite di oggi", c:"come nascono i numeri, spiegati semplici"}[g.k])}</span></div>`).join("")}</div><p class="note">In alto puoi passare da Serie A2 a Serie B. Tocca un nome per la scheda del giocatore.</p>`},
   ];
   let i = 0;
