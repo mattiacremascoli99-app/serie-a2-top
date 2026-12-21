@@ -1,4 +1,4 @@
-Serie B Nazionale – controllo dati del 19/12/2026 23:46
+Serie B Nazionale – controllo dati del 21/12/2026 00:31
 
 Controlli sull'archivio:
 - G3 gir. A Agrigento-Omegna (ita3_a_418): somma punti giocatori Agrigento = 63, risultato = 65

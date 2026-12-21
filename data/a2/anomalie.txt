@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 19/12/2026 23:46
+Serie A2 – controllo dati del 21/12/2026 00:31
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
@@ -49,40 +49,48 @@ Controlli sull'archivio:
 - G14 Sassari-Rieti (ita2_538): Kaza Kajami-keane senza +/- (vale 0)
 - G14 Torino-Vigevano (ita2_539): Alfredo Boglio senza +/- (vale 0)
 - G14 Torino-Vigevano (ita2_539): Filippo Gallo senza +/- (vale 0)
-- Classifica ufficiale: Livorno 13V 2P 1205-1047, dai risultati 12V 2P 1135-989
-- Classifica ufficiale: Fortitudo Bologna 12V 3P 1225-1140, dai risultati 11V 3P 1141-1075
-- Classifica ufficiale: Avellino 12V 3P 1229-1097, dai risultati 12V 2P 1165-1026
+- Classifica ufficiale: Livorno 14V 2P 1289-1119, dai risultati 12V 2P 1135-989
+- Classifica ufficiale: Fortitudo Bologna 12V 4P 1320-1236, dai risultati 11V 3P 1141-1075
+- Classifica ufficiale: Avellino 12V 4P 1301-1181, dai risultati 12V 2P 1165-1026
+- Classifica ufficiale: Rimini 12V 4P 1341-1168, dai risultati 10V 4P 1133-1008
+- Classifica ufficiale: Rieti 11V 5P 1213-1196, dai risultati 10V 4P 1045-1022
 - Classifica ufficiale: Pistoia 11V 5P 1227-1128, dai risultati 9V 5P 1088-998
-- Classifica ufficiale: Rimini 11V 4P 1230-1084, dai risultati 10V 4P 1133-1008
-- Classifica ufficiale: Rieti 10V 5P 1121-1114, dai risultati 10V 4P 1045-1022
-- Classifica ufficiale: Torino 9V 6P 1085-1093, dai risultati 8V 6P 993-1017
-- Classifica ufficiale: Brindisi 9V 6P 1182-1155, dai risultati 9V 5P 1128-1072
-- Classifica ufficiale: Cividale 8V 7P 1084-1123, dai risultati 8V 6P 1026-1053
-- Classifica ufficiale: Sassari 7V 8P 1176-1135, dai risultati 6V 8P 1093-1081
+- Classifica ufficiale: Torino 10V 6P 1163-1165, dai risultati 8V 6P 993-1017
+- Classifica ufficiale: Brindisi 10V 6P 1270-1239, dai risultati 9V 5P 1128-1072
+- Classifica ufficiale: Cividale 9V 7P 1166-1201, dai risultati 8V 6P 1026-1053
+- Classifica ufficiale: Forlì 8V 8P 1338-1301, dai risultati 6V 8P 1157-1134
+- Classifica ufficiale: Sassari 7V 9P 1248-1213, dai risultati 6V 8P 1093-1081
 - Classifica ufficiale: Vigevano 7V 9P 1267-1305, dai risultati 6V 8P 1093-1132
-- Classifica ufficiale: Forlì 7V 8P 1242-1206, dai risultati 6V 8P 1157-1134
 - Classifica ufficiale: Mestre 7V 9P 1200-1220, dai risultati 7V 7P 1058-1074
-- Classifica ufficiale: Pesaro 6V 9P 1185-1233, dai risultati 6V 8P 1120-1149
+- Classifica ufficiale: Pesaro 6V 10P 1267-1325, dai risultati 6V 8P 1120-1149
 - Classifica ufficiale: Urania Milano 5V 11P 1193-1262, dai risultati 4V 10P 1042-1109
-- Classifica ufficiale: Ruvo di Puglia 4V 11P 1155-1244, dai risultati 3V 11P 1060-1169
-- Classifica ufficiale: Montecatini 4V 11P 1050-1213, dai risultati 4V 10P 975-1118
-- Classifica ufficiale: Caserta 4V 11P 1178-1224, dai risultati 4V 10P 1084-1118
-- Classifica ufficiale: Juvi Cremona 3V 12P 1156-1249, dai risultati 3V 11P 1080-1152
-- Classifica ufficiale: Cento 3V 12P 1124-1242, dai risultati 2V 12P 1046-1166
+- Classifica ufficiale: Ruvo di Puglia 4V 12P 1221-1320, dai risultati 3V 11P 1060-1169
+- Classifica ufficiale: Caserta 4V 12P 1262-1312, dai risultati 4V 10P 1084-1118
+- Classifica ufficiale: Juvi Cremona 4V 12P 1232-1315, dai risultati 3V 11P 1080-1152
+- Classifica ufficiale: Montecatini 4V 12P 1128-1295, dai risultati 4V 10P 975-1118
+- Classifica ufficiale: Cento 3V 13P 1208-1353, dai risultati 2V 12P 1046-1166
 
 Profili giocatori incompleti (1 su 231 con almeno 5'; nel sito: "–"):
 - Emidio Zuccardi (Avellino, A859935): manca ruolo, data di nascita
 
 Ultimo scaricamento:
-- ita2_540 (Flats Service Fortitudo Bologna-CMT Orange Tools Pesaro): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_540/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d674b650>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_541 (Sella Cento-Gemini Mestre): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_541/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d6eeee40>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_542 (Ferraroni Juvi Cremona 1952-Dole Basket Rimini): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_542/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d66a3200>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_544 (Wegreenit Urania Milano-Unieuro Forlì): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_544/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d6708c80>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_545 (La T Tecnica Gema Montecatini-Crifo Wines Ruvo di Puglia): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_545/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d677fd70>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_546 (Lumos Pistoia Basket-Halley Campania Avellino Basket): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_546/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d66b7980>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_548 (Banco di Sardegna Sassari-Valtur Brindisi): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_548/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d66c97f0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_543 (Libertas Livorno 1947-UEB Gesteco Cividale): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_543/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d6eefe90>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_547 (RSR Sebastiani Rieti-Reale Mutua Torino): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_547/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d674be00>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_549/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d6ed6870>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_554 (Gemini Mestre-Lumos Pistoia Basket): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_554/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d66c97f0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
-- ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_555/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fb0d66c9fd0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_540 (Flats Service Fortitudo Bologna-CMT Orange Tools Pesaro): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_540/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cba46f90>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_541 (Sella Cento-Gemini Mestre): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_541/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cbbea660>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_542 (Ferraroni Juvi Cremona 1952-Dole Basket Rimini): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_542/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9a3da0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_544 (Wegreenit Urania Milano-Unieuro Forlì): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_544/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cbbf46e0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_545 (La T Tecnica Gema Montecatini-Crifo Wines Ruvo di Puglia): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_545/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cba7ae70>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_546 (Lumos Pistoia Basket-Halley Campania Avellino Basket): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_546/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9b75c0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_548 (Banco di Sardegna Sassari-Valtur Brindisi): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_548/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9c9430>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_543 (Libertas Livorno 1947-UEB Gesteco Cividale): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_543/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9b67e0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_547 (RSR Sebastiani Rieti-Reale Mutua Torino): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_547/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cba381d0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_549/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cbbd1940>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_554 (Gemini Mestre-Lumos Pistoia Basket): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_554/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9c9550>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_555/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9c9c10>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_551 (Valtur Brindisi-ProValue Juvecaserta 2021): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_551/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cbbe80b0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_552 (UEB Gesteco Cividale-La T Tecnica Gema Montecatini): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_552/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cba696d0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_553 (Unieuro Forlì-Flats Service Fortitudo Bologna): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_553/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9b7d10>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_556 (CMT Orange Tools Pesaro-RSR Sebastiani Rieti): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_556/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9c9370>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_557 (Dole Basket Rimini-Sella Cento): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_557/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9ca0f0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_558 (Crifo Wines Ruvo di Puglia-Ferraroni Juvi Cremona 1952): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_558/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cba7b620>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_559 (Reale Mutua Torino-Banco di Sardegna Sassari): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_559/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cbbf5700>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
+- ita2_550 (Halley Campania Avellino Basket-Libertas Livorno 1947): boxscore non scaricabile (HTTPSConnectionPool(host='www.legapallacanestro.com', port=443): Max retries exceeded with url: /wp/match/ita2_550/ita2/x2627 (Caused by ConnectTimeoutError(<HTTPSConnection(host='www.legapallacanestro.com', port=443) at 0x7fc8cb9c99a0>, 'Connection to www.legapallacanestro.com timed out. (connect timeout=30)')))
