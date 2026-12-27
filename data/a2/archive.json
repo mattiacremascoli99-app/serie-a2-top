@@ -102527,7 +102527,7 @@
     ]
    ],
    "pm_source": "diretta",
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_mid": "xQniZo25",
    "diretta_url": "https://www.diretta.it/partita/basket/urania-milano-v9FGemDi/vigevano-AeuSHHvA/?mid=xQniZo25"
   },
@@ -104639,7 +104639,7 @@
     ]
    ],
    "pm_source": null,
-   "pm_tries": 1,
+   "pm_tries": 2,
    "diretta_mid": "dnoywU2t",
    "diretta_url": "https://www.diretta.it/partita/basket/forl-d6jNplRL/fortitudo-bologna-lQBKDgtj/?mid=dnoywU2t"
   },
@@ -115073,7 +115073,7 @@
    "diretta_url": "https://www.diretta.it/partita/basket/mestre-bVA28QBi/vigevano-AeuSHHvA/?mid=hA2ckbh3"
   }
  },
- "updated": "2026-12-26T22:49:42+00:00",
+ "updated": "2026-12-27T22:52:56+00:00",
  "schedule": [
   {
    "id": "ita2_403",
@@ -120017,16 +120017,15 @@
   }
  ],
  "last_run": {
-  "new_games": 30,
-  "diretta_tried": 30,
-  "diretta_ok": 29,
+  "new_games": 0,
+  "diretta_tried": 2,
+  "diretta_ok": 1,
   "profiles": {
-   "new": 4,
+   "new": 1,
    "total": 264,
    "complete": 255,
    "nazionalita": {
-    "checked": 4,
-    "verifica": 8
+    "checked": 0
    },
    "formati": [
     [
@@ -120048,14 +120047,9 @@
    ]
   },
   "anomalies": [
-   "ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): punti diversi per Alfredo Boglio (Lega 37, diretta.it 35) - +/- non usato",
-   "ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): punti diversi per Edoardo Tiberti (Lega 17, diretta.it 19) - +/- non usato",
    "ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): punti diversi per Riccardo Crestan (Lega 0, diretta.it 14) - +/- non usato",
    "ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): assenti su diretta.it (+/- = 0): Stefano Gentile",
-   "ita2_553: diretta ha 1 sigle squadra",
-   "ita2_562 (ProValue Juvecaserta 2021-Dole Basket Rimini): punti diversi per Pierpaolo Marini (Lega 10, diretta.it 13) - +/- non usato",
-   "ita2_562 (ProValue Juvecaserta 2021-Dole Basket Rimini): punti diversi per Giacomo Leardini (Lega 3, diretta.it 0) - +/- non usato",
-   "nazionalità: 1 schede Lega non lette"
+   "ita2_553: diretta ha 1 sigle squadra"
   ]
  },
  "profiles": {
@@ -123756,7 +123750,7 @@
    "lnp_first": 2026
   },
   "A871789": {
-   "tries": 1,
+   "tries": 2,
    "naz_diretta": "ITA",
    "nazionalita": "ITA",
    "ita_camp": null,

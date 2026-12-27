@@ -1,4 +1,4 @@
-Serie A2 – controllo dati del 26/12/2026 22:51
+Serie A2 – controllo dati del 27/12/2026 22:53
 
 Controlli sull'archivio:
 - G1 Cividale-Forlì (ita2_403): +/- non disponibile (solo dati Lega, +/- = 0)
@@ -60,11 +60,6 @@ Profili giocatori incompleti (1 su 233 con almeno 5'; nel sito: "–"):
 - Emidio Zuccardi (Avellino, A859935): manca ruolo, data di nascita
 
 Ultimo scaricamento:
-- ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): punti diversi per Alfredo Boglio (Lega 37, diretta.it 35) - +/- non usato
-- ita2_549 (Elachem Vigevano 1955-ProValue Juvecaserta 2021): punti diversi per Edoardo Tiberti (Lega 17, diretta.it 19) - +/- non usato
 - ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): punti diversi per Riccardo Crestan (Lega 0, diretta.it 14) - +/- non usato
 - ita2_555 (Wegreenit Urania Milano-Elachem Vigevano 1955): assenti su diretta.it (+/- = 0): Stefano Gentile
 - ita2_553: diretta ha 1 sigle squadra
-- ita2_562 (ProValue Juvecaserta 2021-Dole Basket Rimini): punti diversi per Pierpaolo Marini (Lega 10, diretta.it 13) - +/- non usato
-- ita2_562 (ProValue Juvecaserta 2021-Dole Basket Rimini): punti diversi per Giacomo Leardini (Lega 3, diretta.it 0) - +/- non usato
-- nazionalità: 1 schede Lega non lette

@@ -181655,7 +181655,7 @@
    "pm_source": null
   }
  },
- "updated": "2026-12-26T22:51:25+00:00",
+ "updated": "2026-12-27T22:53:20+00:00",
  "schedule": [
   {
    "id": "ita3_a_403",
@@ -195531,21 +195531,8 @@
    "naz_note": "scheda Lega: ITA",
    "naz_v": 3
   },
-  "D01912": {
-   "nascita": "2000-04-10",
-   "alt": 195,
-   "naz_sport": "ITA",
-   "ruolo_lega": "Play",
-   "ruolo": "PM",
-   "naz_scheda": "ITA",
-   "nazionalita": "ITA",
-   "ita_camp": 1,
-   "naz_verifica": false,
-   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
-   "naz_v": 3
-  },
   "A873746": {
-   "tries": 1,
+   "tries": 2,
    "naz_scheda": null,
    "nazionalita": null,
    "ita_camp": null,
@@ -195630,18 +195617,31 @@
    "naz_verifica": false,
    "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
    "naz_v": 3
+  },
+  "D01912": {
+   "nascita": "2000-04-10",
+   "alt": 195,
+   "naz_sport": "ITA",
+   "ruolo_lega": "Play",
+   "ruolo": "PM",
+   "naz_scheda": "ITA",
+   "nazionalita": "ITA",
+   "ita_camp": 1,
+   "naz_verifica": false,
+   "naz_note": "rosa Lega (Naz. Sport): ITA; scheda Lega: ITA",
+   "naz_v": 3
   }
  },
  "last_run": {
-  "new_games": 35,
+  "new_games": 0,
   "diretta_tried": 0,
   "diretta_ok": null,
   "profiles": {
-   "new": 8,
+   "new": 2,
    "total": 457,
    "complete": 436,
    "nazionalita": {
-    "checked": 8,
+    "checked": 1,
     "verifica": 29
    },
    "formati": [
@@ -195658,8 +195658,8 @@
      3,
      "sistemata",
      [
-      "A819214",
-      "A858501"
+      "A858501",
+      "A819214"
      ]
     ],
     [
